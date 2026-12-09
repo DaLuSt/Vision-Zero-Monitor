@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write # push the data branch and merge its pull request
       pull-requests: write # open that pull request
-      actions: write # start CI on the branch (scripts/ci/merge-via-pr.sh)
+      actions: read # follow CI on the data pull request (scripts/ci/merge-via-pr.sh)
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
       outcome: ${{ steps.pipeline.outputs.outcome }}
@@ -182,7 +182,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      actions: write
+      actions: read
     uses: ./.github/workflows/release.yml
     with:
       bump: minor

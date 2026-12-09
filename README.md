@@ -205,6 +205,8 @@ from the merged pull requests (the workflows' own data and version pull requests
 
 The workflows open pull requests with the built-in `GITHUB_TOKEN`, so the repository setting
 **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** must be on.
+If GitHub holds CI on such a pull request for approval, the run fails with that message: approve the
+CI run on the pull request and merge it once it passes.
 
 ## Known limitations
 
