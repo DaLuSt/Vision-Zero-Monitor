@@ -132,7 +132,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 | Eurostat `tran_sf_roadus` | Yes (API) | Primary: annual road deaths, EU27 + Member States, 1999→ |
 | Eurostat `demo_gind` (AVG) | Yes (API) | Denominator for rates per million |
 | Eurostat `sdg_11_40` | Yes (API) | Cross-check of counts and rates (warnings only) |
-| DG MOVE / ERSO statistics pages | Partly (one `.xlsx`; preliminary data as images/HTML) | Not ingested; documented for future manual import |
+| DG MOVE / ERSO statistics pages | Partly (one `.xlsx`; next-year figures in an HTML table on the news page) | Next-year figures curated by hand as a separate preliminary series (`preliminary.json`) |
 
 ## 5. Deployment design
 
@@ -189,8 +189,11 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 * The EU aggregate per-million rate in `tran_sf_roadus` is inconsistent with its
   own counts (see DATA_SOURCES.md). Rates are therefore derived from counts and
   official average population, and cross-checked against `sdg_11_40`.
-* The Commission's preliminary figures for the most recent year are not
-  available in a machine-readable form and are not shown.
+* The Commission's figures for the year after Eurostat's latest are curated by hand
+  (`data/curated/preliminary_fatalities.json` → `scripts/preliminary/build.py` →
+  `public/data/preliminary.json`), shown as a separate provisional series and never
+  merged into `observations.json`; the weekly update marks them superseded once
+  Eurostat publishes the year.
 * Serious injuries (part of the 2030 target) are not covered.
 * Pipeline status shown on the site is the last *recorded* outcome; runs whose
   outcome and data did not change are not committed (see METHODOLOGY.md).

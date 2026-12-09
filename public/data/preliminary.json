@@ -1,0 +1,274 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-09T20:19:47Z",
+ "reviewed_at": "2026-12-09",
+ "indicator": "preliminary_fatalities",
+ "period": "2025",
+ "status": "provisional",
+ "superseded": false,
+ "eurostat_latest_period": "2024",
+ "source": {
+  "title": "Road safety statistics for 2025 confirm drop in EU road deaths",
+  "publisher": "European Commission, Directorate-General for Mobility and Transport",
+  "date": "2026-10-27",
+  "url": "https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en",
+  "table": "Latest number of road fatalities in the EU and EFTA countries, column “Absolute number, 2025”",
+  "basis": "EU CARE database on road crashes for the Member States whose 2025 data were validated at the time of publication, and national sources for the others, which can still be provisional and subject to change. Figures are generally those as reported by police.",
+  "eu_total_note": "The Commission gives the EU-27 total as 19 350; the 27 national figures in the same table add up to 19 351.",
+  "source_id": "ec:dgmove_preliminary_2025"
+ },
+ "values": [
+  {
+   "geo": "EU27_2020",
+   "value": 19350,
+   "validated_in_care": null,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 19933,
+   "change_pct": -2.9
+  },
+  {
+   "geo": "AT",
+   "value": 403,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 351,
+   "change_pct": 14.8
+  },
+  {
+   "geo": "BE",
+   "value": 464,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 470,
+   "change_pct": -1.3
+  },
+  {
+   "geo": "BG",
+   "value": 456,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 478,
+   "change_pct": -4.6
+  },
+  {
+   "geo": "CY",
+   "value": 45,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 41,
+   "change_pct": 9.8
+  },
+  {
+   "geo": "CZ",
+   "value": 477,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 494,
+   "change_pct": -3.4
+  },
+  {
+   "geo": "DE",
+   "value": 2832,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 2770,
+   "change_pct": 2.2
+  },
+  {
+   "geo": "DK",
+   "value": 143,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 145,
+   "change_pct": -1.4
+  },
+  {
+   "geo": "EE",
+   "value": 43,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 69,
+   "change_pct": -37.7
+  },
+  {
+   "geo": "EL",
+   "value": 518,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 664,
+   "change_pct": -22.0
+  },
+  {
+   "geo": "ES",
+   "value": 1775,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 1785,
+   "change_pct": -0.6
+  },
+  {
+   "geo": "FI",
+   "value": 193,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 181,
+   "change_pct": 6.6
+  },
+  {
+   "geo": "FR",
+   "value": 3263,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 3181,
+   "change_pct": 2.6
+  },
+  {
+   "geo": "HR",
+   "value": 261,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 239,
+   "change_pct": 9.2
+  },
+  {
+   "geo": "HU",
+   "value": 456,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 497,
+   "change_pct": -8.2
+  },
+  {
+   "geo": "IE",
+   "value": 182,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 171,
+   "change_pct": 6.4
+  },
+  {
+   "geo": "IT",
+   "value": 2868,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 3030,
+   "change_pct": -5.3
+  },
+  {
+   "geo": "LT",
+   "value": 138,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 124,
+   "change_pct": 11.3
+  },
+  {
+   "geo": "LU",
+   "value": 29,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 18,
+   "change_pct": 61.1
+  },
+  {
+   "geo": "LV",
+   "value": 118,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 112,
+   "change_pct": 5.4
+  },
+  {
+   "geo": "MT",
+   "value": 19,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 12,
+   "change_pct": 58.3
+  },
+  {
+   "geo": "NL",
+   "value": 612,
+   "validated_in_care": true,
+   "note": "Police-registered deaths, which the Commission says are under-reported and equal around 85–90 % of the national total (759 in 2025).",
+   "previous_period": "2024",
+   "previous_value": 566,
+   "change_pct": 8.1
+  },
+  {
+   "geo": "PL",
+   "value": 1660,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 1896,
+   "change_pct": -12.4
+  },
+  {
+   "geo": "PT",
+   "value": 578,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 618,
+   "change_pct": -6.5
+  },
+  {
+   "geo": "RO",
+   "value": 1296,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 1478,
+   "change_pct": -12.3
+  },
+  {
+   "geo": "SE",
+   "value": 203,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 213,
+   "change_pct": -4.7
+  },
+  {
+   "geo": "SI",
+   "value": 92,
+   "validated_in_care": false,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 68,
+   "change_pct": 35.3
+  },
+  {
+   "geo": "SK",
+   "value": 227,
+   "validated_in_care": true,
+   "note": null,
+   "previous_period": "2024",
+   "previous_value": 262,
+   "change_pct": -13.4
+  }
+ ]
+}

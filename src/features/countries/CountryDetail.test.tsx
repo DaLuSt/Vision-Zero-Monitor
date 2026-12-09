@@ -24,6 +24,23 @@ describe('Country page', () => {
       'In 2023, the Netherlands recorded 30.0 road deaths per million inhabitants, against 40.0 for the EU as a whole. That is the lowest rate of the 2 Member States with a figure for 2023.');
   });
 
+  it('shows the preliminary figure for the next year with "the Netherlands" in the sentence', async () => {
+    window.location.hash = '#/countries/NL';
+    await new Promise((r) => setTimeout(r, 0));
+    const preliminary = {
+      schema_version: '1.0.0', generated_at: '2026-12-09T06:00:00Z', reviewed_at: '2026-12-09',
+      indicator: 'preliminary_fatalities' as const, period: '2024', status: 'provisional' as const, superseded: false,
+      eurostat_latest_period: '2023',
+      source: { title: 'Synthetic preliminary figures', publisher: 'Test', date: '2026-10-27', url: 'https://example.org/p',
+        table: 'Table', basis: 'Synthetic basis for tests', eu_total_note: '', source_id: 'ec:dgmove_preliminary_2024' },
+      values: [{ geo: 'NL', value: 40, validated_in_care: true, note: null, previous_period: '2023', previous_value: 50, change_pct: -20 }],
+    };
+    render(<App load={() => Promise.resolve(makeDataset({ preliminary }))}
+      loadRegister={() => Promise.resolve(makeLegislation())} loadPledges={() => Promise.resolve(makeCommitments())} />);
+    const panel = await screen.findByRole('region', { name: 'Preliminary 2024 figure' });
+    expect(panel).toHaveTextContent('40 road deaths in the Netherlands in 2024');
+  });
+
   it('shows who dies, by road user and mode of transport', async () => {
     await renderCountry('NL');
     const who = await screen.findByRole('region', { name: 'Who dies on the roads in the Netherlands' });

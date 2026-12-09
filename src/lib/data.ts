@@ -1,4 +1,4 @@
-import type { Breakdowns, Commitments, Dataset, Legislation, Metadata, Observation, PipelineStatus, Country, Indicator } from '../types/data';
+import type { Breakdowns, Commitments, Dataset, Legislation, Metadata, Observation, PipelineStatus, Preliminary, Country, Indicator } from '../types/data';
 
 export const DATA_BASE = `${import.meta.env.BASE_URL}data/`;
 
@@ -22,11 +22,15 @@ export async function loadDataset(fetchImpl: typeof fetch = fetch): Promise<Data
     getJson<Metadata>('metadata.json', fetchImpl),
   ]);
   // The pipeline status is informative only; its absence must not break the dashboard.
-  const [pipelineStatus, breakdowns] = await Promise.all([
+  const [pipelineStatus, breakdowns, preliminary] = await Promise.all([
     getJson<PipelineStatus>('pipeline_status.json', fetchImpl).catch(() => null),
     // Breakdowns are optional: the core dashboard works without them.
     getJson<Breakdowns>('breakdowns.json', fetchImpl)
       .then((b) => (Array.isArray(b?.series) && Array.isArray(b?.periods) ? b : null))
+      .catch(() => null),
+    // Preliminary figures are optional too, and kept apart from the observations.
+    getJson<Preliminary>('preliminary.json', fetchImpl)
+      .then((p) => (Array.isArray(p?.values) && typeof p?.superseded === 'boolean' ? p : null))
       .catch(() => null),
   ]);
   if (!Array.isArray(obs?.observations) || !Array.isArray(countries?.countries)) {
@@ -39,6 +43,7 @@ export async function loadDataset(fetchImpl: typeof fetch = fetch): Promise<Data
     metadata,
     pipelineStatus,
     breakdowns,
+    preliminary,
   };
 }
 

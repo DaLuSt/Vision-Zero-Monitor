@@ -138,7 +138,8 @@ scripts/data_pipeline/
   run.py             orchestration / CLI
 scripts/legislation/ EUR-Lex metadata → legislation.json (SPARQL queries, register, validation, CLI)
 scripts/commitments/ curated commitments + observations → commitments.json; quote verification
-data/curated/        hand-curated, reviewed inputs (commitments.json)
+scripts/preliminary/ curated Commission figures for the next year → preliminary.json; --verify
+data/curated/        hand-curated, reviewed inputs (commitments.json, preliminary_fatalities.json)
 scripts/ci/          failure-alert script used by the weekly workflow
 public/data/         published, validated JSON (versioned in Git)
 src/                 React app (components/, features/, lib/, types/)
@@ -210,9 +211,11 @@ CI run on the pull request and merge it once it passes.
 
 ## Known limitations
 
-* Statistics are annual with a lag; the latest reference year (2024 as of Oct 2026)
-  is ~20 months old. The Commission's preliminary figures for the most recent year
-  are not machine-readable and are not shown.
+* Statistics are annual with a lag; the latest reference year (2024 as of Dec 2026)
+  is ~23 months old. The European Commission's figures for the following year (2025),
+  published before Eurostat's, are shown separately as **preliminary** on the overview
+  and country pages (curated in `data/curated/preliminary_fatalities.json`); they are
+  not used in charts, rankings or target calculations.
 * Coverage is the EU-27 only; other European countries are not yet included.
 * Eurostat publishes no status flags for death counts, so they display as
   “No status flag” rather than “final”.

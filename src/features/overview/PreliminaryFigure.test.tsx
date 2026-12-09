@@ -1,0 +1,53 @@
+import { render, screen } from '@testing-library/react';
+import type { Preliminary } from '../../types/data';
+import { makeDataset } from '../../test/fixtures';
+import { PreliminaryFigure } from './PreliminaryFigure';
+
+/** SYNTHETIC: a preliminary file for the year after the fixture's latest Eurostat year. */
+function makePreliminary(overrides: Partial<Preliminary> = {}): Preliminary {
+  return {
+    schema_version: '1.0.0', generated_at: '2026-12-09T06:00:00Z', reviewed_at: '2026-12-09',
+    indicator: 'preliminary_fatalities', period: '2024', status: 'provisional', superseded: false,
+    eurostat_latest_period: '2023',
+    source: { title: 'Synthetic preliminary figures', publisher: 'Test publisher', date: '2026-10-27',
+      url: 'https://example.org/prelim', table: 'Table', basis: 'Synthetic basis for tests', eu_total_note: '',
+      source_id: 'ec:dgmove_preliminary_2024' },
+    values: [
+      { geo: 'EU27_2020', value: 950, validated_in_care: null, note: null, previous_period: '2023', previous_value: 1000, change_pct: -5 },
+      { geo: 'NL', value: 40, validated_in_care: true, note: 'Police-registered deaths only.', previous_period: '2023', previous_value: 50, change_pct: -20 },
+      { geo: 'DE', value: 300, validated_in_care: false, note: null, previous_period: null, previous_value: null, change_pct: null },
+    ],
+    ...overrides,
+  };
+}
+
+describe('Preliminary figure', () => {
+  it('shows the EU figure as provisional, with its change on the official figure and its source', () => {
+    render(<PreliminaryFigure data={makeDataset({ preliminary: makePreliminary() })} geo="EU27_2020" name="the EU" />);
+    expect(screen.getByRole('heading', { name: 'Preliminary 2024 figure' })).toBeInTheDocument();
+    expect(screen.getByText(/road deaths in the EU in 2024/)).toHaveTextContent(
+      "950 road deaths in the EU in 2024, according to figures the European Commission published on 27 Oct 2026.");
+    expect(screen.getByText(/road deaths in the EU in 2024/)).toHaveTextContent("−5.0% compared with Eurostat's 2023 figure (1,000)");
+    expect(screen.getByText(/Combines figures validated in the EU CARE database for 1 Member State with/)).toBeInTheDocument();
+    expect(screen.getByText(/not used in the charts, rankings or target calculations/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Synthetic preliminary figures' })).toHaveAttribute('href', 'https://example.org/prelim');
+  });
+
+  it('says whether a country figure is validated, with its note', () => {
+    const data = makeDataset({ preliminary: makePreliminary() });
+    const { unmount } = render(<PreliminaryFigure data={data} geo="NL" name="the Netherlands" />);
+    expect(screen.getByText(/Validated in the EU CARE database/)).toHaveTextContent('Police-registered deaths only.');
+    unmount();
+    render(<PreliminaryFigure data={data} geo="DE" name="Germany" />);
+    expect(screen.getByText(/From national sources; it can still change/)).toBeInTheDocument();
+    expect(screen.queryByText(/compared with Eurostat/)).not.toBeInTheDocument();
+  });
+
+  it('shows nothing once Eurostat has published the year, or without the file', () => {
+    const { container, rerender } = render(
+      <PreliminaryFigure data={makeDataset({ preliminary: makePreliminary({ superseded: true }) })} geo="EU27_2020" name="the EU" />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<PreliminaryFigure data={makeDataset({ preliminary: null })} geo="EU27_2020" name="the EU" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
