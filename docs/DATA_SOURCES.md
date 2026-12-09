@@ -13,7 +13,7 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
 | Eurostat `tran_sf_roadve` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ from 2016 for all 27 | Breakdown by mode of transport |
 | Eurostat `demo_gind` (AVG) | ✅ API | ✅ | Flags `p`, `e`, `b` | Annual (+ revisions) | ✅ | Denominator |
 | Eurostat `sdg_11_40` | ✅ API | ✅ | Counts unflagged; rates flagged | Annual | ✅ 2000→ | Cross-check only |
-| DG MOVE "Road safety statistics 2025" page | ❌ (figures are images/HTML) | ✅ | **Preliminary** | Annual (spring) | Partly | Not used |
+| DG MOVE news page with next-year figures (e.g. 27 Oct 2026 for 2025) | ⚠️ HTML table (curated by hand) | ✅ | **Preliminary** (CARE where validated, national otherwise) | Twice a year (March preliminary, October “final”) | ✅ EU-27 + all 27 MS | **Preliminary series** (§5) |
 | ERSO "Data and analysis" `.xlsx` (`fatalities_per_pop_2010-24_public`) | ⚠️ manual download | ✅ | Final (CARE) | Annual | ✅ | Not used (duplicates CARE data in Eurostat) |
 | CARE database (raw) | ❌ restricted access | ✅ | — | — | — | Not used |
 | Eurostat `tran_sf_roadro` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ all 27 from 2016 (Malta missing 2019) | Breakdown by type of road (§9) |
@@ -135,9 +135,27 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
   https://road-safety.transport.ec.europa.eu/european-road-safety-observatory/data-and-analysis/collision-matrix_en —
   PDF only.
 
-**Possible future use:** a clearly separated, manually imported
-`preliminary_fatalities` series (source id `ec:dgmove_preliminary_<year>`), with its
-own provenance and `status: "provisional"`, never merged into the Eurostat series.
+* **News page with next-year figures (used, Dec 2026):** the Commission's announcement of
+  27 Oct 2026, “Road safety statistics for 2025 confirm drop in EU road deaths”
+  (https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en),
+  has an HTML table “Latest number of road fatalities in the EU and EFTA countries” with the
+  absolute number of road deaths in 2025 for the EU-27 (19 350) and every Member State. The
+  Commission calls them final, but the table's note says they come from CARE for the Member
+  States validated at publication (AT, BE, CY, CZ, DK, FR, HR, HU, IE, LT, NL, PL, SK) and from
+  national sources for the others, which can still change; figures are generally as reported by
+  police (for the Netherlands about 85–90 % of the national total). Eurostat's API had no 2025
+  values on 9 Dec 2026 (`tran_sf_roadus` updated 5 Nov 2026, latest year 2024).
+  *Check:* for every country the table's “% change on 2024” equals the change from Eurostat's
+  2024 figure, so both use the same 2024 base; the 27 national figures add up to 19 351.
+
+**How they are used:** a separate `preliminary_fatalities` series (source id
+`ec:dgmove_preliminary_<year>`), curated in `data/curated/preliminary_fatalities.json`, with
+its own provenance and `status: "provisional"`, published as `public/data/preliminary.json`
+and never merged into the Eurostat series. The site shows it as a labelled figure on the
+overview and country pages only, not in charts, rankings or target calculations. The weekly
+update marks it superseded once Eurostat publishes the year, and the site then stops showing
+it. `python -m scripts.preliminary.build --verify` compares every curated value with the
+source table.
 
 ## 6. Publications Office of the EU — Cellar SPARQL endpoint (legislation)
 

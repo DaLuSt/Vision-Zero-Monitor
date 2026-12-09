@@ -35,6 +35,11 @@ export const DATA_FILES: DataFile[] = [
     updated: 'Weekly check', source: 'EUR-Lex metadata (Publications Office SPARQL endpoint)',
   },
   {
+    name: 'preliminary', title: 'Preliminary figures',
+    contents: 'Road deaths for the year after Eurostat\'s latest, as first published by the European Commission (EU total and per Member State), with status “provisional”, whether each figure is validated in the CARE database, and the change on Eurostat\'s figure for the year before. A separate series, never merged into observations.json; marked superseded once Eurostat publishes the year.',
+    updated: 'By hand when the Commission publishes; checked against Eurostat weekly', source: 'European Commission, DG MOVE (curated)',
+  },
+  {
     name: 'commitments', title: 'Policy commitments',
     contents: 'EU and global road safety commitments with verbatim quotes and links, their targets, and target values and outcomes calculated from the official figures.',
     updated: 'Recalculated after every statistics update; quotes re-checked monthly', source: 'Official documents (curated); Eurostat',

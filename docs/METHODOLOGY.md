@@ -11,6 +11,18 @@ traffic accident, excluding suicides (Eurostat/CARE definition). Countries that 
 not apply the 30-day rule use correction coefficients in the official data; this
 project applies no further corrections.
 
+## Preliminary figures
+
+The European Commission publishes road deaths for a year (for example 2025) months before
+Eurostat does. These are shown separately as **preliminary**, with status `provisional`,
+on the overview and the country pages: the figure, whether it is validated in the CARE
+database or still a national figure, and its change on Eurostat's figure for the year
+before ((preliminary − official) ÷ official × 100). They are kept in their own file
+(`preliminary.json`), never merged into the official series, and never used in charts,
+rankings, the key figures or target calculations. Once Eurostat publishes the year, the file
+is marked superseded and the site shows only the official figure. Source and checks:
+DATA_SOURCES.md §5.
+
 ## Frequency
 
 > Official fatality statistics are published periodically. This dashboard checks

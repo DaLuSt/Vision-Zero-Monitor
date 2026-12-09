@@ -82,8 +82,16 @@ jobs:
           python -m scripts.commitments.build
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Rebuild the preliminary figures (marked superseded once Eurostat has the year)
+        id: preliminary
+        # Curated Commission figures (data/curated/preliminary_fatalities.json); never merged into observations.json.
+        run: |
+          set +e
+          python -m scripts.preliminary.build
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
       - name: Run tests against the new data
-        if: steps.pipeline.outputs.outcome == 'success' || steps.legislation.outputs.legislation_outcome == 'success' || steps.commitments.outputs.commitments_outcome == 'success'
+        if: steps.pipeline.outputs.outcome == 'success' || steps.legislation.outputs.legislation_outcome == 'success' || steps.commitments.outputs.commitments_outcome == 'success' || steps.preliminary.outputs.preliminary_outcome == 'success'
         run: python -m pytest -q
 
       - name: Upload raw source responses
@@ -157,6 +165,12 @@ jobs:
         if: steps.commitments.outputs.commitments_outcome != 'success' && steps.commitments.outputs.commitments_outcome != 'unchanged'
         run: |
           echo "::error::Commitments build failed; the previous commitments.json was kept. See the log above."
+          exit 1
+
+      - name: Fail if the preliminary figures failed
+        if: steps.preliminary.outputs.preliminary_outcome != 'success' && steps.preliminary.outputs.preliminary_outcome != 'unchanged'
+        run: |
+          echo "::error::Preliminary figures build failed; the previous preliminary.json was kept. See the log above."
           exit 1
 
       - name: Fail if the legislation register failed

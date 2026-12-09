@@ -6,6 +6,8 @@ import { SeriesChart } from '../trends/SeriesChart';
 import { EmptyState } from '../../components/States';
 import { loadCommitments, loadLegislation } from '../../lib/data';
 import { CountryCommitments, CountryDeadlines, EuComparisonText, WhoDies } from './CountrySections';
+import { PreliminaryFigure } from '../overview/PreliminaryFigure';
+import { inSentence } from '../../lib/country';
 
 export function CountryDetail({ data, geo, loadRegister = loadLegislation, loadPledges = loadCommitments }: {
   data: Dataset; geo: string; loadRegister?: () => Promise<Legislation>; loadPledges?: () => Promise<Commitments>;
@@ -75,6 +77,7 @@ export function CountryDetail({ data, geo, loadRegister = loadLegislation, loadP
           </p>
         )}
       </section>
+      <PreliminaryFigure data={data} geo={geo} name={inSentence(country.name)} />
       <section className="panel">
         <SeriesChart title={`Road deaths, ${country.name}`} subject={`Road deaths in ${country.name}`} points={counts}
           unitLabel="deaths" format={fmtInt} baselinePeriod={baseline} height={280} />

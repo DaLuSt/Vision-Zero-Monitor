@@ -137,9 +137,39 @@ export interface Breakdowns {
   series: BreakdownSeries[];
 }
 
+/** preliminary.json: the European Commission's road deaths for the year after Eurostat's latest. */
+export interface PreliminaryValue {
+  geo: string;
+  value: number;
+  /** Whether the Commission marks the figure as validated in the CARE database; null for the EU total. */
+  validated_in_care: boolean | null;
+  note: string | null;
+  previous_period: string | null;
+  /** Eurostat's official figure for the year before. */
+  previous_value: number | null;
+  change_pct: number | null;
+}
+
+export interface Preliminary {
+  schema_version: string;
+  generated_at: string;
+  reviewed_at: string;
+  indicator: 'preliminary_fatalities';
+  period: string;
+  status: 'provisional';
+  /** True once Eurostat has published the same year; the site then no longer shows it. */
+  superseded: boolean;
+  eurostat_latest_period: string | null;
+  source: { title: string; publisher: string; date: string; url: string; table: string; basis: string;
+    eu_total_note: string; source_id: string };
+  values: PreliminaryValue[];
+}
+
 export interface Dataset {
   observations: Observation[];
   breakdowns?: Breakdowns | null;
+  /** Optional: the dashboard works without it. Never merged into observations. */
+  preliminary?: Preliminary | null;
   countries: Country[];
   indicators: Indicator[];
   metadata: Metadata;

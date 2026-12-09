@@ -104,7 +104,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 | Decision | Current assumption | Who decides |
 | --- | --- | --- |
 | Status of unflagged Eurostat counts | `unknown` (not silently `final`) | Maintainer / methodologist |
-| Inclusion of Commission preliminary figures | Not shown (not machine-readable) | Maintainer |
+| Inclusion of Commission preliminary figures | Shown separately as provisional (Dec 2026); not used in charts, rankings or targets | Maintainer |
 | Linear benchmark path 2019→2030 | Shown, labelled "analytical benchmark, not official forecast" | Maintainer |
 | Custom domain | None; relative base path works for both | Owner |
 | Legislation scope | EU-level acts indexed "road safety" + curated additions; national legislation later, if sources allow | Maintainer |
