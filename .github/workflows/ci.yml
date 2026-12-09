@@ -4,10 +4,8 @@ on:
   pull_request:
   push:
     branches-ignore: [main]
-  # Started by scripts/ci/merge-via-pr.sh on the branches that update-data.yml and
-  # release.yml open pull requests from: pushes and pull requests made with GITHUB_TOKEN
-  # trigger no workflow, but a dispatch does, and its jobs report the check names the
-  # protect-main ruleset requires.
+  # By hand (Actions → CI → Run workflow). A dispatched run's checks do not count
+  # towards the protect-main ruleset; only pull_request runs do.
   workflow_dispatch:
 
 permissions:

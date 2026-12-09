@@ -148,9 +148,10 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
   that commit. `main` is protected by a ruleset (pull request and the three CI
   checks required, no bypass), and `GITHUB_TOKEN` cannot be a bypass actor, so the
   workflows commit to a branch and `scripts/ci/merge-via-pr.sh` opens a pull
-  request, starts `ci.yml` on it with `workflow_dispatch` (pushes and pull requests
-  made with `GITHUB_TOKEN` trigger no workflow, a dispatch does) and merges once it
-  passes. The `update-data` workflow then calls `deploy.yml` as a reusable workflow
+  request, waits for the `ci.yml` run that the pull request triggers and merges once
+  it passes. GitHub may hold that run until someone approves it (pull requests from
+  `github-actions[bot]` can count as a first-time contributor's); the workflow then
+  fails with that message and the pull request is approved and merged by hand. The `update-data` workflow then calls `deploy.yml` as a reusable workflow
   (that merge triggers no deploy of its own, so there is no double deploy). Merges
   by people trigger `deploy.yml` directly.
 * **Releases:** `release.yml` (manual, or called by `update-data` after a deploy that
