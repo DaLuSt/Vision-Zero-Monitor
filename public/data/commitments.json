@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-14T17:16:02Z",
+ "generated_at": "2026-12-14T17:37:53Z",
  "reviewed_at": "2026-12-14",
  "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review.",
  "statistics_source": "Eurostat tran_sf_roadus (road deaths), as published in observations.json",
@@ -375,6 +375,21 @@
      "translation": {
       "kind": "own",
       "text": "The aim of the road safety programme is to reduce the number of road deaths and seriously injured people so that, on average over 2033–2035, no more than 22 people are killed in road traffic"
+     }
+    },
+    {
+     "role": "primary",
+     "title": "Valitsus kinnitas uue liiklusohutusprogrammi: fookuses on teede arendamine",
+     "reference": "Ministry of Climate announcement, 18 December 2025",
+     "publisher": "Kliimaministeerium (Estonian Ministry of Climate)",
+     "date": "2025-12-18",
+     "url": "https://kliimaministeerium.ee/uudised/valitsus-kinnitas-uue-liiklusohutusprogrammi-fookuses-teede-arendamine",
+     "location": "Second paragraph; the announcement of the Government's approval of the programme on 18 December 2025. The approval order (RT III, 20.12.2025, 1) tells the ministry to publish the programme, which it does by linking to the Transport Administration's copy",
+     "language": "et",
+     "quote": "Programm seab sihiks, et aastaks 2035 ei hukkuks liikluses kolme aasta keskmisena rohkem kui 22 inimest ega saaks raskelt vigastada enam kui 272 inimest.",
+     "translation": {
+      "kind": "own",
+      "text": "The programme sets the aim that by 2035, as a three-year average, no more than 22 people are killed in road traffic and no more than 272 are seriously injured."
      }
     }
    ],
