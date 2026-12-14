@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
- "reviewed_at": "2026-11-17",
- "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py), except Slovenia's: on 17 November 2026 its source could not be fetched because the site's TLS certificate had expired; it was last found on 6 November 2026 (DATA_SOURCES.md §7). Edit this file only with a new review.",
+ "reviewed_at": "2026-12-14",
+ "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review.",
  "commitments": [
   {
    "id": "eu-2030-interim-targets",
@@ -422,12 +422,12 @@
    "sources": [
     {
      "role": "primary",
-     "title": "Verkehrssicherheitsprogramm der Bundesregierung 2021 bis 2030",
-     "reference": "Verkehrssicherheitsprogramm 2021–2030",
-     "publisher": "Bundesministerium für Verkehr und digitale Infrastruktur",
-     "date": "2021",
-     "url": "https://www.bmv.de/SharedDocs/DE/Anlage/StV/broschuere-verkehrssicherheitsprogramm-2021-bis-2030.pdf?__blob=publicationFile",
-     "location": "Chapter I, “Mehr Verkehrssicherheit gemeinsam erreichen”, p. 7 of the PDF",
+     "title": "Unterrichtung durch die Bundesregierung: Verkehrssicherheitsprogramm der Bundesregierung 2021 bis 2030",
+     "reference": "Bundestag Drucksache 19/31263",
+     "publisher": "Deutscher Bundestag (the Federal Government's programme, submitted to the Bundestag)",
+     "date": "2021-06-17",
+     "url": "https://dserver.bundestag.de/btd/19/312/1931263.pdf",
+     "location": "Chapter I, “Mehr Verkehrssicherheit gemeinsam erreichen”, p. 6 of the PDF; the same text is in the ministry's brochure on bmv.de",
      "language": "de",
      "quote": "Gemeinsam hat man sich darauf verständigt, die Zahl der Verkehrstoten in Deutschland bis 2030 um 40 % zu reduzieren und die Zahl der Schwerverletzten signifikant senken zu wollen.",
      "translation": {
@@ -723,8 +723,8 @@
      "reference": "Uradni list RS 124/2023",
      "publisher": "Uradni list Republike Slovenije (official gazette)",
      "date": "2023-12-08",
-     "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2023-01-3598",
-     "location": "Section 3.5, “Cilji resolucije za obdobje od leta 2023 do leta 2030”",
+     "url": "https://pisrs.si/api/uradni-list/objava/u2023124.pdf",
+     "location": "Section 3.5, “Cilji resolucije za obdobje od leta 2023 do leta 2030”, p. 16 of the PDF (the whole issue, digitally signed by the Official Gazette, served by the legal information system PISRS)",
      "language": "sl",
      "quote": "Z izvajanjem ukrepov, določenih v resoluciji, bo stremela k temu, da na slovenskih cestah do leta 2030 ne bo umrlo več kot 50 oseb in da se v prometnih nesrečah ne bo hudo telesno poškodovalo več kot 400 oseb. Za izhodiščno leto je uporabljeno leto 2019",
      "translation": {

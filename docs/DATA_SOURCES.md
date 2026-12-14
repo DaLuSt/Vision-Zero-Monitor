@@ -231,13 +231,13 @@ source table.
   | --- | --- | --- | --- |
   | Spain | Estrategia de Seguridad Vial 2030 (DGT), Resumen ejecutivo | −50 % road deaths 2019–2030 (baseline 1,755, equal to Eurostat) | Official (English summary, p. 52) |
   | Poland | Narodowy Program Bezpieczeństwa Ruchu Drogowego 2021–2030 (KRBRD), summary | −50 %, no more than 1,455 deaths in 2030 (half of 2,909 in 2019, equal to Eurostat) | Official (English version, p. 24) |
-  | Germany | Verkehrssicherheitsprogramm der Bundesregierung 2021 bis 2030 (BMVI) | −40 % road deaths by 2030; **no baseline year stated**, so not measured | Own |
+  | Germany | Verkehrssicherheitsprogramm der Bundesregierung 2021 bis 2030, checked in Bundestag Drucksache 19/31263 (the same text as the bmv.de brochure, which refuses automated requests) | −40 % road deaths by 2030; **no baseline year stated**, so not measured | Own |
   | Netherlands | Strategisch Plan Verkeersveiligheid 2030 (officielebekendmakingen.nl, blg-866302) | Zero road casualties as the ambition for 2050; no national number for 2030 | Own |
   | Sweden | Government interim target of 13 Feb 2020, as set out in Trafikverket's PM “Nya mål för trafiksäkerhet väg 2020–2030” (16 Sep 2020) | −50 % road deaths by 2030 from the **2017–2019 average** (266, equal to the Eurostat average; at most 133) | Own |
   | Austria | Austrian Road Safety Strategy 2021–2030 (BMK, English edition); baseline and target in the ministry's Jahresbericht Verkehrssicherheit 2024 | −50 % road deaths by 2030 from the **2017–2019 average** (413, equal to the Eurostat average; target 206) | Strategy in English; report: official (English edition, p. 23) |
   | Croatia | Nacionalni plan sigurnosti cestovnog prometa 2021–2030, Narodne novine 86/2021 | −50 % road deaths from the reference year **2019** (297, equal to Eurostat) | Own |
   | Czechia | Strategie BESIP 2021–2030 (government resolution no. 8, 4 Jan 2021) | −50 % road deaths and serious injuries by 2030; **two baselines stated** (2017–2019 average in chapter 1, 2020 in §3.1), so not measured | Own |
-  | Slovenia | Resolution ReNPVCP23–30, Uradni list RS 124/2023 | **At most 50 road deaths in 2030** (baseline year 2019, 102 in Eurostat); measured as a stated maximum (implied change −51.0 %) | Own |
+  | Slovenia | Resolution ReNPVCP23–30, Uradni list RS 124/2023, checked in the signed PDF of the issue served by PISRS (pisrs.si) | **At most 50 road deaths in 2030** (baseline year 2019, 102 in Eurostat); measured as a stated maximum (implied change −51.0 %) | Own |
   | Slovakia | Národná stratégia BECEP 2021–2030 (government resolution 700/2021), PDF from the Slovak Road Administration | −50 % road deaths by 2030 from **2020**; the strategy's national figure is 224, Eurostat's 247, so the target value is taken from Eurostat (123.5, not the strategy's 112) | Own |
   | Latvia | Ceļu satiksmes drošības plāns 2021.–2027. gadam (Cabinet order 712, likumi.lv) | Road deaths −35 % by 2027 and −50 % by 2030 from **2020** (139, equal to Eurostat), set separately for deaths in Table 17 | Own |
   | Estonia | Liiklusohutusprogramm 2026–2035 (Government order of 18 Dec 2025, RT III 20.12.2025, 1; text from Transpordiamet) | **At most 22 road deaths a year on average in 2033–2035**; a three-year average, so not measured | Own |
@@ -254,8 +254,12 @@ source table.
   * *Luxembourg* (Plan national “Sécurité routière 2024-2028”): no number for road deaths.
   * *Greece, Cyprus, Malta:* no official text with the target found; Greece's strategy is
     described only on a university site (nrso.ntua.gr) and in the press.
-  * *Slovenia (listed):* on 17 Nov 2026 uradni-list.si served an expired TLS certificate
-    (valid until 10 Nov 2026), so its quote could not be re-checked; it matched on 6 Nov 2026.
+  * *Sources moved (14 Dec 2026):* bmv.de refused or timed out automated requests, and
+    uradni-list.si served a certificate that had expired on 10 Nov 2026 behind its firewall's own
+    certificate chain. Both quotes are now checked in other official copies of the same text: the
+    Federal Government's programme as submitted to the Bundestag (Drucksache 19/31263, on
+    dserver.bundestag.de) and the Official Gazette issue 124/2023 as a signed PDF on PISRS, the
+    Slovenian legal information system. TLS verification stays on.
   * *Finland* (Liikenneturvallisuusstrategia 2022–2026, reported as −50 % from 2020) and *Denmark*
     (Færdselssikkerhedskommissionen's plan, reported as at most 90 deaths in 2030): valtioneuvosto.fi,
     lvm.fi, julkaisut.valtioneuvosto.fi and ft.dk answer automated requests with a bot challenge
