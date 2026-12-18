@@ -209,7 +209,11 @@ source table.
   Declaration from the conference website. `scripts/commitments/verify_sources.py`
   re-checks every quote against these documents; the workflow `verify-commitments.yml` runs
   it on the 3rd of every month and opens a `commitment-source-check` issue if a quote or
-  link no longer matches (it never edits the curated file).
+  link no longer matches (it never edits the curated file). A source whose site refuses
+  GitHub's servers can instead be checked by hand from another network and recorded in
+  `data/curated/manual_source_checks.json`; the monthly check accepts such a hand check for
+  92 days, and only when the site cannot be reached: a fetched document that lacks the quote
+  always raises the alert.
 * **Documents in the first release:**
 
   | Document | Date | Used for |
@@ -240,7 +244,7 @@ source table.
   | Slovenia | Resolution ReNPVCP23–30, Uradni list RS 124/2023, checked in the signed PDF of the issue served by PISRS (pisrs.si) | **At most 50 road deaths in 2030** (baseline year 2019, 102 in Eurostat); measured as a stated maximum (implied change −51.0 %) | Own |
   | Slovakia | Národná stratégia BECEP 2021–2030 (government resolution 700/2021), PDF from the Slovak Road Administration | −50 % road deaths by 2030 from **2020**; the strategy's national figure is 224, Eurostat's 247, so the target value is taken from Eurostat (123.5, not the strategy's 112) | Own |
   | Latvia | Ceļu satiksmes drošības plāns 2021.–2027. gadam (Cabinet order 712, likumi.lv) | Road deaths −35 % by 2027 and −50 % by 2030 from **2020** (139, equal to Eurostat), set separately for deaths in Table 17 | Own |
-  | Estonia | Liiklusohutusprogramm 2026–2035 (Government order of 18 Dec 2025, RT III 20.12.2025, 1; text from Transpordiamet), and the Ministry of Climate's announcement of that decision (quoted as a second source, because transpordiamet.ee refuses GitHub's servers and the order has no annex: it tells the ministry to publish the programme, which it does by linking to Transpordiamet) | **At most 22 road deaths a year on average in 2033–2035**; a three-year average, so not measured | Own |
+  | Estonia | Liiklusohutusprogramm 2026–2035 (Government order of 18 Dec 2025, RT III 20.12.2025, 1; text from Transpordiamet), and the Ministry of Climate's announcement of that decision (quoted as a second source, because transpordiamet.ee refuses GitHub's servers and the order has no annex: it tells the ministry to publish the programme, which it does by linking to Transpordiamet). Both sites refuse GitHub's servers, so the monthly check relies on hand checks recorded in `data/curated/manual_source_checks.json` | **At most 22 road deaths a year on average in 2033–2035**; a three-year average, so not measured | Own |
 
   *Searched but not listed (October and November 2026):*
   * *Lithuania* (“Vision 0” programme, −50 % by 2030): lrv.lt answers automated requests with

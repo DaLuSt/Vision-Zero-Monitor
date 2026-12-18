@@ -1,0 +1,17 @@
+{
+ "note": "Quotes checked by hand because the source site refuses the monthly automated check (verify-commitments.yml) from GitHub's servers. A check is accepted for 92 days and only for an unreachable source, never for a quote that was fetched and not found. Record a check only after confirming the quote word for word in the document, e.g. with `python -m scripts.commitments.verify_sources` from another network.",
+ "checks": [
+  {
+   "url": "https://transpordiamet.ee/sites/default/files/documents/2026-01/Liiklusohutusprogramm%202026%E2%80%932035.pdf",
+   "checked_on": "2026-12-18",
+   "reason": "transpordiamet.ee answers HTTP 403 to GitHub's servers",
+   "method": "verify_sources run from another network: quote found word for word"
+  },
+  {
+   "url": "https://kliimaministeerium.ee/uudised/valitsus-kinnitas-uue-liiklusohutusprogrammi-fookuses-teede-arendamine",
+   "checked_on": "2026-12-18",
+   "reason": "kliimaministeerium.ee answers HTTP 403 to GitHub's servers",
+   "method": "verify_sources run from another network: quote found word for word"
+  }
+ ]
+}
