@@ -30,6 +30,10 @@ on:
         description: One line put above the generated release notes
         type: string
         default: ""
+    secrets:
+      DATA_BOT_PRIVATE_KEY:
+        description: Private key of the data bot GitHub App (optional; see update-data.yml)
+        required: false
 
 concurrency:
   group: release
@@ -46,10 +50,23 @@ jobs:
       pull-requests: write # open the version pull request
       actions: read # follow CI on the version pull request (scripts/ci/merge-via-pr.sh)
     steps:
+      # As in update-data.yml: open the version pull request as the data bot GitHub App
+      # when one is set up, so its CI is not held for approval.
+      - name: Get a token from the data bot GitHub App
+        id: app
+        if: vars.DATA_BOT_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DATA_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.DATA_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
+          token: ${{ steps.app.outputs.token || github.token }}
 
       - name: Bump the version
         id: bump
@@ -70,7 +87,7 @@ jobs:
       - name: Merge the version commit into main through a pull request
         id: merge
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           VERSION: ${{ steps.bump.outputs.version }}
           BRANCH: release/v${{ steps.bump.outputs.version }}
         run: |
