@@ -12,6 +12,18 @@
    "checked_on": "2026-12-18",
    "reason": "kliimaministeerium.ee answers HTTP 403 to GitHub's servers",
    "method": "verify_sources run from another network: quote found word for word"
+  },
+  {
+   "url": "https://www.krbrd.gov.pl/wp-content/uploads/2021/12/Narodowy-Program-Bezpieczenstwa-Ruchu-Drogowego-2021-2030-1.pdf",
+   "checked_on": "2026-12-18",
+   "reason": "krbrd.gov.pl often times out for GitHub's servers (2 of the 3 checks in December 2026)",
+   "method": "verify_sources run from another network: quote found word for word"
+  },
+  {
+   "url": "https://krbrd.gov.pl/wp-content/uploads/2024/05/Narodowy-Program-Bezpieczenstwa-Ruchu-Drogowego-2021-2030_EN.pdf",
+   "checked_on": "2026-12-18",
+   "reason": "krbrd.gov.pl often times out for GitHub's servers (2 of the 3 checks in December 2026)",
+   "method": "verify_sources run from another network: quote found word for word"
   }
  ]
 }
