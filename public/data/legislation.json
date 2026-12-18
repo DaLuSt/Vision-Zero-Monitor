@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-07T18:32:19Z",
+ "generated_at": "2026-12-15T00:38:31Z",
  "source": {
   "publisher": "Publications Office of the European Union (Cellar / EUR-Lex metadata)",
   "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
@@ -23,7 +23,7 @@
     "reason": "Speed limitation devices for heavy vehicles; not indexed under 'road safety'."
    }
   ],
-  "retrieved_at": "2026-12-07T18:32:19Z",
+  "retrieved_at": "2026-12-15T00:38:31Z",
   "licence": "EUR-Lex data reuse: Commission Decision 2011/833/EU; © European Union"
  },
  "summary": {
@@ -39,7 +39,7 @@
    "Recommendation (non-binding)": 5,
    "Regulation": 12
   },
-  "proposals_open": 5,
+  "proposals_open": 6,
   "proposals_open_unclear": 2
  },
  "acts": [
@@ -2984,7 +2984,8 @@
     "52021PC0206",
     "52023PC0160",
     "52023PC0451",
-    "52025PC0993"
+    "52025PC0993",
+    "52026PC1185"
    ]
   },
   {
@@ -7044,6 +7045,23 @@
   }
  ],
  "proposals": [
+  {
+   "celex": "52026PC1185",
+   "reference": "COM(2026) 1185",
+   "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Regulation (EU) 2018/858 of the European Parliament and of the Council for the purposes of strengthening the resilience of the internal market against certain risks affecting its economic security",
+   "type": "PROP_REG",
+   "type_label": "Proposal for a regulation",
+   "date_sent": "2026-12-09",
+   "status": "open",
+   "status_note": null,
+   "end_of_validity": null,
+   "adopted_by": [],
+   "proposes_to_amend": [
+    "32018R0858"
+   ],
+   "indexed_road_safety": true,
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1185"
+  },
   {
    "celex": "52026PC0548",
    "reference": "COM(2026) 548",
