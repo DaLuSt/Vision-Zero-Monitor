@@ -8,6 +8,12 @@ Official translations of quotes in other languages are checked the same way agai
 issuer's own translated document; translations made for this site are labelled and not checked.
 Run this before changing the curated file and record the date in "reviewed_at".
 
+Some official sites refuse automated requests from GitHub's servers, where the monthly check
+runs. For such a source, a hand check recorded in data/curated/manual_source_checks.json
+stands in for the download for MANUAL_CHECK_DAYS: the quote is reported as MANUAL and does not
+fail the run. It applies only when the source cannot be fetched; a fetched document that lacks
+the quote always fails.
+
 Usage:
     python -m scripts.commitments.verify_sources [--cache DIR]
 
@@ -28,9 +34,13 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 from .build import CURATED
+
+MANUAL_CHECKS = CURATED.parent / "manual_source_checks.json"
+MANUAL_CHECK_DAYS = 92
 
 UA = "Mozilla/5.0 (compatible; VisionZeroMonitor-verify/1.0; +https://github.com/DaLuSt/Vision-Zero-Monitor)"
 CELEX_URL = re.compile(r"uri=CELEX:([0-9A-Z()]+)")
@@ -107,6 +117,13 @@ def normalise(text: str) -> str:
     return re.sub(r"[\s\u2009\u202f\u00a0]+", "", text).lower()
 
 
+def recent_manual_check(url: str, checks: list[dict], today: date) -> dict | None:
+    """The newest hand check of this URL if it is at most MANUAL_CHECK_DAYS old (and not in the future)."""
+    dated = [(date.fromisoformat(c["checked_on"]), c) for c in checks if c["url"] == url]
+    valid = [(d, c) for d, c in dated if 0 <= (today - d).days <= MANUAL_CHECK_DAYS]
+    return max(valid, key=lambda x: x[0])[1] if valid else None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cache", type=Path, help="Keep downloaded documents in this directory")
@@ -114,8 +131,11 @@ def main(argv: list[str] | None = None) -> int:
     import json
 
     doc = json.loads(CURATED.read_text(encoding="utf-8"))
+    manual = json.loads(MANUAL_CHECKS.read_text(encoding="utf-8"))["checks"] if MANUAL_CHECKS.exists() else []
+    today = date.today()
     texts: dict[str, str] = {}
     failures = 0
+    by_hand = 0
     checks = []
     for c in doc["commitments"]:
         for s in c["sources"]:
@@ -133,12 +153,21 @@ def main(argv: list[str] | None = None) -> int:
                 texts[url] = normalise(to_text(body))
             found = normalise(quote).rstrip(".;") in texts[url]
         except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+            if hand := recent_manual_check(url, manual, today):
+                print(f"MANUAL  {cid} · {reference}: unreachable here ({exc}); found by hand on {hand['checked_on']}")
+                by_hand += 1
+                continue
             print(f"ERROR {cid} {reference}: {exc}")
             failures += 1
             continue
         print(f"{'OK   ' if found else 'MISSING'} {cid} · {reference} · {location}")
         failures += 0 if found else 1
-    print(f"\n{failures} problem(s)." if failures else "\nAll quotes found in their source documents.")
+    if failures:
+        print(f"\n{failures} problem(s).")
+    elif by_hand:
+        print(f"\nAll quotes found in their source documents ({by_hand} by a recent hand check).")
+    else:
+        print("\nAll quotes found in their source documents.")
     return 1 if failures else 0
 
 

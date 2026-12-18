@@ -285,3 +285,69 @@ def test_averaged_baseline_is_missing_if_any_year_is():
     t = target(measure={"geo": "SE", "indicator": "road_fatalities"}, baseline_year=2019, baseline_average_of=[2017, 2018, 2019])
     o = b.outcome(obs, t, 2019, "as_stated")
     assert (o["baseline_value"], o["target_value"]) == (None, None)
+
+
+# --- hand checks of sources that refuse automated requests ---------------------------
+
+def test_manual_checks_file_is_valid_and_names_curated_sources(curated):
+    from scripts.commitments.verify_sources import MANUAL_CHECKS
+
+    manual = json.loads(MANUAL_CHECKS.read_text(encoding="utf-8"))
+    assert validate_schema("manual_source_checks", manual) == []
+    urls = {s["url"] for c in curated["commitments"] for s in c["sources"]}
+    urls |= {s["translation"]["url"] for c in curated["commitments"] for s in c["sources"]
+             if (s.get("translation") or {}).get("kind") == "official"}
+    for check in manual["checks"]:
+        assert check["url"] in urls
+        assert date.fromisoformat(check["checked_on"]) <= date.today()
+
+
+def test_recent_manual_check_is_accepted_only_within_its_window():
+    from scripts.commitments.verify_sources import MANUAL_CHECK_DAYS, recent_manual_check
+
+    checks = [{"url": "https://a", "checked_on": "2026-01-01"}, {"url": "https://a", "checked_on": "2026-03-01"}]
+    assert recent_manual_check("https://a", checks, date(2026, 3, 10))["checked_on"] == "2026-03-01"
+    assert recent_manual_check("https://b", checks, date(2026, 3, 10)) is None
+    late = date(2026, 3, 1) + timedelta(days=MANUAL_CHECK_DAYS + 1)
+    assert recent_manual_check("https://a", checks, late) is None
+    assert recent_manual_check("https://a", checks, date(2025, 12, 31)) is None  # not before the check
+
+
+def test_manual_check_never_excuses_a_missing_quote(monkeypatch, capsys):
+    from scripts.commitments import verify_sources as v
+
+    url = json.loads(v.MANUAL_CHECKS.read_text(encoding="utf-8"))["checks"][0]["url"]
+    monkeypatch.setattr(v, "fetch", lambda u: b"<p>the document no longer says it</p>" if u == url else _raise())
+    assert v.main([]) == 1
+    lines = capsys.readouterr().out.splitlines()
+    assert any(line.startswith("MISSING") for line in lines)
+    assert not any(line.startswith("MANUAL") and "Liiklusohutusprogramm" in line for line in lines)
+
+
+def test_manual_check_stands_in_for_an_unreachable_source(monkeypatch, capsys):
+    from scripts.commitments import verify_sources as v
+
+    manual = {c["url"] for c in json.loads(v.MANUAL_CHECKS.read_text(encoding="utf-8"))["checks"]}
+    curated = json.loads(b.CURATED.read_text(encoding="utf-8"))
+    quotes: dict[str, list[str]] = {}
+    for c in curated["commitments"]:
+        for s in c["sources"]:
+            quotes.setdefault(s["url"], []).append(s["quote"])
+            tr = s.get("translation") or {}
+            if tr.get("kind") == "official":
+                quotes.setdefault(tr["url"], []).append(tr["text"])
+
+    def fake_fetch(u):
+        if u in manual:
+            raise RuntimeError(f"HTTP 403 for {u}")
+        return " ".join(quotes[u]).encode()
+
+    monkeypatch.setattr(v, "fetch", fake_fetch)
+    monkeypatch.setattr(v, "to_text", lambda body: body.decode())
+    assert v.main([]) == 0
+    out = capsys.readouterr().out
+    assert out.count("MANUAL") == len(manual) and "by a recent hand check" in out
+
+
+def _raise():
+    raise RuntimeError("HTTP 403")

@@ -2,7 +2,7 @@
 # Open, update or close the issue that tracks commitment quotes that no longer match their
 # official source documents. Called by .github/workflows/verify-commitments.yml.
 #
-#   $1         the verifier's log (lines starting with OK / MISSING / ERROR)
+#   $1         the verifier's log (lines starting with OK / MANUAL / MISSING / ERROR)
 #   FAILED     "true" when the verifier failed (after its retry)
 #   RUN_URL    link to the workflow run
 #   GH_TOKEN, GH_REPO  used by the gh CLI
@@ -31,7 +31,9 @@ if [ "${FAILED:-}" = "true" ]; then
     echo "**What to do:** open each document, check whether the text moved or changed, update"
     echo "\`data/curated/commitments.json\` if needed, re-run \`python -m scripts.commitments.verify_sources\`"
     echo "and record the review date in \`reviewed_at\`. An \`ERROR\` line usually means the site was"
-    echo "unreachable or moved the document. This issue closes after the next check that finds every quote."
+    echo "unreachable or moved the document. If the site only refuses GitHub's servers, check the quote"
+    echo "from another network and record that in \`data/curated/manual_source_checks.json\` (accepted for"
+    echo "92 days). This issue closes after the next check that finds every quote."
   } > "$body"
   if [ -n "$existing" ]; then
     gh issue comment "$existing" --body-file "$body"
