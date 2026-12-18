@@ -205,10 +205,28 @@ the tip of `main` and merges that commit through a pull request once the full CI
 like the data update. It then tags the merge commit and publishes the release with notes generated
 from the merged pull requests (the workflows' own data and version pull requests are left out).
 
-The workflows open pull requests with the built-in `GITHUB_TOKEN`, so the repository setting
-**Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** must be on.
-If GitHub holds CI on such a pull request for approval, the run fails with that message: approve the
-CI run on the pull request and merge it once it passes.
+**Data bot GitHub App.** GitHub holds CI on pull requests opened with the built-in `GITHUB_TOKEN`
+until someone approves it, so the data and release workflows open and merge their pull requests as
+a small GitHub App owned by the repository owner when one is set up:
+
+1. **Settings → Developer settings → GitHub Apps → New GitHub App** (on the owner's account). Any
+   name, e.g. "Vision Zero Monitor data bot"; homepage: the repository URL; untick **Webhook →
+   Active**. Repository permissions: **Contents: Read and write**, **Pull requests: Read and
+   write**, **Actions: Read-only** (Metadata: Read-only is added automatically). "Only on this
+   account". Create it.
+2. On the App's page, note the **Client ID** and **Generate a private key** (a `.pem` file is
+   downloaded).
+3. **Install App** → this repository only.
+4. In this repository: **Settings → Secrets and variables → Actions** → **Variables**: add
+   `DATA_BOT_CLIENT_ID` = the Client ID; **Secrets**: add `DATA_BOT_PRIVATE_KEY` = the full contents
+   of the `.pem` file. Then delete the downloaded file.
+
+The App is not a bypass actor: its pull requests still need the three CI checks. Without the
+variable, the workflows fall back to `GITHUB_TOKEN` (the setting **Settings → Actions → General →
+Allow GitHub Actions to create and approve pull requests** must then be on); if GitHub holds CI on
+such a pull request, the run fails with that message: approve the CI run on the pull request and
+merge it once it passes. A merge made as the App also triggers `deploy.yml` by itself, so a data
+update then deploys the same commit twice (one after the other); that is harmless.
 
 ## Known limitations
 

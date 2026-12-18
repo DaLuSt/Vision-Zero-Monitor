@@ -149,11 +149,14 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
   checks required, no bypass), and `GITHUB_TOKEN` cannot be a bypass actor, so the
   workflows commit to a branch and `scripts/ci/merge-via-pr.sh` opens a pull
   request, waits for the `ci.yml` run that the pull request triggers and merges once
-  it passes. GitHub may hold that run until someone approves it (pull requests from
-  `github-actions[bot]` can count as a first-time contributor's); the workflow then
-  fails with that message and the pull request is approved and merged by hand. The `update-data` workflow then calls `deploy.yml` as a reusable workflow
-  (that merge triggers no deploy of its own, so there is no double deploy). Merges
-  by people trigger `deploy.yml` directly.
+  it passes. GitHub holds that run until someone approves it when the pull request
+  is opened with `GITHUB_TOKEN`, so the workflows act as the repository's data bot
+  GitHub App when one is set up (README, "Releases"); a run held anyway makes the
+  workflow fail with that message, and the pull request is approved and merged by
+  hand. The `update-data` workflow then calls `deploy.yml` as a reusable workflow,
+  because a merge made with `GITHUB_TOKEN` triggers no deploy of its own; a merge
+  made as the App does, so the same commit is then deployed twice, one run after the
+  other. Merges by people trigger `deploy.yml` directly.
 * **Releases:** `release.yml` (manual, or called by `update-data` after a deploy that
   brought a new reference year) bumps the version in `CITATION.cff` and
   `package.json`, merges that through a pull request once `ci.yml` passes on it, and

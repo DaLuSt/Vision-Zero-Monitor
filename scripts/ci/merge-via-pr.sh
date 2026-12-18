@@ -5,10 +5,11 @@
 #
 # Pushes HEAD to a new branch, opens a pull request, waits for the CI run that the
 # pull request triggers (ci.yml, pull_request event) and merges once it has passed.
-# Only that run counts towards the ruleset's required checks. GitHub may hold a CI run
-# on a pull request opened by github-actions[bot] until someone approves it; the script
-# then stops and says so, and the pull request is left open for approval and merging
-# by hand. If CI fails, the pull request is also left open and the script exits 1.
+# Only that run counts towards the ruleset's required checks. GitHub holds the CI run
+# on a pull request opened by github-actions[bot] (GITHUB_TOKEN) until someone approves
+# it, so the workflows pass the data bot GitHub App's token when one is set up. If a run
+# is held anyway, the script stops and says so, and the pull request is left open for
+# approval and merging by hand. If CI fails, the pull request is also left open and the script exits 1.
 #
 # Called by update-data.yml and release.yml. Inputs come from environment variables
 # only (never interpolated into the script):
@@ -16,8 +17,9 @@
 #   BRANCH     name of the branch to create, e.g. data/refresh-123456789
 #   PR_TITLE   pull request title
 #   PR_BODY    pull request body
-#   GH_TOKEN   token for the gh CLI (needs contents and pull-requests: write,
-#              actions: read)
+#   GH_TOKEN   token for the gh CLI: the data bot GitHub App's, else GITHUB_TOKEN
+#              (needs contents and pull-requests: write, actions: read). The branch is
+#              pushed with the credentials actions/checkout stored, the same token.
 #
 # Writes merge_sha=<sha of the merge commit on main> to $GITHUB_OUTPUT.
 set -euo pipefail
