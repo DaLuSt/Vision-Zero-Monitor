@@ -113,6 +113,9 @@ Entities (generated JSON files in `public/data/`):
 | `metadata.json` | Schema version, `generated_at`, sources (URLs, dataset ids, publication + retrieval timestamps), targets, coverage, validation results, revision summary. |
 | `latest.json` | Concise summary: latest EU figures, baseline, target, per-country latest values. |
 | `pipeline_status.json` | Outcome of the last recorded pipeline run (written on success *and* failure). |
+| `legislation.json` | EU road safety acts and Commission proposals with their lifecycle and relations (section 8). |
+| `commitments.json` | Policy commitments with quotes, targets and calculated outcomes (section 8). |
+| `preliminary.json` | The Commission's road deaths for the year after Eurostat's latest, as a separate provisional series. |
 
 JSON Schemas for each file live in `schemas/` and are enforced by the pipeline
 (`validate.py`) and by CI (`pytest`).
@@ -130,6 +133,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 | Source | Machine-readable | Used for |
 | --- | --- | --- |
 | Eurostat `tran_sf_roadus` | Yes (API) | Primary: annual road deaths, EU27 + Member States, 1999→ |
+| Eurostat `tran_sf_roadve`, `tran_sf_roadro` | Yes (API) | Breakdowns by mode of transport and type of road |
 | Eurostat `demo_gind` (AVG) | Yes (API) | Denominator for rates per million |
 | Eurostat `sdg_11_40` | Yes (API) | Cross-check of counts and rates (warnings only) |
 | DG MOVE / ERSO statistics pages | Partly (one `.xlsx`; next-year figures in an HTML table on the news page) | Next-year figures curated by hand as a separate preliminary series (`preliminary.json`) |
@@ -189,9 +193,10 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
   produce weekly figures.
 * Eurostat publishes no observation status flag for death counts. These
   values are mapped to `status: "unknown"` (see METHODOLOGY.md).
-* The EU aggregate per-million rate in `tran_sf_roadus` is inconsistent with its
-  own counts (see DATA_SOURCES.md). Rates are therefore derived from counts and
-  official average population, and cross-checked against `sdg_11_40`.
+* Eurostat publishes per-million rates in `tran_sf_roadus` as whole numbers only, and
+  until its November 2026 release the EU aggregate did not match its own counts (see
+  DATA_SOURCES.md). Rates are therefore derived from counts and official average
+  population, and cross-checked against `sdg_11_40`.
 * The Commission's figures for the year after Eurostat's latest are curated by hand
   (`data/curated/preliminary_fatalities.json` → `scripts/preliminary/build.py` →
   `public/data/preliminary.json`), shown as a separate provisional series and never
@@ -201,7 +206,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 * Pipeline status shown on the site is the last *recorded* outcome; runs whose
   outcome and data did not change are not committed (see METHODOLOGY.md).
 * Coverage is the EU-27; the legislation register covers EU-level acts only; commitments
-  cover EU and global documents and a first set of national strategies.
+  cover EU and global documents and 12 national strategies.
 
 ## 8. Legislation and policy commitments
 
@@ -223,12 +228,14 @@ Implemented as described in section 2 and METHODOLOGY.md ("Legislation register"
 * **Tests** replay saved SPARQL responses (`tests/fixtures/legislation_2026-10-15/`),
   so the suite runs offline.
 
-### Policy commitments (implemented: EU and global)
+### Policy commitments (implemented: EU, global and national)
 
 Commitments are published as documents, not data, so they are curated by hand in
 `data/curated/commitments.json` (schema `commitments_curated`). Each entry carries a
 verbatim quote, its location and a link to the official document;
-`scripts/commitments/verify_sources.py` (manual, needs network) re-checks every quote.
+`scripts/commitments/verify_sources.py` (needs network) re-checks every quote; the workflow
+`verify-commitments.yml` runs it every month and opens an issue on a problem. Sources that
+refuse GitHub's servers can be checked by hand (`data/curated/manual_source_checks.json`).
 
 ```
  data/curated/commitments.json   (reviewed by hand)      public/data/observations.json

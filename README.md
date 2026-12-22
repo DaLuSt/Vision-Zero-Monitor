@@ -28,7 +28,7 @@ figure and every claim links back to an official source.
 | **Road safety progress** | Official road deaths for the 27 EU Member States, rates per million, trends since 1999, deaths by road user, mode of transport, age, sex and type of road | ✅ Live |
 | **Progress towards Vision Zero** | 2030 fatality benchmark (−50 %) measured from 2019 as in the Commission's own monitoring, progress share and an analytical straight-line path | ✅ Live (fatalities only; serious injuries not yet covered) |
 | **Legislation** | EU road safety acts and pending Commission proposals: adoption, entry into force, in-force status, transposition deadlines, amendments and repeals, linked to EUR-Lex | ✅ Live (EU acts) |
-| **Policy commitments** | EU and global targets and declarations, quoted from the official texts and compared with the official figures | ✅ Live (EU, global and national strategies: ES, PL, DE, NL, SE, AT, HR, CZ, SI, SK, LV, EE) |
+| **Policy commitments** | EU, global and national targets and declarations, quoted from the official texts and compared with the official figures | ✅ Live (EU, global and national strategies: ES, PL, DE, NL, SE, AT, HR, CZ, SI, SK, LV, EE) |
 
 Geographic coverage today is the **EU-27**. Extending it to other European countries
 (EFTA, candidate countries) is planned where comparable official data exist. Planned
@@ -52,13 +52,13 @@ every item, and no interpretation presented as fact. See [docs/SCOPE.md](docs/SC
 | --- | --- |
 | How many people die on EU roads? | Overview KPI cards (latest reference year, EU27) |
 | How has this changed? | EU trend chart (1999→), deaths or per million inhabitants |
-| What is the picture for one country? | Country pages (e.g. [Netherlands](https://dalust.github.io/Vision-Zero-Monitor/#/countries/NL)): deaths and rate with the EU comparison and rank, who dies, EU commitments covering the country, upcoming transposition deadlines |
+| What is the picture for one country? | Country pages (e.g. [Netherlands](https://dalust.github.io/Vision-Zero-Monitor/#/countries/NL)): deaths and rate with the EU comparison and rank, who dies, EU commitments and the national strategy covering the country, upcoming transposition deadlines |
 | Which Member States have the highest rates? | Countries: sortable table + per-country detail |
 | Who dies: pedestrians, cyclists, motorcyclists…? | [Road users](https://dalust.github.io/Vision-Zero-Monitor/#/road-users): deaths by road user, mode of transport, age, sex and type of road, latest year and trends, per country |
 | How does my country compare? | [Chart builder](https://dalust.github.io/Vision-Zero-Monitor/#/charts): graphs for the EU total and any Member States, for all deaths or one group (e.g. cyclists), as deaths, per million or index 2019 = 100; PNG/CSV download; shareable link |
 | Is the EU on course for 2030? | 2030 benchmark (−50 %) from 2019, progress share, linear analytical path; both baselines (2019 and the stated 2020) on the commitments page |
 | Which EU road safety rules apply, and what is in the pipeline? | [Legislation](https://dalust.github.io/Vision-Zero-Monitor/#/legislation): acts in force, pending Commission proposals, upcoming transposition deadlines, searchable register with links to EUR-Lex |
-| What has the EU committed to, and how do the figures compare? | [Commitments](https://dalust.github.io/Vision-Zero-Monitor/#/commitments): EU and global targets quoted word for word, target values next to official figures, chart of EU road deaths against every measurable target |
+| What have the EU and Member States committed to, and how do the figures compare? | [Commitments](https://dalust.github.io/Vision-Zero-Monitor/#/commitments): EU, global and national targets quoted word for word, target values next to official figures, chart of EU road deaths against every measurable target |
 | Where are data incomplete or uncertain? | Status badges, data freshness panel, validation warnings, data explorer + CSV |
 
 ## Data sources
@@ -70,7 +70,8 @@ every item, and no interpretation presented as fact. See [docs/SCOPE.md](docs/SC
 | Eurostat [`tran_sf_roadro`](https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table) | Deaths by type of road (urban, rural, motorway) |
 | Eurostat [`demo_gind`](https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table) (`AVG`) | Average population → rates per million |
 | Eurostat [`sdg_11_40`](https://ec.europa.eu/eurostat/databrowser/view/sdg_11_40/default/table) | Independent cross-check |
-| Official policy documents (Commission, Council, UN; listed in [DATA_SOURCES.md §7](docs/DATA_SOURCES.md)) | Policy commitments: verbatim quotes and targets, curated in `data/curated/commitments.json` |
+| European Commission, [road safety statistics for 2025](https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en) | Preliminary 2025 road deaths, shown separately as provisional; curated in `data/curated/preliminary_fatalities.json` |
+| Official policy documents (Commission, Council, UN, national governments; listed in [DATA_SOURCES.md §7](docs/DATA_SOURCES.md)) | Policy commitments: verbatim quotes and targets, curated in `data/curated/commitments.json` |
 | Publications Office of the EU, [Cellar SPARQL endpoint](https://publications.europa.eu/webapi/rdf/sparql) (EUR-Lex metadata) | Legislation register: acts indexed EuroVoc “road safety” + curated additions |
 
 Details: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) (including candidate sources for the
@@ -116,6 +117,10 @@ python -m scripts.legislation.run --from-raw tests/fixtures/legislation_2026-10-
 # Policy commitments (curated) → targets measured against the official figures
 python -m scripts.commitments.build
 python -m scripts.commitments.verify_sources       # re-check every quote (network, needs pdftotext)
+
+# Preliminary Commission figures (curated)
+python -m scripts.preliminary.build
+python -m scripts.preliminary.build --verify       # compare with the Commission's table (network)
 ```
 
 Both pipelines exit `0` when data were updated or unchanged and `1` on failure. On
@@ -125,8 +130,10 @@ statistics pipeline records the failure in `public/data/pipeline_status.json`).
 ## Repository layout
 
 ```
-.github/workflows/   ci.yml · update-data.yml (weekly) · deploy.yml (Pages)
-docs/                SCOPE · ARCHITECTURE · DATA_SOURCES · METHODOLOGY · IMPLEMENTATION_PLAN
+.github/workflows/   ci.yml · update-data.yml (weekly) · deploy.yml (Pages) · release.yml ·
+                     verify-commitments.yml (monthly quote check)
+docs/                SCOPE · ARCHITECTURE · DATA_SOURCES · METHODOLOGY · IMPLEMENTATION_PLAN ·
+                     NATIONAL_OPEN_DATA · review checklists (data, accessibility)
 schemas/             JSON Schemas for every public data file
 scripts/data_pipeline/
   config.py          sources, geography, indicators, target, breakdown mapping, thresholds
@@ -140,8 +147,10 @@ scripts/data_pipeline/
 scripts/legislation/ EUR-Lex metadata → legislation.json (SPARQL queries, register, validation, CLI)
 scripts/commitments/ curated commitments + observations → commitments.json; quote verification
 scripts/preliminary/ curated Commission figures for the next year → preliminary.json; --verify
-data/curated/        hand-curated, reviewed inputs (commitments.json, preliminary_fatalities.json)
-scripts/ci/          failure-alert script used by the weekly workflow
+scripts/release/     version bump for the release workflow
+scripts/ci/          workflow scripts: merge through a pull request, failure and quote alerts
+data/curated/        hand-curated, reviewed inputs (commitments.json, preliminary_fatalities.json,
+                     manual_source_checks.json)
 public/data/         published, validated JSON (versioned in Git)
 src/                 React app (components/, features/, lib/, types/)
 tests/               pytest suite + saved Eurostat and SPARQL responses
@@ -154,9 +163,9 @@ One-time repository settings:
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. **Settings → Actions → General → Workflow permissions:** the workflows declare
-   their own minimal `permissions:`; the data job needs `contents: write` to push to
-   `main`. If `main` is protected, allow `github-actions[bot]` to push or change the
-   update job to open a pull request instead. The alert job needs `issues: write`
+   their own minimal `permissions:`; the data job needs `contents: write` and
+   `pull-requests: write`, because it merges its commit into the protected `main` through a
+   pull request (see "Data bot GitHub App" under [Releases](#releases)). The alert job needs `issues: write`
    (declared in the workflow) to open the failure issue.
 3. Merge to `main`. `deploy.yml` runs on every push to `main`: it runs the Python and
    frontend tests, builds the site and deploys it.
@@ -172,7 +181,7 @@ absolute base path, build with `VITE_BASE_PATH=/your/path/ npm run build`.
 
 `update-data.yml` runs every **Monday 06:00 UTC** and on demand:
 
-1. Fetch the four Eurostat datasets and query EUR-Lex metadata for the legislation
+1. Fetch the five Eurostat datasets and query EUR-Lex metadata for the legislation
    register (raw responses uploaded as a 30-day artifact).
 2. Parse JSON-stat, normalise to observations and breakdowns, derive rates, map status flags.
 3. Validate (schemas, invariants, cross-checks, revisions vs. the last published data).
@@ -183,8 +192,8 @@ absolute base path, build with `VITE_BASE_PATH=/your/path/ npm run build`.
    that requires a pull request and the three CI checks, also for the workflows.
 6. If anything fails → previous data kept, failure recorded in
    `pipeline_status.json` (committed and deployed so the site shows it), job fails red.
-   The statistics and the legislation register are independent: a failure in one does
-   not stop the other from updating.
+   The statistics, the legislation register, the commitments and the preliminary figures are
+   separate steps: a failure in one does not stop the others from updating.
 7. A failed refresh or deploy opens a GitHub issue labelled `data-refresh-failure`
    (or comments on the one already open); the next successful run closes it.
    Watch the repository's issues to get these alerts by email.
@@ -231,7 +240,7 @@ update then deploys the same commit twice (one after the other); that is harmles
 ## Known limitations
 
 * Statistics are annual with a lag; the latest reference year (2024 as of Dec 2026)
-  is ~23 months old. The European Commission's figures for the following year (2025),
+  ended almost two years ago. The European Commission's figures for the following year (2025),
   published before Eurostat's, are shown separately as **preliminary** on the overview
   and country pages (curated in `data/curated/preliminary_fatalities.json`); they are
   not used in charts, rankings or target calculations.
@@ -239,8 +248,8 @@ update then deploys the same commit twice (one after the other); that is harmles
 * Eurostat publishes no status flags for death counts, so they display as
   “No status flag” rather than “final”.
 * The fatality benchmark does not cover the serious-injury half of the 2030 objective.
-* Eurostat's published EU per-million rate in `tran_sf_roadus` is inconsistent with its
-  counts; rates are derived instead (see DATA_SOURCES.md).
+* Rates per million are derived from counts and average population, because Eurostat
+  publishes them in `tran_sf_roadus` as whole numbers only (see DATA_SOURCES.md).
 * EU breakdowns are comparable only from 2016 (by type of road from 2020: Malta did not report 2019).
 * The dashboard shows the most recent *recorded* pipeline run; unchanged runs are not
   committed (full history is in GitHub Actions).
@@ -249,8 +258,9 @@ update then deploys the same commit twice (one after the other); that is harmles
   it does not assess Member State compliance. Its selection follows the Publications
   Office's “road safety” indexing plus a short curated list.
 * Policy commitments cover EU and global documents and national strategies for Spain, Poland,
-  Germany, the Netherlands, Sweden, Austria, Croatia, Czechia, Slovenia, Slovakia, Latvia and Estonia only so far, and serious-injury targets cannot be measured: no official EU-wide MAIS3+ series exists yet
-  (see [DATA_SOURCES.md](docs/DATA_SOURCES.md) §8).
+  Germany, the Netherlands, Sweden, Austria, Croatia, Czechia, Slovenia, Slovakia, Latvia
+  and Estonia only so far. Serious-injury targets cannot be measured: no official EU-wide MAIS3+
+  series exists yet (see [DATA_SOURCES.md](docs/DATA_SOURCES.md) §8).
 
 ## Contributing
 
@@ -269,7 +279,7 @@ release is archived on Zenodo with a DOI: version 1.0.0 is
 ## License
 
 Code: [MIT](LICENSE). Data: © European Union, Eurostat — reuse subject to the
-[Eurostat copyright notice](https://ec.europa.eu/eurostat/about-us/policies/copyright).
+[Eurostat copyright notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice).
 Legislation metadata: © European Union, EUR-Lex — reuse under Commission Decision 2011/833/EU.
 Vision Zero Monitor is an independent project, not affiliated with or endorsed by the
 European Commission.

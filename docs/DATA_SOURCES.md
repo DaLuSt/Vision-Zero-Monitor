@@ -44,7 +44,8 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
   unknown age is 0.4–0.9 % and of unknown sex 0.1–0.5 %.
 * **Geography:** `EU27_2020` and the 27 Member States (Eurostat codes; Greece = `EL`).
 * **Reference period:** calendar years 1999–2024 (`OBS_PERIOD_OVERALL_LATEST` = 2024).
-* **Publication date:** `UPDATE_DATA` annotation = 2026-08-25T23:00:00+02:00.
+* **Publication date:** `UPDATE_DATA` annotation; at the first assessment 2026-08-25T23:00:00+02:00,
+  latest release 5 Nov 2026.
 * **Status:** the response contains **no observation status flags** at all.
   Values are therefore mapped to `unknown` (see METHODOLOGY.md).
 * **Cadence:** annual, following DG MOVE's release (ESMS §8.1 “Following DG MOVE”).
@@ -52,16 +53,16 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
 * **Definition:** killed immediately or dying within 30 days, excluding suicides;
   correction coefficients for countries not using the 30-day definition (ESMS).
 * **Known limitations:**
-  * The EU27_2020 value for `unit=P_MHAB` is **inconsistent** with the dataset's own
-    counts: e.g. 2024 shows 15 per million while 19,933 deaths ÷ ~450 million
-    inhabitants ≈ 44 per million (all 26 years affected). Member State `P_MHAB`
-    values are integers and occasionally differ by 1–6 % from counts ÷ average
-    population (different denominator/rounding). **This project therefore derives
-    rates itself** and reports the inconsistency as a validation warning.
+  * `P_MHAB` values are integers, and those of Member States occasionally differ by
+    1–6 % from counts ÷ average population (different denominator/rounding). **This
+    project therefore derives rates itself.** Until Eurostat's release of 5 Nov 2026 the
+    EU27_2020 value was also inconsistent with the dataset's own counts (2024 showed 15
+    per million instead of about 44); since then it agrees with the derived rate within
+    0.6 for all 26 years (checked 22 Dec 2026). The pipeline still warns if the two diverge.
   * The EU27 aggregate for 2003 differs from the sum of Member States by 1 death
     (warning, not corrected).
 * **License:** Eurostat reuse policy (Commission Decision 2011/833/EU): free reuse
-  with acknowledgement of the source. https://ec.europa.eu/eurostat/about-us/policies/copyright
+  with acknowledgement of the source. https://ec.europa.eu/eurostat/web/main/help/copyright-notice
 * **Transformations:** JSON-stat → flat cells; one observation per geo × year
   (explicit `null` + `status: "missing"` where no value); integer check;
   `UPDATE_DATA` converted to UTC → `source_published_at`.
@@ -102,9 +103,9 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
 * **Variable:** `indic_de=AVG` — average population of the year (mean of 1 January
   of the year and the next year). This is the same denominator Eurostat uses for
   `sdg_11_40`.
-* **Status:** flagged; e.g. EU27_2020 2024 = 450,068,417 with flag `ep`
+* **Status:** flagged; e.g. EU27_2020 2024 = 450,669,521 with flag `ep`
   (estimated, provisional); France 2023–2025 `p`.
-* **Publication date:** `UPDATE_DATA` = 2026-09-30T23:00:00+02:00.
+* **Publication date:** `UPDATE_DATA`; latest release 27 Oct 2026.
 * **Transformation:** used as `population_average` observations and as the
   denominator of `road_fatalities_per_million` (see METHODOLOGY.md).
 

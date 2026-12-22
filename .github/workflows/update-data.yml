@@ -26,6 +26,7 @@ jobs:
       message: ${{ steps.pipeline.outputs.message }}
       legislation: ${{ steps.legislation.outputs.legislation_outcome }}
       commitments: ${{ steps.commitments.outputs.commitments_outcome }}
+      preliminary: ${{ steps.preliminary.outputs.preliminary_outcome }}
       new_year: ${{ steps.year.outputs.new_year }}
       latest_period: ${{ steps.year.outputs.latest_period }}
     steps:
@@ -163,7 +164,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### Data update: statistics ${{ steps.pipeline.outputs.outcome || 'error' }}, legislation ${{ steps.legislation.outputs.legislation_outcome || 'error' }}, commitments ${{ steps.commitments.outputs.commitments_outcome || 'error' }}"
+            echo "### Data update: statistics ${{ steps.pipeline.outputs.outcome || 'error' }}, legislation ${{ steps.legislation.outputs.legislation_outcome || 'error' }}, commitments ${{ steps.commitments.outputs.commitments_outcome || 'error' }}, preliminary figures ${{ steps.preliminary.outputs.preliminary_outcome || 'error' }}"
             echo ""
             echo '```json'
             cat public/data/pipeline_status.json 2>/dev/null || echo "{}"
@@ -244,4 +245,5 @@ jobs:
           MESSAGE: ${{ needs.update.outputs.message }}
           LEGISLATION_OUTCOME: ${{ needs.update.outputs.legislation }}
           COMMITMENTS_OUTCOME: ${{ needs.update.outputs.commitments }}
+          PRELIMINARY_OUTCOME: ${{ needs.update.outputs.preliminary }}
         run: bash scripts/ci/refresh-alert.sh

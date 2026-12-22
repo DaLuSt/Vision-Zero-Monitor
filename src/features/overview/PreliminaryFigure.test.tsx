@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import type { Preliminary } from '../../types/data';
 import { makeDataset } from '../../test/fixtures';
+import { Sources } from '../about/Sources';
 import { PreliminaryFigure } from './PreliminaryFigure';
 
 /** SYNTHETIC: a preliminary file for the year after the fixture's latest Eurostat year. */
@@ -41,6 +42,14 @@ describe('Preliminary figure', () => {
     render(<PreliminaryFigure data={data} geo="DE" name="Germany" />);
     expect(screen.getByText(/From national sources; it can still change/)).toBeInTheDocument();
     expect(screen.queryByText(/compared with Eurostat/)).not.toBeInTheDocument();
+  });
+
+  it('is listed on the sources page as a separate, provisional source', () => {
+    const { rerender } = render(<Sources data={makeDataset({ preliminary: makePreliminary() })} />);
+    expect(screen.getByRole('heading', { name: 'Synthetic preliminary figures (preliminary 2024 figures)' })).toBeInTheDocument();
+    expect(screen.getByText(/Shown on the overview and country pages until Eurostat publishes 2024/)).toBeInTheDocument();
+    rerender(<Sources data={makeDataset({ preliminary: makePreliminary({ superseded: true }) })} />);
+    expect(screen.getByText(/No longer shown on the site: Eurostat has published 2024/)).toBeInTheDocument();
   });
 
   it('shows nothing once Eurostat has published the year, or without the file', () => {

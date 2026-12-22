@@ -125,7 +125,7 @@ export function DataFiles() {
       <h3>Reuse and citation</h3>
       <p>
         Statistics: © European Union, Eurostat, reuse subject to the{' '}
-        <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">Eurostat copyright notice</a>. Legislation
+        <a href="https://ec.europa.eu/eurostat/web/main/help/copyright-notice">Eurostat copyright notice</a>. Legislation
         metadata and quoted documents: © European Union, reuse under Commission Decision 2011/833/EU. Cite the official
         source of a figure first; see the <a href="#/about">About page</a> for how to cite this site. Methods are in the{' '}
         <a href="#/methodology">methodology</a>.

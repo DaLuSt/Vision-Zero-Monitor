@@ -42,9 +42,9 @@ the row). *API* links return the number directly as JSON: look for `"value":{"0"
 | Eurostat release of `tran_sf_roadus` (shown on *Sources & freshness*) | |
 | Result | ☐ All passed ☐ Issues found (links): |
 
-Expected values below were taken from the published data on **15 Oct 2026** (Eurostat
-release of `tran_sf_roadus` and `tran_sf_roadve`: 25 Aug 2026; `demo_gind` and `sdg_11_40`:
-30 Sep 2026). If the site shows a newer release, update the *Expected* column from the
+Expected values below were taken from the published data on **22 Dec 2026** (Eurostat
+release of `tran_sf_roadus`: 5 Nov 2026; `tran_sf_roadve` and `tran_sf_roadro`: 25 Aug 2026;
+`demo_gind` and `sdg_11_40`: 27 Oct 2026). If the site shows a newer release, update the *Expected* column from the
 site first, then compare with the source.
 
 ## A. Road deaths (counts) — `tran_sf_roadus`
@@ -73,13 +73,13 @@ value by 10).
 | --- | --- | --- | --- | --- | --- |
 | B1 | Netherlands 2024: recompute 566 ÷ average population × 1,000,000 | Countries table, rate column | [Population API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=NL&indic_de=AVG&time=2024) (17,993,485) | 31.5 | ☐ |
 | B2 | Netherlands 2024 vs `sdg_11_40` | same | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=NL&time=2024&tra_infr=TOTAL&unit=RT) | 3.1 per 100,000 (≈ 31) | ☐ |
-| B3 | EU-27 2024 vs `sdg_11_40` | Overview, rate KPI | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=EU27_2020&time=2024&tra_infr=TOTAL&unit=RT) | 44.3 (sdg: 4.4) | ☐ |
+| B3 | EU-27 2024 vs `sdg_11_40` | Overview, rate KPI | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=EU27_2020&time=2024&tra_infr=TOTAL&unit=RT) | 44.2 (sdg: 4.4) | ☐ |
 | B4 | Romania 2024 | Countries table | [Population API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=RO&indic_de=AVG&time=2024) | 77.6 | ☐ |
 
-**Note R.** Eurostat's own per-million column in `tran_sf_roadus` (unit `P_MHAB`) does not
-match its counts for the EU total (for example 127.8 published for 1999 against 43 implied).
-The site therefore does not use it; see DATA_SOURCES.md. Do not count a difference with that
-column as a failure.
+**Note R.** Eurostat's own per-million column in `tran_sf_roadus` (unit `P_MHAB`) has whole
+numbers only and a slightly different denominator, so it can differ from the site's rate (for
+example 128 against 127.8 for the EU in 1999). The site does not use it; see DATA_SOURCES.md. Do
+not count a small difference with that column as a failure.
 
 ## C. Status labels
 
@@ -130,10 +130,21 @@ tab.
 
 | # | Check | Where on the site | Source | Expected | Result |
 | --- | --- | --- | --- | --- | --- |
-| G1 | Release date of `tran_sf_roadus` | Sources & freshness | Data browser, “Last data update” | 25 Aug 2026 (Eurostat may show 25/08/2026 23:00 CEST) | ☐ |
+| G1 | Release date of `tran_sf_roadus` | Sources & freshness | Data browser, “Last data update” | 5 Nov 2026 (Eurostat may show 05/11/2026 23:00 CET) | ☐ |
 | G2 | Latest reference year | Header | Data browser | 2024 | ☐ |
 | G3 | Every chart and table names its source | Overview, Countries, Road users, Chart builder | — | Source line present | ☐ |
 | G4 | The PNG and CSV downloads from the chart builder contain the same values as the chart | Chart builder → CSV | — | Same values | ☐ |
+
+## H. Policy commitments and preliminary figures
+
+| # | Check | Where on the site | Source | Expected | Result |
+| --- | --- | --- | --- | --- | --- |
+| H1 | One EU quote, word for word | Commitments → European Union | The linked document, at the stated location | Quote found | ☐ |
+| H2 | One national strategy: quote, translation and target | Commitments → National strategies | The linked document | Quote found; translation and target correct | ☐ |
+| H3 | Slovenia: at most 50 deaths in 2030, from 102 in 2019 | Countries → Slovenia | Resolution quoted on the site; [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=SI&time=2019&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 102 (2019), 68 (2024), change −33.3 % | ☐ |
+| H4 | Preliminary 2025 figure, EU-27 | Overview | [European Commission, 27 Oct 2026](https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en) | 19,350, marked “Provisional” | ☐ |
+
+Skip H4 once Eurostat has published 2025: the site then no longer shows the preliminary figure.
 
 ## Reporting
 

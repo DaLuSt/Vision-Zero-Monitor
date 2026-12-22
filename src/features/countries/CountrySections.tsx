@@ -4,7 +4,7 @@ import { fmtDate, fmtInt, fmtPct, fmtRate } from '../../lib/format';
 import { categoryRows, getDimension, latestCompletePeriod } from '../../lib/breakdowns';
 import { euComparison, inSentence, rankPhrase } from '../../lib/country';
 import { actCitation, actSubject, todayIso, upcomingDeadlines } from '../../lib/legislation';
-import { baselineLabel, FORM_LABEL, nationalFor } from '../../lib/commitments';
+import { baselineLabel, FORM_LABEL, isYearOnly, nationalFor } from '../../lib/commitments';
 import { scrollArea } from '../../lib/scrollArea';
 
 type Loaded<T> = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; doc: T };
@@ -79,7 +79,7 @@ function NationalStrategy({ c }: { c: Commitment }) {
     <div className="national-strategy">
       <p className="small">
         <strong>National road safety strategy:</strong> <a href={c.sources[0].url} rel="noopener noreferrer">{c.sources[0].title}</a>
-        <span className="muted"> · {c.issuer}, {c.date}</span>
+        <span className="muted"> · {c.issuer}, {isYearOnly(c.date) ? c.date : fmtDate(c.date)}</span>
       </p>
       <ul className="related-list">
         {c.targets.map((t) => {
@@ -93,7 +93,10 @@ function NationalStrategy({ c }: { c: Commitment }) {
                   {o.compare_year}: <strong>{fmtInt(o.compare_value)}</strong> ({fmtPct(o.change_pct)} since {baselineLabel(o)})
                 </span>
               ) : (
-                <span className="small muted"> — {t.not_measured_reason}</span>
+                <span className="small muted">
+                  {' '}— {t.not_measured_reason}
+                  {t.reference?.value != null && <> Official figure {t.reference.period}: <strong>{fmtInt(t.reference.value)}</strong> road deaths.</>}
+                </span>
               )}
             </li>
           );
@@ -129,7 +132,7 @@ export function CountryCommitments({ load, name, geo }: { load: () => Promise<Co
             {state.doc.commitments.filter((c) => c.level === 'eu').map((c) => (
               <li key={c.id}>
                 <a href={`#/commitments`}>{c.title}</a>
-                <span className="muted small"> · {FORM_LABEL[c.form]}, {c.date.length === 4 ? c.date : fmtDate(c.date)}</span>
+                <span className="muted small"> · {FORM_LABEL[c.form]}, {isYearOnly(c.date) ? c.date : fmtDate(c.date)}</span>
               </li>
             ))}
           </ul>

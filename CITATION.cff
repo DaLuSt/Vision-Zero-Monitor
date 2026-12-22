@@ -8,7 +8,7 @@ title: "Vision Zero Monitor: EU road safety statistics, legislation and commitme
 abstract: >-
   An open, static website and data pipelines that bring together official EU road
   safety statistics (Eurostat, CARE), EU road safety legislation (EUR-Lex metadata)
-  and EU and global road safety commitments, with full provenance for every value.
+  and EU, global and national road safety commitments, with full provenance for every value.
   Missing values are published as null, never estimated.
 authors:
   - family-names: Steur

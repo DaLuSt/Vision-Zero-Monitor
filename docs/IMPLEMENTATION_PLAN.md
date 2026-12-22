@@ -40,7 +40,8 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Failure alerts: failed refresh/deploy opens a `data-refresh-failure` issue; closed on recovery.
 * ✅ All actions pinned to Node 24 releases (checkout v7, setup-node v7, setup-python v7, upload-artifact v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
 * ✅ GitHub Pages enabled with GitHub Actions as source; first deploy succeeded 2026-10-14.
-* ⏳ Settings → Actions → General → Workflow permissions: *Read and write* (needed for the data commit), or keep read-only and rely on the explicit `permissions:` block (already set per job).
+* ✅ `main` protected by a ruleset (Nov 2026): pull request and the three CI checks required, no bypass. The data and release workflows merge their commits through pull requests (`scripts/ci/merge-via-pr.sh`).
+* ⏳ Data bot GitHub App (Dec 2026) set up so that CI on those pull requests is not held for approval; still to be confirmed by a run that has data to merge (issue #26).
 * ✅ First release merged (PR #1); manual **Update data** run succeeded (outcome `unchanged`).
 
 ## Milestone 5 — Quality and release 🔜
@@ -56,7 +57,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Public URL `https://dalust.github.io/Vision-Zero-Monitor/` serves the site (checked in Chromium after the rename).
 * ✅ Relative asset URLs, so renames and custom domains do not require reconfiguration.
 * ✅ Citation metadata (`CITATION.cff`, `.zenodo.json`); releases are archived on Zenodo with a DOI. Release 1.0.0 (17 Oct 2026): [10.5281/zenodo.23437734](https://doi.org/10.5281/zenodo.23437734); all versions: [10.5281/zenodo.23437733](https://doi.org/10.5281/zenodo.23437733).
-* ✅ Release workflow: by hand, or automatically when a new reference year is published; CI on `main` gates every release.
+* ✅ Release workflow: by hand, or automatically when a new reference year is published; CI on the version pull request gates every release.
 
 ## Milestone 6 — Breakdowns ✅
 
@@ -76,7 +77,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * Acceptance met: every act has a CELEX identifier and EUR-Lex link; dates and statuses are as recorded by the source; no compliance judgements.
 * 🔜 Next: timeline view per act; stage of pending proposals in Parliament and Council (needs a source assessment of the Legislative Observatory); national transposition measures (only as published by EUR-Lex, never as a compliance verdict).
 
-## Milestone 8 — Policy commitments pillar ✅ (first release: EU and global)
+## Milestone 8 — Policy commitments pillar ✅ (EU, global and 12 national strategies)
 
 * ✅ R5: source assessment (DATA_SOURCES.md §7): no machine-readable register exists, so commitments are curated with verbatim quotes; 10 quotes from 8 documents verified by `scripts/commitments/verify_sources.py`.
 * ✅ R6: schemas for curated input and published output; targets with indicator, reduction, baseline and target year; outcomes calculated from `observations.json` after every refresh.
@@ -86,6 +87,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Second batch of national strategies (AT, HR, CZ, SI), reviewed 6 Nov 2026; 25 quotes verified. Finland, Denmark, Romania and Portugal searched but not added (DATA_SOURCES §7).
 * ✅ Targets stated as a maximum (e.g. Slovenia: at most 50 deaths in 2030) are measured, with the stated number as the target value.
 * ✅ Third batch (SK, LV, EE), reviewed 17 Nov 2026. Lithuania, Bulgaria, Hungary, Luxembourg, Greece, Cyprus and Malta searched but not added (DATA_SOURCES §7).
+* ✅ Monthly quote check (`verify-commitments.yml`), with recorded hand checks for sources that refuse GitHub's servers.
 * 🔜 More national strategies; serious-injury targets once MAIS3+ data are covered.
 * Acceptance: each commitment cites its document; target type (binding, indicative, aspirational) is taken from the source.
 
@@ -97,7 +99,8 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 ## Milestone 10 — Country pages ✅ (first release)
 
 * ✅ Country pages bring the pillars together: deaths and rate with the EU comparison and rank, who dies (road user, mode of transport), EU commitments covering the country and its national strategy where covered, upcoming EU transposition deadlines (dates only, no compliance verdict).
-* ✅ National strategy and its target on the country page (first countries).
+* ✅ National strategy and its target on the country page (12 countries).
+* ✅ Preliminary 2025 figure (European Commission) on the overview and country pages, separate from the Eurostat series (Dec 2026).
 
 ## Outstanding decisions
 
