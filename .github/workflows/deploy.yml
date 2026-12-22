@@ -4,12 +4,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Called by update-data.yml after it commits new data (pushes made with
+  # Called by update-data.yml after every successful check, so the site shows when the
+  # sources were last checked, and after it commits new data (pushes made with
   # GITHUB_TOKEN do not trigger other workflows).
   workflow_call:
+    inputs:
+      checked_at:
+        description: When the calling run checked the sources (UTC, ISO 8601); empty to look it up
+        type: string
+        default: ""
 
 permissions:
   contents: read
+  actions: read # look up the last successful data update
   pages: write
   id-token: write
 
@@ -44,7 +51,28 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Find when the sources were last checked
+        # Given by update-data.yml, or else the start of its last successful run. Shown on
+        # the site as "Last checked"; left out if unknown.
+        id: checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED_AT: ${{ inputs.checked_at }}
+        run: |
+          at="$CHECKED_AT"
+          if [ -z "$at" ]; then
+            at=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/update-data.yml/runs?branch=main&status=success&per_page=1" \
+              --jq '.workflow_runs[0].run_started_at // empty') || at=""
+          fi
+          if ! [[ "$at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+            echo "::warning::Last check of the sources unknown; the site will not show it"
+            at=""
+          fi
+          echo "Sources last checked: ${at:-unknown}"
+          echo "at=$at" >> "$GITHUB_OUTPUT"
       - name: Build
+        env:
+          VITE_LAST_CHECKED: ${{ steps.checked.outputs.at }}
         # Relative asset URLs (vite base "./"): the site keeps working if the repository
         # is renamed or a custom domain is added, without rebuilding for a new path.
         run: npm run build

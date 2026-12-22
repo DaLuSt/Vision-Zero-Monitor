@@ -39,6 +39,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ `ci.yml` tests + build on pull requests.
 * ✅ Failure alerts: failed refresh/deploy opens a `data-refresh-failure` issue; closed on recovery.
 * ✅ All actions pinned to Node 24 releases (checkout v7, setup-node v7, setup-python v7, upload-artifact v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
+* ✅ “Last checked” date on the site: every successful weekly check redeploys it, without a commit (Dec 2026).
 * ✅ GitHub Pages enabled with GitHub Actions as source; first deploy succeeded 2026-10-14.
 * ✅ `main` protected by a ruleset (Nov 2026): pull request and the three CI checks required, no bypass. The data and release workflows merge their commits through pull requests (`scripts/ci/merge-via-pr.sh`).
 * ⏳ Data bot GitHub App (Dec 2026) set up so that CI on those pull requests is not held for approval; still to be confirmed by a run that has data to merge (issue #26).

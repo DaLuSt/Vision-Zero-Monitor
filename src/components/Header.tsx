@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Dataset } from '../types/data';
 import type { Route } from '../lib/router';
 import { fmtDate } from '../lib/format';
-import { REPO_URL } from '../lib/site';
+import { lastChecked, REPO_URL } from '../lib/site';
 
 const NAV: { href: string; label: string; pages: Route['page'][] }[] = [
   { href: '#/', label: 'Overview', pages: ['overview'] },
@@ -50,6 +50,7 @@ function StatusIndicator({ data }: { data: Dataset | null }) {
 export function Header({ route, data }: { route: Route; data: Dataset | null }) {
   const [open, setOpen] = useState(false);
   const refreshed = latestRetrieval(data);
+  const checked = lastChecked();
   const period = data?.metadata.coverage.period;
   return (
     <header className="site-header">
@@ -67,7 +68,7 @@ export function Header({ route, data }: { route: Route; data: Dataset | null }) 
         </div>
         {data && (
           <dl className="header-meta">
-            <div><dt>Data retrieved</dt><dd>{fmtDate(refreshed)}</dd></div>
+            <div><dt>{checked ? 'Last checked' : 'Data retrieved'}</dt><dd>{fmtDate(checked ?? refreshed)}</dd></div>
             <div><dt>Latest reference year</dt><dd>{period ?? 'Not available'}</dd></div>
             <div><dt>Data status</dt><dd><StatusIndicator data={data} /></dd></div>
           </dl>

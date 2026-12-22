@@ -185,7 +185,8 @@ absolute base path, build with `VITE_BASE_PATH=/your/path/ npm run build`.
    register (raw responses uploaded as a 30-day artifact).
 2. Parse JSON-stat, normalise to observations and breakdowns, derive rates, map status flags.
 3. Validate (schemas, invariants, cross-checks, revisions vs. the last published data).
-4. If the content hash is unchanged → no commit, no deploy.
+4. If the content hash is unchanged → no commit; the site is only redeployed with a new
+   “last checked” date.
 5. If changed and valid → run the test suite, commit `public/data/` to a branch, open a
    pull request, run CI on it and merge it into `main` once CI passes
    (`scripts/ci/merge-via-pr.sh`), then call `deploy.yml`. `main` is protected by a ruleset
@@ -251,7 +252,8 @@ update then deploys the same commit twice (one after the other); that is harmles
 * Rates per million are derived from counts and average population, because Eurostat
   publishes them in `tran_sf_roadus` as whole numbers only (see DATA_SOURCES.md).
 * EU breakdowns are comparable only from 2016 (by type of road from 2020: Malta did not report 2019).
-* The dashboard shows the most recent *recorded* pipeline run; unchanged runs are not
+* The dashboard shows when the sources were last checked successfully and the most recent
+  *recorded* pipeline run; unchanged runs are not
   committed (full history is in GitHub Actions).
 * The legislation register covers EU-level acts only. It shows dates and statuses as
   recorded in EUR-Lex metadata, not the stage of a proposal in Parliament or Council, and

@@ -38,7 +38,7 @@ the row). *API* links return the number directly as JSON: look for `"value":{"0"
 | --- | --- |
 | Reviewer | |
 | Date of review | |
-| Site version (date on *Sources & freshness*, “Data retrieved”) | |
+| Site version (*Sources & freshness*, “Data retrieved”) | |
 | Eurostat release of `tran_sf_roadus` (shown on *Sources & freshness*) | |
 | Result | ☐ All passed ☐ Issues found (links): |
 

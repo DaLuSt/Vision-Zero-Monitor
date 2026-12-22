@@ -216,9 +216,15 @@ large revisions.
 
 `pipeline_status.json` is written when data change and whenever a run fails (and
 on the first successful run after a failure). Runs that succeed with unchanged data
-are not committed, to avoid weekly no-op commits and deployments; the site
-therefore labels the field “most recent *recorded* pipeline run” and links to the
-full run history on GitHub Actions.
+are not committed, to avoid weekly no-op commits; the site therefore labels the field
+“most recent *recorded* pipeline run” and links to the full run history on GitHub Actions.
+
+**Sources last checked** is the start of the last weekly (or manual) update run in which every
+step succeeded: statistics, legislation, commitments and preliminary figures. It is set when the
+site is built (`deploy.yml`) and the site is redeployed after every successful check, also when
+nothing changed, so no commit is needed. A failed check leaves the date as it was. **Data
+retrieved** is when the published statistics were downloaded; it only moves when they change.
+The monthly quote check is separate and is not part of this date.
 
 ## Legislation register
 

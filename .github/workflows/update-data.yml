@@ -29,7 +29,11 @@ jobs:
       preliminary: ${{ steps.preliminary.outputs.preliminary_outcome }}
       new_year: ${{ steps.year.outputs.new_year }}
       latest_period: ${{ steps.year.outputs.latest_period }}
+      checked_at: ${{ steps.checked.outputs.at }}
     steps:
+      - name: Record the start of the check
+        id: start
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       # Pull requests opened with GITHUB_TOKEN get their CI held for approval, so the
       # workflow acts as the repository's own GitHub App when one is set up (repository
       # variable DATA_BOT_CLIENT_ID, secret DATA_BOT_PRIVATE_KEY; see README "Releases").
@@ -195,15 +199,26 @@ jobs:
           echo "::error::Legislation register update failed; the previous legislation.json was kept. See the log above."
           exit 1
 
+      - name: Report a successful check
+        # Reached only when every step above passed, with or without new data.
+        id: checked
+        env:
+          STARTED_AT: ${{ steps.start.outputs.at }}
+        run: echo "at=$STARTED_AT" >> "$GITHUB_OUTPUT"
+
   deploy:
     needs: update
-    # Also deploy after a recorded failure so the site shows the failed check.
-    if: always() && needs.update.outputs.changed == 'true'
+    # Deploy after every successful check, also without new data, so the site shows when the
+    # sources were last checked; and after a recorded failure, so it shows the failed check.
+    if: always() && (needs.update.result == 'success' || needs.update.outputs.changed == 'true')
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      checked_at: ${{ needs.update.outputs.checked_at }}
 
   release:
     # A minor release once the site shows a new reference year; Zenodo then mints its DOI.
