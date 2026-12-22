@@ -1,7 +1,7 @@
 {
   "name": "vision-zero-monitor",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vision Zero Monitor – open-source platform monitoring Europe's road safety progress, legislation, policy commitments, and progress towards Vision Zero",
   "license": "MIT",
   "type": "module",
