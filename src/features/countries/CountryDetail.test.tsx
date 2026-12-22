@@ -70,6 +70,22 @@ describe('Country page', () => {
     expect(within(section).queryByText(/not yet covered by this site/)).not.toBeInTheDocument();
   });
 
+  it('shows the latest official figure and a readable date for a national target that is not measured', async () => {
+    window.location.hash = '#/countries/NL';
+    await new Promise((r) => setTimeout(r, 0));
+    const doc = makeCommitmentsWithNational();
+    const national = doc.commitments[doc.commitments.length - 1];
+    national.date = '2025-12-18';
+    Object.assign(national.targets[0], {
+      outcomes: [], not_measured_reason: 'Not a single-year target.', reference: { period: 2023, value: 560, status: 'unknown' },
+    });
+    render(<App load={() => Promise.resolve(makeDataset())} loadRegister={() => Promise.resolve(makeLegislation())}
+      loadPledges={() => Promise.resolve(doc)} />);
+    const section = await screen.findByRole('region', { name: 'Commitments covering the Netherlands' });
+    expect(await within(section).findByText(/Not a single-year target/)).toHaveTextContent('Official figure 2023: 560 road deaths.');
+    expect(within(section).getByText(/18 Dec 2025/)).toBeInTheDocument();
+  });
+
   it('lists upcoming transposition deadlines without judging compliance', async () => {
     vi.useFakeTimers({ now: new Date('2026-10-15T12:00:00Z'), shouldAdvanceTime: true, toFake: ['Date'] });
     await renderCountry('NL');

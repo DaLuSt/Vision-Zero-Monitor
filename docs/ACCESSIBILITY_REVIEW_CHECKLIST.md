@@ -48,7 +48,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | A2 | Press Tab once, then Enter | “Skip to content”; focus moves to the main content | ☐ |
 | A3 | List the landmarks | Banner, navigation “Main”, main, content info (footer) | ☐ |
 | A4 | Open “Road users” from the main navigation | The new page title “Road users · Vision Zero Monitor” is announced, or is read when you ask for it | ☐ |
-| A5 | List the headings on the overview | One level-1 heading “Vision Zero Monitor”, then level-2 “Key figures for the European Union”, “EU road fatalities over time”, “Data freshness” | ☐ |
+| A5 | List the headings on the overview | One level-1 heading “Vision Zero Monitor”, then level-2 “Key figures for the European Union”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “EU road fatalities over time”, “Data freshness” | ☐ |
 | A6 | Switch your system to dark mode and repeat A5 | Same result | ☐ |
 
 ## B. Figures and charts
@@ -72,7 +72,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | C5 | Legislation: open an act's details and its timeline | The timeline is a list named “Timeline of …”; upcoming steps are marked as upcoming | ☐ |
 | C6 | Data explorer: change a filter | The number of rows or an updated table is announced, or is easy to find | ☐ |
 | C7 | Commitments: move to a national strategy, e.g. Spain | The Spanish quote is read with Spanish pronunciation, then “Official English translation” and the English text | ☐ |
-| C8 | Country page (Netherlands): list the headings | “Netherlands”, “Who dies on the roads in the Netherlands”, “Commitments covering the Netherlands”, “Upcoming EU transposition deadlines”, “Data availability and sources” | ☐ |
+| C8 | Country page (Netherlands): list the headings | “Netherlands”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “Who dies on the roads in the Netherlands”, “Commitments covering the Netherlands”, “Upcoming EU transposition deadlines”, “Data availability and sources” | ☐ |
 
 ## D. Downloads and links
 

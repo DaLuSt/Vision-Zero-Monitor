@@ -14,13 +14,14 @@ source belongs in the project.
 | 1. Road safety progress | What is happening on Europe's roads? | ✅ Live |
 | 2. Progress towards Vision Zero | Are outcomes moving fast enough towards the agreed targets? | ✅ Live (fatalities) |
 | 3. Legislation | Which rules apply, and where are they in the legislative cycle? | ✅ Live (EU acts) |
-| 4. Policy commitments | What have governments committed to, and how do outcomes compare? | ✅ Live (EU and global) |
+| 4. Policy commitments | What have governments committed to, and how do outcomes compare? | ✅ Live (EU, global and 12 national strategies) |
 
 ### 1. Road safety progress (live)
 
 Official, harmonised statistics on road deaths: totals, rates per million inhabitants,
 trends since 1999, and breakdowns by road user, mode of transport, age, sex and type of road. Source: Eurostat
-(CARE data from DG MOVE) and Eurostat population data. Coverage: EU-27.
+(CARE data from DG MOVE) and Eurostat population data. The Commission's preliminary figure for the
+next year is shown separately, as provisional. Coverage: EU-27.
 
 Next candidates, each requiring its own source assessment: regional (NUTS 2) figures,
 combined breakdowns (e.g. age by mode of transport), and coverage of EFTA and candidate
@@ -33,8 +34,8 @@ on the way to close to zero road deaths by 2050. Live today: the fatality benchm
 from 2019 as in the European Commission's own monitoring (the commitments page also shows
 the 2020 baseline stated in the policy framework), progress made and a clearly labelled analytical straight-line path.
 Not yet covered: the serious-injury half of the objective (assessed: no official EU-wide
-MAIS3+ series exists yet, see DATA_SOURCES §8). National targets are covered for a first set
-of countries on the commitments and country pages.
+MAIS3+ series exists yet, see DATA_SOURCES §8). National targets are covered for 12
+countries on the commitments and country pages.
 
 ### 3. Legislation (live, EU acts)
 
@@ -51,7 +52,7 @@ Council, and national transposition measures as published by EUR-Lex.
 Out of scope: legal advice, and any assessment of whether a Member State complies with a
 law unless an official body has published that assessment (which is then cited).
 
-### 4. Policy commitments (live, EU and global)
+### 4. Policy commitments (live: EU, global and national)
 
 Targets and goals adopted by the EU institutions and the international community: the EU
 Road Safety Policy Framework 2021–2030 and earlier EU targets for 2010 and 2020, the Council's
@@ -60,9 +61,9 @@ Valletta conclusions, the 2050 Vision Zero goal, the Stockholm Declaration and U
 measured with the official statistics, the target value and the recorded figures are shown
 next to it, with a chart of EU road deaths against every measurable target.
 
-National strategies: a first selection (Spain, Poland, Germany, the Netherlands, Sweden), quoted in
-the original language with an English translation and measured against Eurostat's national
-figures where the document states a baseline. Next candidates: further national strategies,
+National strategies: 12 so far (Spain, Poland, Germany, the Netherlands, Sweden, Austria, Croatia,
+Czechia, Slovenia, Slovakia, Latvia and Estonia), quoted in the original language with an English translation and measured against Eurostat's national
+figures where the target allows it. Next candidates: further national strategies,
 and serious-injury targets once an official EU-wide MAIS3+ series is published.
 
 ## Principles (apply to every pillar)

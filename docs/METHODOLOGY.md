@@ -73,8 +73,9 @@ status(rate) = most cautious of status(deaths), status(population)
                order: missing < estimated < provisional < unknown < final
 ```
 
-Eurostat's own `P_MHAB` values in `tran_sf_roadus` are not used because the EU27
-aggregate is inconsistent with the counts (see DATA_SOURCES.md). The derived rate is
+Eurostat's own `P_MHAB` values in `tran_sf_roadus` are not used because they are
+whole numbers with a slightly different denominator, and the EU27 aggregate did not match the
+counts until Eurostat's November 2026 release (see DATA_SOURCES.md). The derived rate is
 checked against `sdg_11_40` (`RT` per 100,000 × 10) every run.
 
 ## Summary indicators
@@ -291,7 +292,10 @@ link to the official text. `python -m scripts.commitments.verify_sources` downlo
 document and checks that every quote occurs in it word for word (ignoring line breaks,
 hyphenation, quote-mark style and the spacing in “50 %”). The date of the last human
 review is stored as `reviewed_at` and shown on the page. The same check runs automatically
-every month (`verify-commitments.yml`) and opens an issue when a quote no longer matches.
+every month (`verify-commitments.yml`) and opens an issue when a quote no longer matches. A source that refuses or times out for GitHub's
+servers can be checked by hand from another network and recorded in
+`data/curated/manual_source_checks.json`; the monthly check accepts that for 92 days, and only
+while the source cannot be reached. A fetched document without the quote always raises the issue.
 
 **National strategies and translations.** A national strategy carries the country's Eurostat
 code (`geo`), and its targets are measured only against that country's Eurostat figures (the
@@ -304,7 +308,7 @@ an English `translation`:
   (not official)” and not checked automatically.
 
 National targets are shown on the commitments page and on the country page, but not drawn on
-the EU chart. A target stated against an **average of several years** (Sweden: 2017–2019) lists
+the EU chart. A target stated against an **average of several years** (Sweden and Austria: 2017–2019) lists
 those years in `baseline_average_of`; its baseline is the mean of the official figures for those
 years (missing if any year is missing) and is shown as “2017–2019 average”.
 

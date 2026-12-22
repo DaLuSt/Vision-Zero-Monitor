@@ -1,5 +1,5 @@
 import type { Dataset } from '../../types/data';
-import { fmtDateTime } from '../../lib/format';
+import { fmtDate, fmtDateTime } from '../../lib/format';
 import { DOCS_URL } from '../../lib/site';
 import { FreshnessPanel } from '../overview/FreshnessPanel';
 
@@ -44,12 +44,28 @@ export function Sources({ data }: { data: Dataset }) {
             <a href="https://eur-lex.europa.eu/">EUR-Lex</a>. Reuse under Commission Decision 2011/833/EU, © European Union.
           </p>
         </div>
+        {data.preliminary && (
+          <div className="source-card">
+            <h3>{data.preliminary.source.title} (preliminary {data.preliminary.period} figures)</h3>
+            <p className="muted small">Shown separately as provisional; not used in charts, rankings or targets</p>
+            <p>
+              {data.preliminary.source.publisher}, published {fmtDate(data.preliminary.source.date)}; entered by hand and
+              checked against the source table.{' '}
+              {data.preliminary.superseded
+                ? `No longer shown on the site: Eurostat has published ${data.preliminary.period}.`
+                : `Shown on the overview and country pages until Eurostat publishes ${data.preliminary.period}.`}
+            </p>
+            <p className="links"><a href={data.preliminary.source.url}>View source</a></p>
+          </div>
+        )}
+        <div className="source-card">
+          <h3>Official policy documents (commitments)</h3>
+          <p>
+            Documents of the European Commission, the Council, the United Nations and national governments, quoted word
+            for word on the <a href="#/commitments">commitments page</a>, where every quote links to its document.
+          </p>
+        </div>
         <p>All published files are listed, with downloads and examples, on the <a href="#/data">open data page</a>.</p>
-        <h3>Not used</h3>
-        <p>
-          The European Commission publishes preliminary figures for the most recent year (e.g. 2025) on its road safety
-          statistics pages. These are not available in a machine-readable form and are not shown here.
-        </p>
       </section>
       <FreshnessPanel data={data} detailed />
     </>

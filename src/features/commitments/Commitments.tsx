@@ -201,7 +201,7 @@ export function CommitmentsView({ data, doc }: { data: Dataset; doc: Commitments
       <section className="panel" aria-labelledby="commitments-heading">
         <h2 id="commitments-heading">Policy commitments</h2>
         <p>
-          What the EU, the international community and a first set of Member States have committed to on road safety,
+          What the EU, the international community and a number of Member States have committed to on road safety,
           quoted word for word from the official documents (with an English translation where the original is in
           another language). Where a target can be measured with the official statistics on this site, the target value
           and the latest official figure are shown next to it.
@@ -225,8 +225,8 @@ export function CommitmentsView({ data, doc }: { data: Dataset; doc: Commitments
           <h2 id={`level-${g.level}`}>{LEVEL_LABEL[g.level]}</h2>
           {g.level === 'national' && (
             <p className="small">
-              A first selection of national road safety strategies, measured against Eurostat's figures for each country.
-              More countries will follow; for France no official national road-death target for 2030 was found.
+              National road safety strategies of {g.items.length} Member States, measured against Eurostat's figures for each
+              country where the target allows it. More countries will follow; for France no official national road-death target for 2030 was found.
             </p>
           )}
           <ul className="act-list">{g.items.map((c) => <CommitmentCard key={c.id} c={c} />)}</ul>

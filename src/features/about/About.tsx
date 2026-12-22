@@ -74,7 +74,7 @@ export function About() {
       <h3>Licence</h3>
       <p>
         Code: <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT licence</a>. Data: © European Union; reuse is subject to the{' '}
-        <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">Eurostat copyright notice</a> and, for
+        <a href="https://ec.europa.eu/eurostat/web/main/help/copyright-notice">Eurostat copyright notice</a> and, for
         legislation, Commission Decision 2011/833/EU. Scope and roadmap: <a href={`${DOCS_URL}/SCOPE.md`}>SCOPE.md</a>.
       </p>
     </article>
