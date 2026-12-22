@@ -3,7 +3,10 @@ name: CI
 on:
   pull_request:
   push:
-    branches-ignore: [main]
+    # Not on the workflows' own branches (scripts/ci/merge-via-pr.sh): pushed as the data
+    # bot GitHub App they would run CI twice, on the push and on the pull request, and the
+    # ruleset then waits for both runs. The pull request's run is the one that counts.
+    branches-ignore: [main, "data/**", "release/**"]
   # By hand (Actions → CI → Run workflow). A dispatched run's checks do not count
   # towards the protect-main ruleset; only pull_request runs do.
   workflow_dispatch:

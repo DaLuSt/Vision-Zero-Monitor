@@ -3,7 +3,7 @@ changelog:
   # Weekly data refreshes and version bumps are merged as pull requests by the
   # workflows themselves; the release text already says which data year it adds.
   exclude:
-    authors: [github-actions, "github-actions[bot]"]
+    authors: [github-actions, "github-actions[bot]", vision-zero-monitor, "vision-zero-monitor[bot]"]
   categories:
     - title: Dependency updates
       labels: [dependencies]
