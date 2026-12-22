@@ -8,3 +8,8 @@ export const WORKFLOW_RUNS_URL = `${REPO_URL}/actions/workflows/update-data.yml`
 
 /** Zenodo concept DOI: resolves to the latest release (each release also has its own DOI). */
 export const DOI_ALL = '10.5281/zenodo.23437733';
+
+/** When the weekly update last checked the sources successfully (set at deploy; null in local builds). */
+export function lastChecked(): string | null {
+  return import.meta.env.VITE_LAST_CHECKED || null;
+}

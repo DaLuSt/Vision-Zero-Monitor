@@ -63,6 +63,23 @@ describe('App', () => {
     expect(screen.getAllByText('Not available').length).toBeGreaterThanOrEqual(4);
   });
 
+  it('shows when the sources were last checked, next to when the data were retrieved', async () => {
+    vi.stubEnv('VITE_LAST_CHECKED', '2026-12-21T14:18:47Z');
+    renderAt('#/');
+    expect((await screen.findByText('Last checked')).nextSibling).toHaveTextContent('21 Dec 2026');
+    expect(screen.getByText('Sources last checked').nextSibling).toHaveTextContent('21 Dec 2026, 14:18 UTC');
+    expect(screen.getByText('Data retrieved')).toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
+  it('shows only the retrieval date when the last check is unknown', async () => {
+    vi.stubEnv('VITE_LAST_CHECKED', '');
+    renderAt('#/');
+    expect(await screen.findAllByText('Data retrieved')).toHaveLength(2);
+    expect(screen.queryByText(/last checked$/i)).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
   it('flags a failed pipeline run while keeping the last valid data', async () => {
     const d = makeDataset();
     renderAt('#/', { ...d, pipelineStatus: { ...d.pipelineStatus!, last_outcome: 'failure', message: 'FetchError: HTTP 503.' } });

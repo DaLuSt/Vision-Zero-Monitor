@@ -1,11 +1,12 @@
 import type { Dataset } from '../../types/data';
 import { fmtDate, fmtDateTime } from '../../lib/format';
 import { latestRetrieval } from '../../components/Header';
-import { WORKFLOW_RUNS_URL } from '../../lib/site';
+import { lastChecked, WORKFLOW_RUNS_URL } from '../../lib/site';
 
 export function FreshnessPanel({ data, detailed = false }: { data: Dataset; detailed?: boolean }) {
   const m = data.metadata;
   const ps = data.pipelineStatus;
+  const checked = lastChecked();
   const primary = m.sources.find((s) => s.role === 'primary');
   const names = new Map(data.countries.map((c) => [c.geo, c.name]));
   const outcomeLabel = ps
@@ -17,7 +18,8 @@ export function FreshnessPanel({ data, detailed = false }: { data: Dataset; deta
     <section className="panel" aria-labelledby="freshness-heading">
       <h2 id="freshness-heading">Data freshness</h2>
       <dl className="facts">
-        <div><dt>Last successful retrieval</dt><dd>{fmtDateTime(latestRetrieval(data))}</dd></div>
+        {checked && <div><dt>Sources last checked</dt><dd>{fmtDateTime(checked)}</dd></div>}
+        <div><dt>Data retrieved</dt><dd>{fmtDateTime(latestRetrieval(data))}</dd></div>
         <div><dt>Primary source last updated by Eurostat</dt><dd>{fmtDate(primary?.source_published_at)}</dd></div>
         <div><dt>Latest statistical reference year</dt><dd>{m.coverage.period ?? 'Not available'}</dd></div>
         <div>
@@ -64,7 +66,7 @@ export function FreshnessPanel({ data, detailed = false }: { data: Dataset; deta
         </>
       )}
       <p className="small muted">
-        Runs are scheduled weekly; a run that finds unchanged data is not recorded here. See all runs on{' '}
+        Runs are scheduled weekly; a run that finds unchanged data only updates the “last checked” date. See all runs on{' '}
         <a href={WORKFLOW_RUNS_URL}>GitHub Actions</a>. This dashboard is not live or real-time.
       </p>
     </section>

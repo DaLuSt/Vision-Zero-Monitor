@@ -184,7 +184,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
    when the refresh or its deploy fails (commenting on it if already open) and
    closes it after the next successful run (`scripts/ci/refresh-alert.sh`).
 5. If the regenerated data are byte-identical (ignoring retrieval timestamps),
-   nothing is committed and nothing is deployed.
+   nothing is committed; the site is redeployed only to show the new “last checked” date.
 
 ## 7. Limitations
 
