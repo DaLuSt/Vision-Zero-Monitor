@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "latest.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/latest.schema.json",
   "title": "Latest summary",
   "type": "object",
   "required": ["schema_version", "generated_at", "latest_period", "eu", "coverage", "countries"],

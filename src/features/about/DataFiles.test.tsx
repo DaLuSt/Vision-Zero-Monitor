@@ -1,10 +1,14 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import App from '../../App';
-import { DATA_FILES } from './DataFiles';
+import { datasetDescription } from '../../../build/openData';
+import { CSV_FILES, DATA_FILES, DataFiles } from './DataFiles';
 
-afterEach(() => { window.location.hash = ''; });
+const DATA_DIR = resolve(__dirname, '../../../public/data');
+const guide = readFileSync(resolve(DATA_DIR, 'csv/datapackage.json'), 'utf-8');
+
+afterEach(() => { window.location.hash = ''; vi.unstubAllGlobals(); });
 
 describe('Open data page', () => {
   it('describes every published data file and its schema', () => {
@@ -24,5 +28,26 @@ describe('Open data page', () => {
     expect(link).toHaveAttribute('href', expect.stringMatching(/data\/observations\.json$/));
     expect(link).toHaveAttribute('download');
     expect(screen.getByText(/never zero/)).toBeInTheDocument();
+    // The CSV downloads do not depend on the column guide being available.
+    expect(screen.getByRole('link', { name: 'observations.csv' })).toHaveAttribute('download');
+  });
+
+  it('explains the columns of every published CSV file', async () => {
+    const csv = readdirSync(resolve(DATA_DIR, 'csv')).filter((f) => f.endsWith('.csv')).map((f) => f.replace('.csv', ''));
+    expect([...CSV_FILES].sort()).toEqual(csv.sort());
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(guide)));
+    render(<DataFiles />);
+    expect(await screen.findAllByText('Columns', { selector: 'summary' })).toHaveLength(CSV_FILES.length);
+    expect(screen.getByText('eu_members_reporting')).toBeInTheDocument();
+  });
+
+  it('describes the dataset for search engines with existing downloads', () => {
+    const d = datasetDescription();
+    expect(d.description.length).toBeGreaterThan(50);
+    expect(d.description.length).toBeLessThan(5000);
+    expect(d.temporalCoverage).toMatch(/^1999\/\d{4}$/);
+    expect(d.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(d.isBasedOn.every((u) => u.startsWith('https://'))).toBe(true);
+    for (const file of d.distribution) expect(existsSync(resolve(DATA_DIR, file.contentUrl.split('/data/')[1]))).toBe(true);
   });
 });

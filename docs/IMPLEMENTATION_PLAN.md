@@ -40,6 +40,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Failure alerts: failed refresh/deploy opens a `data-refresh-failure` issue; closed on recovery.
 * ✅ All actions pinned to Node 24 releases (checkout v7, setup-node v7, setup-python v7, upload-artifact v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
 * ✅ “Last checked” date on the site: every successful weekly check redeploys it, without a commit (Dec 2026).
+* ✅ FAIR basics: separate data licence, schema.org description, CSV files with a column guide, public schema addresses (Dec 2026, #92–#95).
 * ✅ GitHub Pages enabled with GitHub Actions as source; first deploy succeeded 2026-10-14.
 * ✅ `main` protected by a ruleset (Nov 2026): pull request and the three CI checks required, no bypass. The data and release workflows merge their commits through pull requests (`scripts/ci/merge-via-pr.sh`).
 * ⏳ Data bot GitHub App (Dec 2026) set up so that CI on those pull requests is not held for approval; still to be confirmed by a run that has data to merge (issue #26).
@@ -114,4 +115,4 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 | Legislation scope | EU-level acts indexed "road safety" + curated additions; national legislation later, if sources allow | Maintainer |
 | Stale pending proposals | Flagged as "unclear status" after 5 years without a recorded outcome | Maintainer |
 | Curated vs automated sources | Automate where machine-readable; otherwise reviewed, version-controlled files | Maintainer |
-| Data license notice | Eurostat reuse policy cited; code MIT | Owner |
+| Data license notice | Data files CC BY 4.0, official sources credited (`LICENSE-DATA.md`); code MIT | Owner |

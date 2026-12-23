@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "metadata.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/metadata.schema.json",
   "title": "Dataset metadata",
   "type": "object",
   "required": ["schema_version", "generated_at", "content_hash", "frequency_notice", "sources", "targets", "coverage", "validation", "revisions"],

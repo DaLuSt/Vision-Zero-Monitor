@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { openData } from './build/openData';
 
 // The default "./" produces relative URLs, so one build works on a GitHub project site
 // under any repository name, on a custom domain, or from a sub-folder. Routing is
@@ -8,7 +9,7 @@ import react from '@vitejs/plugin-react';
 // only to force an absolute base.
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || './',
-  plugins: [react()],
+  plugins: [react(), openData()],
   build: {
     outDir: 'dist',
     sourcemap: false,
