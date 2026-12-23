@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "reviewed_at": "2026-12-14",
- "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review.",
+ "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review. The second source for Spain was added and checked on 2026-12-23.",
  "commitments": [
   {
    "id": "eu-2030-interim-targets",
@@ -346,6 +346,21 @@
       "title": "Road Safety Strategy 2030 – Summary (official English version)",
       "url": "https://seguridadvial2030.dgt.es/export/sites/sv2030/.galleries/descargas/Road_Safety_Strategy_2030_Summary_EN.pdf",
       "location": "p. 52 of the PDF"
+     }
+    },
+    {
+     "role": "primary",
+     "title": "Estrategia de Seguridad Vial 2030 (presentación)",
+     "reference": "DGT presentation of the strategy, 14 February 2022",
+     "publisher": "Dirección General de Tráfico (DGT)",
+     "date": "2022-02-14",
+     "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/Images/conoce-la-dgt/que-hacemos/consejo_superior_trafico/2022/Estrategia-de-Seguridad-Vial-2030.pdf",
+     "location": "“Los objetivos”, p. 11 of the PDF; DGT's own presentation of the strategy, on its main website",
+     "language": "es",
+     "quote": "En 2030, reducir el número de personas fallecidas en un 50% respecto al valor base de 2019 (1.755).",
+     "translation": {
+      "kind": "own",
+      "text": "In 2030, reduce the number of people killed by 50% compared with the 2019 baseline value (1,755)."
      }
     }
    ],
