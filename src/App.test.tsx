@@ -173,9 +173,9 @@ describe('App', () => {
     URL.revokeObjectURL = vi.fn();
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     renderAt('#/explorer');
-    expect(await screen.findByText(/17 observation\(s\)/)).toBeInTheDocument();
+    expect(await screen.findByText(/^17 observations$/)).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText('Geography'), 'NL');
-    expect(screen.getByText(/5 observation\(s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/^5 observations$/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Download CSV' }));
     expect(click).toHaveBeenCalled();
     const text = await new Promise<string>((resolve) => {

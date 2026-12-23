@@ -122,7 +122,7 @@ describe('Chart builder', () => {
 
   it('links from a country page to a comparison with the EU total', async () => {
     await renderAt('#/countries/NL');
-    expect(await screen.findByRole('link', { name: /Compare Netherlands with the EU total/ }))
+    expect(await screen.findByRole('link', { name: /Compare the Netherlands with the EU total/ }))
       .toHaveAttribute('href', '#/charts?geo=EU27_2020,NL&measure=rate');
   });
 });

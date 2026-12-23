@@ -66,9 +66,9 @@ export function CountryDetail({ data, geo, loadRegister = loadLegislation, loadP
         </dl>
         <EuComparisonText data={data} geo={geo} name={country.name} />
         <p>
-          <a href={`#/charts?geo=EU27_2020,${geo}&measure=rate`}>Compare {country.name} with the EU total in the chart builder</a>
+          <a href={`#/charts?geo=EU27_2020,${geo}&measure=rate`}>Compare {inSentence(country.name)} with the EU total in the chart builder</a>
           {' · '}
-          <a href={`#/road-users?geo=${geo}`}>Who dies on the roads in {country.name}</a>
+          <a href={`#/road-users?geo=${geo}`}>Who dies on the roads in {inSentence(country.name)}</a>
         </p>
         {latest && base?.value != null && (
           <p className="small muted">
@@ -79,12 +79,12 @@ export function CountryDetail({ data, geo, loadRegister = loadLegislation, loadP
       </section>
       <PreliminaryFigure data={data} geo={geo} name={inSentence(country.name)} />
       <section className="panel">
-        <SeriesChart title={`Road deaths, ${country.name}`} subject={`Road deaths in ${country.name}`} points={counts}
+        <SeriesChart title={`Road deaths, ${country.name}`} subject={`Road deaths in ${inSentence(country.name)}`} points={counts}
           unitLabel="deaths" format={fmtInt} baselinePeriod={baseline} height={280} />
       </section>
       <section className="panel">
         <SeriesChart title={`Road deaths per million inhabitants, ${country.name}`}
-          subject={`Road deaths per million inhabitants in ${country.name}`} points={rates}
+          subject={`Road deaths per million inhabitants in ${inSentence(country.name)}`} points={rates}
           unitLabel="per million" format={fmtRate} baselinePeriod={baseline} height={280} />
       </section>
       <WhoDies data={data} geo={geo} name={country.name} />
