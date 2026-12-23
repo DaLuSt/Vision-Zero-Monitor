@@ -5,6 +5,7 @@ import { FreshnessPanel } from '../overview/FreshnessPanel';
 
 const ROLE: Record<string, string> = {
   primary: 'Primary source (death counts)',
+  breakdown: 'Breakdown of road deaths',
   denominator: 'Denominator (population)',
   cross_check: 'Independent cross-check only',
   derived: 'Derived by this dashboard',

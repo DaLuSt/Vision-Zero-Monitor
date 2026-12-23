@@ -90,6 +90,8 @@ export function SeriesChart({ title, subject, points, unitLabel, format, baselin
     return out;
   }, [points, benchmark]);
 
+  // Without a benchmark the series ends soon after the baseline, so the label goes on the roomy left side.
+  const labelSide = benchmark ? 'insideTopLeft' : 'insideTopRight';
   const summary = describeSeries(points, subject, format);
   const hasQualified = points.some((p) => p.value != null && isQualified(p.status));
 
@@ -116,7 +118,7 @@ export function SeriesChart({ title, subject, points, unitLabel, format, baselin
             <Tooltip content={<ChartTooltip format={format} unitLabel={unitLabel} />} cursor={{ stroke: 'var(--axis)' }} />
             {baselinePeriod && (
               <ReferenceLine x={baselinePeriod} stroke="var(--text-secondary)"
-                label={{ value: `${baselinePeriod} baseline`, position: 'insideTopLeft', fill: 'var(--text-secondary)', fontSize: 12 }} />
+                label={{ value: `${baselinePeriod} baseline`, position: labelSide, fill: 'var(--text-secondary)', fontSize: 12 }} />
             )}
             {benchmark && (
               <ReferenceLine y={benchmark.targetValue} stroke="var(--benchmark)" strokeDasharray="2 4"

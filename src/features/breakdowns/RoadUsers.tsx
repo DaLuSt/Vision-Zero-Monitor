@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, LabelList, Rectangle, ResponsiveContainer
 import type { BarShapeProps } from 'recharts';
 import type { BreakdownDimension, Breakdowns, Dataset } from '../../types/data';
 import { EU } from '../../lib/indicators';
+import { inSentence } from '../../lib/country';
 import {
   barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, latestCompletePeriod, sharePoints,
   UNSPECIFIED_CATEGORIES, type CategoryRow,
@@ -83,6 +84,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
   const [measure, setMeasure] = useState<TrendMeasure>('deaths');
   const [showTrend, setShowTrend] = useState(false);
   const latest = latestCompletePeriod(bd, geo, dim);
+  const place = geo === EU ? 'the EU' : inSentence(geoName);
   const headingId = `dim-${dim.id}`;
 
   const firstYear = useMemo(() => {
@@ -107,7 +109,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
     return (
       <section className="panel" aria-labelledby={headingId}>
         <h2 id={headingId}>By {dim.label.toLowerCase()}</h2>
-        <EmptyState>No breakdown by {dim.label.toLowerCase()} is available for {geoName}.</EmptyState>
+        <EmptyState>No breakdown by {dim.label.toLowerCase()} is available for {place}.</EmptyState>
       </section>
     );
   }
@@ -124,12 +126,12 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
         <h2 id={headingId}>By {dim.label.toLowerCase()}</h2>
         <button type="button" className="button button--ghost button--small"
           onClick={() => downloadText(breakdownCsv(bd, geo, geoName, dim), `${slug(`road-deaths-by-${dim.label}-${geoName}`)}.csv`)}>
-          CSV{' '}<span className="visually-hidden">of deaths by {dim.label.toLowerCase()} in {geoName}</span>
+          CSV{' '}<span className="visually-hidden">of deaths by {dim.label.toLowerCase()} in {place}</span>
         </button>
       </div>
       <p className="muted">{dim.description}</p>
       {latest < lastPeriod && (
-        <Notice tone="warning">The latest year with a complete breakdown for {geoName} is {latest}.</Notice>
+        <Notice tone="warning">The latest year with a complete breakdown for {place} is {latest}.</Notice>
       )}
       {euFrom && euFrom > bd.periods[0] && (
         <Notice>
@@ -140,7 +142,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
       )}
       {unspecified?.share != null && unspecified.share > 10 && (
         <Notice tone="warning">
-          {fmtRate(unspecified.share)}% of road deaths in {geoName} in {latest} are recorded as “{unspecified.label.toLowerCase()}”,
+          {fmtRate(unspecified.share)}% of road deaths in {place} in {latest} are recorded as “{unspecified.label.toLowerCase()}”,
           so the other categories may be undercounted.
         </Notice>
       )}

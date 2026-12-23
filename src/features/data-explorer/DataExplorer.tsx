@@ -79,7 +79,7 @@ export function DataExplorer({ data }: { data: Dataset }) {
         </label>
       </form>
       <div className="explorer-bar">
-        <p aria-live="polite">{filtered.length.toLocaleString('en-GB')} observation(s)</p>
+        <p aria-live="polite">{filtered.length.toLocaleString('en-GB')} {filtered.length === 1 ? 'observation' : 'observations'}</p>
         <button type="button" className="button" disabled={!filtered.length}
           onClick={() => downloadCsv(filtered, `eu-road-safety-observations-${new Date().toISOString().slice(0, 10)}.csv`)}>
           Download CSV
