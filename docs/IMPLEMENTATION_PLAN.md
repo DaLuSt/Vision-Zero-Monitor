@@ -41,6 +41,9 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ All actions pinned to Node 24 releases (checkout v7, setup-node v7, setup-python v7, upload-artifact v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
 * ✅ “Last checked” date on the site: every successful weekly check redeploys it, without a commit (Dec 2026).
 * ✅ FAIR basics: separate data licence, schema.org description, CSV files with a column guide, public schema addresses (Dec 2026, #92–#95).
+* ✅ DCAT-AP catalogue of the four datasets for open data portals (`public/data/catalog.jsonld`, Dec 2026, #101).
+* ✅ Simpler site (Dec 2026, #97–#100, #112): five menu sections without a menu button, the main message as the first sentence, fewer status labels, short commitment cards, trend charts on request.
+* 🔜 Separate Zenodo record for the data (#102); F-UJI score of the v1.1.0 DOI (#103; the site scored 96.2% before release).
 * ✅ GitHub Pages enabled with GitHub Actions as source; first deploy succeeded 2026-10-14.
 * ✅ `main` protected by a ruleset (Nov 2026): pull request and the three CI checks required, no bypass. The data and release workflows merge their commits through pull requests (`scripts/ci/merge-via-pr.sh`).
 * ⏳ Data bot GitHub App (Dec 2026) set up so that CI on those pull requests is not held for approval; still to be confirmed by a run that has data to merge (issue #26).
@@ -77,7 +80,8 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ R4: "Legislation" page: acts in force, pending proposals (with unclear statuses separated), upcoming transposition deadlines, filterable register with lifecycle dates and related acts, links to EUR-Lex.
 * ✅ Pytest (replay of saved SPARQL responses), Vitest and Playwright tests.
 * Acceptance met: every act has a CELEX identifier and EUR-Lex link; dates and statuses are as recorded by the source; no compliance judgements.
-* 🔜 Next: timeline view per act; stage of pending proposals in Parliament and Council (needs a source assessment of the Legislative Observatory); national transposition measures (only as published by EUR-Lex, never as a compliance verdict).
+* ✅ Timeline per act.
+* 🔜 Next: stage of pending proposals in Parliament and Council (needs a source assessment of the Legislative Observatory); national transposition measures (only as published by EUR-Lex, never as a compliance verdict).
 
 ## Milestone 8 — Policy commitments pillar ✅ (EU, global and 12 national strategies)
 
