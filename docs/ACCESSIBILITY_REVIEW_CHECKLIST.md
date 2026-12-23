@@ -79,7 +79,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | # | Do | Expect | Result |
 | --- | --- | --- | --- |
 | D1 | Road users: move to the “CSV” button of a section | “CSV of deaths by road user in [country]” | ☐ |
-| D2 | Road users, “Over time” chart: move to the “PNG” button | “PNG image of [chart title]” | ☐ |
+| D2 | Road users: open “Show how this changed over time”, move to the “PNG” button | “PNG image of [chart title]” | ☐ |
 | D3 | Header: move to the GitHub link | “GitHub repository (external)” | ☐ |
 
 ## After the review

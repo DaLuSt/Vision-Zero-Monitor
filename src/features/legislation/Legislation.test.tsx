@@ -24,7 +24,7 @@ describe('Legislation page', () => {
   it('lists pending proposals with the act they would amend, and keeps unclear ones apart', async () => {
     renderPage();
     const section = await screen.findByRole('region', { name: 'Proposals in the legislative process' });
-    const row = within(section).getByRole('rowheader', { name: /COM\(2023\) 126/ }).closest('tr')!;
+    const row = within(section).getByRole('link', { name: /COM\(2023\) 126/ }).closest('li')!;
     expect(row).toHaveTextContent('Would amend: Directive (EU) 2015/413');
     expect(within(section).getByText('1 older proposal with unclear status')).toBeInTheDocument();
     expect(within(section).getByText(/may have ended/)).toBeInTheDocument();

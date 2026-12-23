@@ -81,6 +81,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
   data: Dataset; bd: Breakdowns; dim: BreakdownDimension; geo: string; geoName: string;
 }) {
   const [measure, setMeasure] = useState<TrendMeasure>('deaths');
+  const [showTrend, setShowTrend] = useState(false);
   const latest = latestCompletePeriod(bd, geo, dim);
   const headingId = `dim-${dim.id}`;
 
@@ -182,19 +183,24 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
         </div>
       </div>
 
-      <div className="trend-head">
-        <h3>Over time</h3>
-        <div className="segmented" role="group" aria-label={`Measure for ${dim.label.toLowerCase()} trend`}>
-          {TREND_MEASURES.map((m) => (
-            <button key={m.id} type="button" aria-pressed={measure === m.id} onClick={() => setMeasure(m.id)}>{m.label}</button>
-          ))}
-        </div>
-      </div>
-      <MultiSeriesChart
-        title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
-        subtitle={`${measure === 'share' ? 'Share of road deaths (%)' : measure === 'index' ? 'Index 2019 = 100' : 'Road deaths'}, ${firstYear}–${lastPeriod}`}
-        source={source} series={trendSeries} measure={measure} from={firstYear} to={lastPeriod}
-      />
+      <details className="trend" onToggle={(e) => setShowTrend(e.currentTarget.open)}>
+        <summary>Show how this changed over time<span className="visually-hidden">, by {dim.label.toLowerCase()}</span></summary>
+        {/* Drawn only when opened: a chart needs a visible container to get its size. */}
+        {showTrend && (<>
+          <div className="trend-head">
+            <div className="segmented" role="group" aria-label={`Measure for ${dim.label.toLowerCase()} trend`}>
+              {TREND_MEASURES.map((m) => (
+                <button key={m.id} type="button" aria-pressed={measure === m.id} onClick={() => setMeasure(m.id)}>{m.label}</button>
+              ))}
+            </div>
+          </div>
+          <MultiSeriesChart
+            title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
+            subtitle={`${measure === 'share' ? 'Share of road deaths (%)' : measure === 'index' ? 'Index 2019 = 100' : 'Road deaths'}, ${firstYear}–${lastPeriod}`}
+            source={source} series={trendSeries} measure={measure} from={firstYear} to={lastPeriod}
+          />
+        </>)}
+      </details>
     </section>
   );
 }

@@ -335,7 +335,6 @@ tbody th { font-weight: 500; }
 @media (max-width: 960px) { .breakdown-grid { grid-template-columns: minmax(0, 1fr); } }
 .row-note { display: block; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
 .trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; }
-.trend-head h3 { margin: 0; }
 .field--inline { flex-direction: row; align-items: center; gap: 8px; }
 
 /* Prose pages */
@@ -370,6 +369,11 @@ tbody th { font-weight: 500; }
 .badge--curated, .badge--upcoming { border-color: var(--accent); color: var(--accent); }
 .row-note--warn { color: var(--warn); }
 .unclear { margin-top: 12px; }
+.proposal-list { list-style: none; margin: 0; padding: 0; }
+.proposal-list li { padding: 10px 0; border-top: 1px solid var(--grid); }
+.proposal-list p { margin: 0 0 2px; overflow-wrap: anywhere; }
+.trend { margin-top: 12px; }
+.trend > summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
 .timeline-wrap { margin: 12px 0 4px; }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; font-size: 0.875rem; }
 .timeline::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; border-left: 2px solid var(--border); }

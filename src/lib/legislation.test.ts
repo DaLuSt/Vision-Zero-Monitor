@@ -2,10 +2,25 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { LegalAct, Legislation } from '../types/data';
 import {
-  actCitation, actStatusLabel, actSubject, actTimeline, DEFAULT_FILTERS, filterActs, openProposals, proposalTargets, typeOptions,
-  upcomingDeadlines,
+  actCitation, actStatusLabel, actSubject, actTimeline, DEFAULT_FILTERS, filterActs, openProposals, proposalSubject, proposalTargets,
+  typeOptions, upcomingDeadlines,
 } from './legislation';
 import { makeLegislation } from '../test/legislationFixture';
+
+describe('proposalSubject', () => {
+  it('drops only the standard opening of a title', () => {
+    const p = (title: string | null) => proposalSubject({ title, type_label: 'Proposal for a directive' });
+    expect(p('Proposal for a DIRECTIVE OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL amending Directive 92/6/EEC'))
+      .toBe('Directive amending Directive 92/6/EEC');
+    expect(p('Proposal for a COUNCIL DECISION on the position to be adopted')).toBe('Proposal for a COUNCIL DECISION on the position to be adopted');
+    expect(p(null)).toBe('Proposal for a directive');
+  });
+
+  it('leaves the EEA note out of an act subject', () => {
+    expect(actSubject({ title: 'Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences (Text with EEA relevance)' }))
+      .toBe('on driving licences');
+  });
+});
 
 describe('actCitation / actSubject', () => {
   it.each([

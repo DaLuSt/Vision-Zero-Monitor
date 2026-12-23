@@ -37,7 +37,7 @@ export function actCitation(act: Pick<LegalAct, 'title' | 'type_label' | 'celex'
 
 /** The subject of the act: the official title after the citation and adoption date. */
 export function actSubject(act: Pick<LegalAct, 'title'>): string | null {
-  const title = act.title?.replace(/\s+/g, ' ').trim();
+  const title = act.title?.replace(/\s+/g, ' ').replace(/\s*\(Text with EEA relevance\)\.?/gi, '').trim();
   if (!title) return null;
   const m = title.match(ADOPTION_DATE);
   const rest = m && m.index != null ? title.slice(m.index + m[0].length).replace(/^[,\s–-]+/, '') : '';
@@ -81,6 +81,15 @@ export function isPast(date: string, today: string): boolean {
 export function openProposals(doc: Legislation): { pending: Proposal[]; unclear: Proposal[] } {
   const open = doc.proposals.filter((p) => p.status === 'open');
   return { pending: open.filter((p) => !p.status_note), unclear: open.filter((p) => p.status_note) };
+}
+
+const PROPOSAL_FORMULA = /^Proposal for an? (REGULATION|DIRECTIVE|DECISION) OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL,?\s+/i;
+
+/** A proposal's title without the standard opening: "Proposal for a DIRECTIVE OF THE … amending X" becomes "Directive amending X". */
+export function proposalSubject(p: Pick<Proposal, 'title' | 'type_label'>): string {
+  const title = p.title?.replace(/\s+/g, ' ').trim();
+  if (!title) return p.type_label;
+  return title.replace(PROPOSAL_FORMULA, (_, type: string) => `${type[0].toUpperCase()}${type.slice(1).toLowerCase()} `);
 }
 
 /** Which acts in the register a proposal would amend, keyed by proposal CELEX. */

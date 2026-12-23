@@ -51,6 +51,8 @@ test('road users page shows both breakdowns for a country', async ({ page }) => 
   }
   const age = page.getByRole('region', { name: 'By age group' });
   await expect(age.locator('.recharts-bar-rectangle')).toHaveCount(7);
+  await age.getByText(/^Show how this changed over time/).click();
+  await expect(age.locator('.recharts-line-curve').first()).toBeVisible();
   await expect(page.getByRole('region', { name: 'By type of road' }).getByRole('rowheader', { name: /Motorways/ })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
