@@ -104,10 +104,10 @@ describe('Commitments page', () => {
     expect(within(card).getByRole('row', { name: /2017/ })).toHaveTextContent('560');
   });
 
-  it('is in the main navigation', async () => {
+  it('is in the navigation of the Policy section', async () => {
     await renderPage();
     await screen.findByRole('heading', { name: 'Policy commitments' });
-    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const nav = screen.getByRole('navigation', { name: 'Policy pages' });
     expect(within(nav).getByRole('link', { name: 'Commitments' })).toHaveAttribute('aria-current', 'page');
   });
 

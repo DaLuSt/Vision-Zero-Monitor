@@ -79,7 +79,7 @@ describe('Legislation page', () => {
     await new Promise((r) => setTimeout(r, 0));
     render(<App load={() => Promise.reject(new Error('stats down'))} loadRegister={() => Promise.resolve(makeLegislation())} />);
     expect(await screen.findByRole('heading', { name: 'EU road safety legislation' })).toBeInTheDocument();
-    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const nav = screen.getByRole('navigation', { name: 'Policy pages' });
     expect(within(nav).getByRole('link', { name: 'Legislation' })).toHaveAttribute('aria-current', 'page');
   });
 

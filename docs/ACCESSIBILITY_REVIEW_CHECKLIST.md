@@ -46,7 +46,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | --- | --- | --- | --- |
 | A1 | Open the site and listen to the page title | “Overview · Vision Zero Monitor” | ☐ |
 | A2 | Press Tab once, then Enter | “Skip to content”; focus moves to the main content | ☐ |
-| A3 | List the landmarks | Banner, navigation “Main”, main, content info (footer) | ☐ |
+| A3 | List the landmarks | Banner, navigation “Main” (in the Policy and Data sections also “Policy pages” or “Data pages”), main, content info (footer) | ☐ |
 | A4 | Open “Road users” from the main navigation | The new page title “Road users · Vision Zero Monitor” is announced, or is read when you ask for it | ☐ |
 | A5 | List the headings on the overview | One level-1 heading “Vision Zero Monitor”, then level-2 “Key figures for the European Union”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “EU road fatalities over time”, “Data freshness” | ☐ |
 | A6 | Switch your system to dark mode and repeat A5 | Same result | ☐ |

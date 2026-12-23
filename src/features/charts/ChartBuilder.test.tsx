@@ -29,7 +29,7 @@ describe('Chart builder', () => {
     expect(await screen.findByRole('heading', { name: 'Chart builder' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: /EU total/ })).toBeChecked();
     expect(screen.getByRole('figure', { name: /Road deaths: EU total/ })).toBeInTheDocument();
-    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const nav = screen.getByRole('navigation', { name: 'Data pages' });
     expect(within(nav).getByRole('link', { name: 'Chart builder' })).toHaveAttribute('aria-current', 'page');
   });
 

@@ -1,20 +1,32 @@
-import { useState } from 'react';
 import type { Dataset } from '../types/data';
 import type { Route } from '../lib/router';
 import { fmtDate } from '../lib/format';
-import { lastChecked, REPO_URL } from '../lib/site';
+import { lastChecked } from '../lib/site';
 
-const NAV: { href: string; label: string; pages: Route['page'][] }[] = [
+interface NavItem { href: string; label: string; pages: Route['page'][] }
+
+/** Five sections. Sections with more than one page list them in a second row while you are in the section. */
+const NAV: (NavItem & { sub?: NavItem[] })[] = [
   { href: '#/', label: 'Overview', pages: ['overview'] },
   { href: '#/countries', label: 'Countries', pages: ['countries', 'country'] },
   { href: '#/road-users', label: 'Road users', pages: ['road-users'] },
-  { href: '#/charts', label: 'Chart builder', pages: ['charts'] },
-  { href: '#/explorer', label: 'Data explorer', pages: ['explorer'] },
-  { href: '#/legislation', label: 'Legislation', pages: ['legislation'] },
-  { href: '#/commitments', label: 'Commitments', pages: ['commitments'] },
-  { href: '#/methodology', label: 'Methodology', pages: ['methodology'] },
-  { href: '#/sources', label: 'Sources', pages: ['sources'] },
-  { href: '#/about', label: 'About', pages: ['about'] },
+  {
+    href: '#/commitments', label: 'Policy', pages: ['commitments', 'legislation'],
+    sub: [
+      { href: '#/commitments', label: 'Commitments', pages: ['commitments'] },
+      { href: '#/legislation', label: 'Legislation', pages: ['legislation'] },
+    ],
+  },
+  {
+    href: '#/data', label: 'Data', pages: ['data', 'explorer', 'charts', 'methodology', 'sources'],
+    sub: [
+      { href: '#/data', label: 'Downloads', pages: ['data'] },
+      { href: '#/explorer', label: 'Data explorer', pages: ['explorer'] },
+      { href: '#/charts', label: 'Chart builder', pages: ['charts'] },
+      { href: '#/methodology', label: 'Methodology', pages: ['methodology'] },
+      { href: '#/sources', label: 'Sources', pages: ['sources'] },
+    ],
+  },
 ];
 
 export function latestRetrieval(data: Dataset | null): string | null {
@@ -48,7 +60,7 @@ function StatusIndicator({ data }: { data: Dataset | null }) {
 }
 
 export function Header({ route, data }: { route: Route; data: Dataset | null }) {
-  const [open, setOpen] = useState(false);
+  const section = NAV.find((n) => n.pages.includes(route.page));
   const refreshed = latestRetrieval(data);
   const checked = lastChecked();
   const period = data?.metadata.coverage.period;
@@ -74,30 +86,28 @@ export function Header({ route, data }: { route: Route; data: Dataset | null }) 
         )}
       </div>
       <nav className="site-nav" aria-label="Main">
-        <div className="site-nav__inner">
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-expanded={open}
-            aria-controls="nav-list"
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span aria-hidden="true">☰</span> Menu
-          </button>
-          <ul id="nav-list" className={`nav-list${open ? ' nav-list--open' : ''}`}>
-            {NAV.map((n) => (
+        <ul className="nav-list">
+          {NAV.map((n) => (
+            <li key={n.label}>
+              {/* "true" marks the section when the current page is another one in it. */}
+              <a href={n.href} aria-current={!n.pages.includes(route.page) ? undefined : n.sub && n.pages[0] !== route.page ? 'true' : 'page'}>
+                {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {section?.sub && (
+        <nav className="site-nav site-nav--sub" aria-label={`${section.label} pages`}>
+          <ul className="nav-list">
+            {section.sub.map((n) => (
               <li key={n.href}>
-                <a href={n.href} aria-current={n.pages.includes(route.page) ? 'page' : undefined} onClick={() => setOpen(false)}>
-                  {n.label}
-                </a>
+                <a href={n.href} aria-current={n.pages.includes(route.page) ? 'page' : undefined}>{n.label}</a>
               </li>
             ))}
-            <li>
-              <a href={REPO_URL} rel="noopener noreferrer">GitHub{' '}<span className="visually-hidden">repository (external)</span></a>
-            </li>
           </ul>
-        </div>
-      </nav>
+        </nav>
+      )}
     </header>
   );
 }

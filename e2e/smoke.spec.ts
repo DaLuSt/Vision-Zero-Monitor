@@ -13,9 +13,8 @@ test('overview renders real data without console errors or horizontal overflow',
   expect(errors).toEqual([]);
 });
 
-test('navigation to countries and a country detail works', async ({ page, isMobile }) => {
+test('navigation to countries and a country detail works', async ({ page }) => {
   await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: /menu/i }).click();
   await page.getByRole('link', { name: 'Countries', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Member State comparison' })).toBeVisible();
   await page.getByRole('link', { name: 'Netherlands' }).click();
@@ -76,22 +75,20 @@ test('legislation page lists acts with links to EUR-Lex and filters them', async
   expect(errors).toEqual([]);
 });
 
-test('about page explains who is behind the site and how to report errors', async ({ page, isMobile }) => {
+test('about page explains who is behind the site and how to report errors', async ({ page }) => {
   await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: /menu/i }).click();
-  await page.getByRole('link', { name: 'About', exact: true }).click();
+  await page.getByRole('link', { name: 'About this project' }).click();
   await expect(page.getByRole('heading', { name: 'About Vision Zero Monitor' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'open an issue on GitHub' })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test('commitments page quotes official documents and draws targets against official data', async ({ page, isMobile }) => {
+test('commitments page quotes official documents and draws targets against official data', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: /menu/i }).click();
-  await page.getByRole('link', { name: 'Commitments', exact: true }).click();
+  await page.getByRole('link', { name: 'Policy', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Policy commitments' })).toBeVisible();
   const card = page.getByRole('article', { name: /Halve road deaths and serious injuries between 2020 and 2030/ });
   await expect(card.getByText(/between 2020 and 2030/).first()).toBeVisible();
@@ -113,6 +110,17 @@ test('the page describes the dataset and serves its schemas and CSV files', asyn
   expect(await csv.text()).toMatch(/^geo,geo_name,indicator,/);
   await page.locator('summary', { hasText: 'Columns of preliminary.csv' }).click();
   await expect(page.getByRole('table', { name: 'Columns of preliminary.csv' })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('the menu shows all five sections without opening anything, also on a narrow phone', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/#/sources');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Overview', 'Countries', 'Road users', 'Policy', 'Data']) await expect(nav.getByRole('link', { name })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Data pages' }).getByRole('link', { name: 'Methodology' }).click();
+  await expect(page.getByRole('heading', { name: 'Methodology', level: 2 })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

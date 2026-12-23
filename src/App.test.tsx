@@ -127,8 +127,7 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'DaLuSt on GitHub' })).toHaveAttribute('href', 'https://github.com/DaLuSt');
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/daansteur');
     expect(screen.getByText(/sets no cookies/)).toBeInTheDocument();
-    const nav = screen.getByRole('navigation', { name: 'Main' });
-    expect(within(nav).getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'About this project' })).toHaveAttribute('href', '#/about');
   });
 
   it('sorts the country table', async () => {
@@ -200,17 +199,18 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Methodology' })).toBeInTheDocument();
   });
 
-  it('has a navigation menu toggle for small screens', async () => {
-    const user = userEvent.setup();
+  it('has five sections, and lists the pages of the current section', async () => {
     renderAt('#/countries');
     await screen.findByRole('table');
-    const toggle = screen.getByRole('button', { name: /menu/i });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await user.click(toggle);
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
     const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(['Overview', 'Countries', 'Road users', 'Policy', 'Data']);
     expect(within(nav).getByRole('link', { name: 'Countries' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', expect.stringContaining('github.com'));
+    expect(screen.queryByRole('navigation', { name: /pages$/ })).not.toBeInTheDocument();
+    act(() => { window.location.hash = '#/sources'; });
+    const sub = await screen.findByRole('navigation', { name: 'Data pages' });
+    expect(within(nav).getByRole('link', { name: 'Data' })).toHaveAttribute('aria-current', 'true');
+    expect(within(sub).getByRole('link', { name: 'Sources' })).toHaveAttribute('aria-current', 'page');
+    expect(within(sub).getAllByRole('link')).toHaveLength(5);
   });
 });
 
