@@ -98,7 +98,8 @@ function CsvFiles() {
       <p>
         The same data as tables for a spreadsheet or statistics program: comma-separated, UTF-8, decimal points. An empty
         cell means there is no value. All columns are also described in{' '}
-        <a href={`${DATA_BASE}csv/datapackage.json`}>datapackage.json</a>, a standard format that data tools can read.
+        <a href={`${DATA_BASE}csv/datapackage.json`}>datapackage.json</a>, a standard format that data tools can read. For open data portals there is a{' '}
+        <a href={`${DATA_BASE}catalog.jsonld`}>catalogue description</a> in the European DCAT-AP format.
       </p>
       <ul className="csv-files">
         {CSV_FILES.map((name) => {

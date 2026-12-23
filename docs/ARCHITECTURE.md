@@ -119,7 +119,12 @@ Entities (generated JSON files in `public/data/`):
 
 After every update `scripts/open_data/build.py` writes the CSV versions and their column guide
 (`public/data/csv/datapackage.json`, a Frictionless Data Package) from these files; a test fails
-if the two differ. `build/openData.ts` adds a schema.org `Dataset` description to the page at
+if the two differ. It also writes `public/data/catalog.jsonld`, a DCAT-AP 3 catalogue that open
+data portals can read, with one dataset each for the statistics, the preliminary figures, the
+commitments and the legislation register (`scripts/open_data/dcat.py`). After changing it,
+validate it against the
+[official SHACL shapes](https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl),
+e.g. `pyshacl -s dcat-ap-SHACL.ttl public/data/catalog.jsonld`. `build/openData.ts` adds a schema.org `Dataset` description to the page at
 build time and serves each schema at its own `$id`. Licences: [LICENSE-DATA.md](../LICENSE-DATA.md).
 
 JSON Schemas for each file live in `schemas/` and are enforced by the pipeline

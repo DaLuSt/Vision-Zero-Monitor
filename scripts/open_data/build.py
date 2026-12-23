@@ -1,7 +1,8 @@
-"""Write public/data/csv/: CSV versions of the published JSON files, and datapackage.json.
+"""Write public/data/csv/ (CSV versions of the published JSON files, and datapackage.json) and catalog.jsonld.
 
 The CSV files are generated, never edited: the JSON files remain the source. datapackage.json
 (Frictionless Data Package) describes every file and column for people and programs.
+catalog.jsonld describes the datasets for open data portals (see dcat.py).
 Comma-separated, UTF-8, a header row, decimal points; an empty cell means no value.
 
 Usage:
@@ -20,6 +21,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from .dcat import catalogue
 from .tables import TABLES, Table
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,10 +87,11 @@ def datapackage() -> dict[str, Any]:
 
 
 def build(data: Path) -> dict[str, str]:
-    """Every output file as text, by file name."""
+    """Every output file as text, by path below the data directory."""
     docs = {n: json.loads((data / f"{n}.json").read_text(encoding="utf-8")) for n in INPUTS}
-    files = {f"{t.name}.csv": render(t, docs) for t in TABLES}
-    files["datapackage.json"] = json.dumps(datapackage(), ensure_ascii=False, indent=2) + "\n"
+    files = {f"csv/{t.name}.csv": render(t, docs) for t in TABLES}
+    files["csv/datapackage.json"] = json.dumps(datapackage(), ensure_ascii=False, indent=2) + "\n"
+    files["catalog.jsonld"] = json.dumps(catalogue(docs), ensure_ascii=False, indent=2) + "\n"
     return files
 
 
@@ -97,13 +100,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
     data = ap.parse_args(argv).data
     files = build(data)  # all of it before writing anything
-    out = data / "csv"
-    out.mkdir(exist_ok=True)
+    (data / "csv").mkdir(exist_ok=True)
     for name, text in files.items():
-        tmp = out / f".{name}.tmp"
+        target = data / name
+        tmp = target.with_name(f".{target.name}.tmp")
         tmp.write_text(text, encoding="utf-8", newline="")
-        os.replace(tmp, out / name)
-    print(f"Wrote {len(files)} files to {out}")
+        os.replace(tmp, target)
+    print(f"Wrote {len(files)} files to {data}")
     return 0
 
 
