@@ -1,0 +1,865 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@id": "https://dalust.github.io/Vision-Zero-Monitor/#catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": {
+    "@value": "Vision Zero Monitor: open data on road safety in the EU",
+    "@language": "en"
+  },
+  "dct:description": {
+    "@value": "Road safety statistics, targets and legislation for the EU, compiled from official sources. Each release is archived with a DOI: https://doi.org/10.5281/zenodo.23437733.",
+    "@language": "en"
+  },
+  "dct:publisher": {
+    "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+    "@type": "foaf:Agent",
+    "foaf:name": "Vision Zero Monitor (Daan Steur)"
+  },
+  "dct:license": {
+    "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+    "@type": "dct:LicenseDocument"
+  },
+  "dct:language": {
+    "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+    "@type": "dct:LinguisticSystem"
+  },
+  "dct:modified": {
+    "@value": "2026-12-15T00:38:31Z",
+    "@type": "xsd:dateTime"
+  },
+  "foaf:homepage": {
+    "@id": "https://dalust.github.io/Vision-Zero-Monitor/",
+    "@type": "foaf:Document"
+  },
+  "dcat:themeTaxonomy": {
+    "@id": "http://publications.europa.eu/resource/authority/data-theme",
+    "@type": "skos:ConceptScheme",
+    "dct:title": {
+      "@value": "Data theme",
+      "@language": "en"
+    }
+  },
+  "dcat:dataset": [
+    {
+      "@id": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-statistics",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-statistics",
+      "dct:title": {
+        "@value": "Road deaths in the EU and its Member States",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "Official annual road deaths since 1999 for the EU-27 and every Member State, rates per million inhabitants, and breakdowns by road user, vehicle, age, sex and type of road. Compiled from Eurostat, with the source, status and retrieval date of the figures. Missing values are left empty, never estimated.",
+        "@language": "en"
+      },
+      "dct:publisher": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dct:creator": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dcat:contactPoint": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#contact",
+        "@type": [
+          "vcard:Kind",
+          "vcard:Organization"
+        ],
+        "vcard:fn": "Vision Zero Monitor",
+        "vcard:hasURL": {
+          "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor/issues"
+        }
+      },
+      "dcat:theme": {
+        "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Transport",
+          "@language": "en"
+        }
+      },
+      "dcat:keyword": [
+        {
+          "@value": "road safety",
+          "@language": "en"
+        },
+        {
+          "@value": "road deaths",
+          "@language": "en"
+        },
+        {
+          "@value": "traffic fatalities",
+          "@language": "en"
+        },
+        {
+          "@value": "Eurostat",
+          "@language": "en"
+        }
+      ],
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+        "@type": "dct:LinguisticSystem"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+        "@type": "dct:Frequency"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "@type": "dct:RightsStatement"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+        "@type": "dct:Location"
+      },
+      "dct:modified": {
+        "@value": "2026-11-09T15:16:56Z",
+        "@type": "xsd:dateTime"
+      },
+      "dcat:landingPage": {
+        "@id": "https://dalust.github.io/Vision-Zero-Monitor/",
+        "@type": "foaf:Document"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table"
+        },
+        {
+          "@id": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadve/default/table"
+        },
+        {
+          "@id": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table"
+        },
+        {
+          "@id": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#statistics-observations-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "observations.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/observations.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/observations.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-11-09T15:16:56Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#statistics-breakdowns-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "breakdowns.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/breakdowns.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/breakdowns.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-11-09T15:16:56Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#statistics-observations-json",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "observations.json",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/observations.json",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/observations.json",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/JSON",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/json",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/observations.schema.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-11-09T15:16:56Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#statistics-breakdowns-json",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "breakdowns.json",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/breakdowns.json",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/breakdowns.json",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/JSON",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/json",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/breakdowns.schema.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-11-09T15:16:56Z",
+            "@type": "xsd:dateTime"
+          }
+        }
+      ],
+      "dct:type": {
+        "@id": "http://publications.europa.eu/resource/authority/dataset-type/STATISTICAL",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Statistical data",
+          "@language": "en"
+        }
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": {
+          "@value": "1999-01-01",
+          "@type": "xsd:date"
+        },
+        "dcat:endDate": {
+          "@value": "2024-12-31",
+          "@type": "xsd:date"
+        }
+      }
+    },
+    {
+      "@id": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-preliminary",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-preliminary",
+      "dct:title": {
+        "@value": "Preliminary road deaths in the EU",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "Provisional road deaths for the latest year, as published by the European Commission before Eurostat. A separate series that should not be mixed with the official statistics.",
+        "@language": "en"
+      },
+      "dct:publisher": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dct:creator": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dcat:contactPoint": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#contact",
+        "@type": [
+          "vcard:Kind",
+          "vcard:Organization"
+        ],
+        "vcard:fn": "Vision Zero Monitor",
+        "vcard:hasURL": {
+          "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor/issues"
+        }
+      },
+      "dcat:theme": {
+        "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Transport",
+          "@language": "en"
+        }
+      },
+      "dcat:keyword": [
+        {
+          "@value": "road safety",
+          "@language": "en"
+        },
+        {
+          "@value": "road deaths",
+          "@language": "en"
+        },
+        {
+          "@value": "provisional",
+          "@language": "en"
+        }
+      ],
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+        "@type": "dct:LinguisticSystem"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+        "@type": "dct:Frequency"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "@type": "dct:RightsStatement"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+        "@type": "dct:Location"
+      },
+      "dct:modified": {
+        "@value": "2026-12-09T20:19:47Z",
+        "@type": "xsd:dateTime"
+      },
+      "dcat:landingPage": {
+        "@id": "https://dalust.github.io/Vision-Zero-Monitor/",
+        "@type": "foaf:Document"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#preliminary-preliminary-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "preliminary.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/preliminary.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/preliminary.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-09T20:19:47Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#preliminary-preliminary-json",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "preliminary.json",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/preliminary.json",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/preliminary.json",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/JSON",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/json",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/preliminary.schema.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-09T20:19:47Z",
+            "@type": "xsd:dateTime"
+          }
+        }
+      ],
+      "dct:type": {
+        "@id": "http://publications.europa.eu/resource/authority/dataset-type/STATISTICAL",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Statistical data",
+          "@language": "en"
+        }
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": {
+          "@value": "2025-01-01",
+          "@type": "xsd:date"
+        },
+        "dcat:endDate": {
+          "@value": "2025-12-31",
+          "@type": "xsd:date"
+        }
+      }
+    },
+    {
+      "@id": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-commitments",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-commitments",
+      "dct:title": {
+        "@value": "Road safety targets of the EU and its Member States",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "EU, global and national road safety commitments with quotes from the official documents, their targets, and target values calculated from official road deaths. It does not judge whether a target will be met.",
+        "@language": "en"
+      },
+      "dct:publisher": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dct:creator": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dcat:contactPoint": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#contact",
+        "@type": [
+          "vcard:Kind",
+          "vcard:Organization"
+        ],
+        "vcard:fn": "Vision Zero Monitor",
+        "vcard:hasURL": {
+          "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor/issues"
+        }
+      },
+      "dcat:theme": {
+        "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Transport",
+          "@language": "en"
+        }
+      },
+      "dcat:keyword": [
+        {
+          "@value": "road safety",
+          "@language": "en"
+        },
+        {
+          "@value": "Vision Zero",
+          "@language": "en"
+        },
+        {
+          "@value": "targets",
+          "@language": "en"
+        },
+        {
+          "@value": "policy",
+          "@language": "en"
+        }
+      ],
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+        "@type": "dct:LinguisticSystem"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/IRREG",
+        "@type": "dct:Frequency"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "@type": "dct:RightsStatement"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+        "@type": "dct:Location"
+      },
+      "dct:modified": {
+        "@value": "2026-12-14T17:37:53Z",
+        "@type": "xsd:dateTime"
+      },
+      "dcat:landingPage": {
+        "@id": "https://dalust.github.io/Vision-Zero-Monitor/",
+        "@type": "foaf:Document"
+      },
+      "dcat:distribution": [
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#commitments-commitment_targets-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "commitment_targets.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/commitment_targets.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/commitment_targets.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-14T17:37:53Z",
+            "@type": "xsd:dateTime"
+          },
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": {
+              "@value": "Quoted documents keep the terms of their publishers; see https://github.com/DaLuSt/Vision-Zero-Monitor/blob/main/LICENSE-DATA.md",
+              "@language": "en"
+            }
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#commitments-commitments-json",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "commitments.json",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/commitments.json",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/commitments.json",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/JSON",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/json",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/commitments.schema.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-14T17:37:53Z",
+            "@type": "xsd:dateTime"
+          },
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": {
+              "@value": "Quoted documents keep the terms of their publishers; see https://github.com/DaLuSt/Vision-Zero-Monitor/blob/main/LICENSE-DATA.md",
+              "@language": "en"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-legislation",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-legislation",
+      "dct:title": {
+        "@value": "Register of EU road safety legislation",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "EU legal acts and Commission proposals on road safety with dates, transposition deadlines, status and links between acts. Compiled from EUR-Lex metadata; EUR-Lex remains the authentic source.",
+        "@language": "en"
+      },
+      "dct:publisher": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dct:creator": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#publisher",
+        "@type": "foaf:Agent",
+        "foaf:name": "Vision Zero Monitor (Daan Steur)"
+      },
+      "dcat:contactPoint": {
+        "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor#contact",
+        "@type": [
+          "vcard:Kind",
+          "vcard:Organization"
+        ],
+        "vcard:fn": "Vision Zero Monitor",
+        "vcard:hasURL": {
+          "@id": "https://github.com/DaLuSt/Vision-Zero-Monitor/issues"
+        }
+      },
+      "dcat:theme": {
+        "@id": "http://publications.europa.eu/resource/authority/data-theme/JUST",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "Justice, legal system and public safety",
+          "@language": "en"
+        }
+      },
+      "dcat:keyword": [
+        {
+          "@value": "road safety",
+          "@language": "en"
+        },
+        {
+          "@value": "EU law",
+          "@language": "en"
+        },
+        {
+          "@value": "directives",
+          "@language": "en"
+        },
+        {
+          "@value": "transposition",
+          "@language": "en"
+        }
+      ],
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+        "@type": "dct:LinguisticSystem"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/IRREG",
+        "@type": "dct:Frequency"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "@type": "dct:RightsStatement"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+        "@type": "dct:Location"
+      },
+      "dct:modified": {
+        "@value": "2026-12-15T00:38:31Z",
+        "@type": "xsd:dateTime"
+      },
+      "dcat:landingPage": {
+        "@id": "https://dalust.github.io/Vision-Zero-Monitor/",
+        "@type": "foaf:Document"
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://eur-lex.europa.eu/"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#legislation-legislation_acts-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "legislation_acts.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/legislation_acts.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/legislation_acts.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-15T00:38:31Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#legislation-legislation_proposals-csv",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "legislation_proposals.csv",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/legislation_proposals.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/legislation_proposals.csv",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/csv/datapackage.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-15T00:38:31Z",
+            "@type": "xsd:dateTime"
+          }
+        },
+        {
+          "@id": "https://dalust.github.io/Vision-Zero-Monitor/#legislation-legislation-json",
+          "@type": "dcat:Distribution",
+          "dct:title": {
+            "@value": "legislation.json",
+            "@language": "en"
+          },
+          "dcat:accessURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/legislation.json",
+            "@type": "rdfs:Resource"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/data/legislation.json",
+            "@type": "rdfs:Resource"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/JSON",
+            "@type": "dct:MediaTypeOrExtent"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/json",
+            "@type": "dct:MediaType"
+          },
+          "dct:conformsTo": {
+            "@id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/legislation.schema.json",
+            "@type": "dct:Standard"
+          },
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0",
+            "@type": "dct:LicenseDocument"
+          },
+          "dct:modified": {
+            "@value": "2026-12-15T00:38:31Z",
+            "@type": "xsd:dateTime"
+          }
+        }
+      ]
+    }
+  ]
+}
