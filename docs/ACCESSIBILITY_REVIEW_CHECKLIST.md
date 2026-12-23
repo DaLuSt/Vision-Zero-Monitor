@@ -71,7 +71,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | C4 | Legislation: listen to the heading of an act | “[citation] official text on EUR-Lex (external)”, with the citation read once | ☐ |
 | C5 | Legislation: open an act's details and its timeline | The timeline is a list named “Timeline of …”; upcoming steps are marked as upcoming | ☐ |
 | C6 | Data explorer: change a filter | The number of rows or an updated table is announced, or is easy to find | ☐ |
-| C7 | Commitments: move to a national strategy, e.g. Spain | The Spanish quote is read with Spanish pronunciation, then “Official English translation” and the English text | ☐ |
+| C7 | Commitments: move to a national strategy, e.g. Spain, and open “Quote, source and explanation” | The Spanish quote is read with Spanish pronunciation, then “Official English translation” and the English text | ☐ |
 | C8 | Country page (Netherlands): list the headings | “Netherlands”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “Who dies on the roads in the Netherlands”, “Commitments covering the Netherlands”, “Upcoming EU transposition deadlines”, “Data availability and sources” | ☐ |
 
 ## D. Downloads and links

@@ -26,6 +26,8 @@ for (const scheme of ['light', 'dark'] as const) {
         await page.goto(url);
         await expect(page.locator('main h2').first()).toBeVisible();
         await page.waitForLoadState('networkidle');
+        // Scan what is behind “Show details” as well.
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         const summary = results.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length}× e.g. ${v.nodes[0]?.target.join(' ')}`);
         expect(summary, summary.join('\n')).toEqual([]);
