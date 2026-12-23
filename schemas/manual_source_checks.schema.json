@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/manual_source_checks.schema.json",
   "title": "Hand checks of commitment quotes whose source refuses automated requests",
   "type": "object",
   "additionalProperties": false,

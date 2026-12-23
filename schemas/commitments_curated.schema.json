@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "commitments_curated.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/commitments_curated.schema.json",
   "title": "Curated policy commitments (input, reviewed by hand)",
   "type": "object",
   "additionalProperties": false,

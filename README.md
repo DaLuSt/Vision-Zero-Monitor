@@ -151,7 +151,9 @@ scripts/release/     version bump for the release workflow
 scripts/ci/          workflow scripts: merge through a pull request, failure and quote alerts
 data/curated/        hand-curated, reviewed inputs (commitments.json, preliminary_fatalities.json,
                      manual_source_checks.json)
-public/data/         published, validated JSON (versioned in Git)
+scripts/open_data/   CSV versions and column guide (public/data/csv/), generated from the JSON
+build/               Vite plugin: dataset description (schema.org) and public schema addresses
+public/data/         published, validated JSON (versioned in Git); csv/ holds the CSV versions
 src/                 React app (components/, features/, lib/, types/)
 tests/               pytest suite + saved Eurostat and SPARQL responses
 e2e/                 Playwright smoke tests, axe accessibility scans and keyboard checks
@@ -280,9 +282,9 @@ release is archived on Zenodo with a DOI: version 1.0.0 is
 
 ## License
 
-Code: [MIT](LICENSE). Data: © European Union, Eurostat — reuse subject to the
-[Eurostat copyright notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice).
-Legislation metadata: © European Union, EUR-Lex — reuse under Commission Decision 2011/833/EU.
+Code: [MIT](LICENSE). Data files: [CC BY 4.0](LICENSE-DATA.md). The official figures and
+legislation metadata in them are © European Union (Eurostat, European Commission, EUR-Lex) and
+reused with acknowledgement; quoted documents keep their publishers' terms.
 Vision Zero Monitor is an independent project, not affiliated with or endorsed by the
 European Commission.
 

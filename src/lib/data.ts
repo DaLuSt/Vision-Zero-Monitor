@@ -56,6 +56,18 @@ export async function loadLegislation(fetchImpl: typeof fetch = fetch): Promise<
   return doc;
 }
 
+export interface CsvTable {
+  name: string; path: string; title: string; description: string;
+  schema: { fields: { name: string; type: string; description: string }[] };
+}
+
+/** The published guide to the CSV files and their columns. */
+export async function loadCsvGuide(fetchImpl: typeof fetch = fetch): Promise<CsvTable[]> {
+  const doc = await getJson<{ resources: CsvTable[] }>('csv/datapackage.json', fetchImpl);
+  if (!Array.isArray(doc?.resources)) throw new DataLoadError('csv/datapackage.json has an unexpected structure.');
+  return doc.resources;
+}
+
 /** Policy commitments, loaded only on the commitments page. */
 export async function loadCommitments(fetchImpl: typeof fetch = fetch): Promise<Commitments> {
   const doc = await getJson<Commitments>('commitments.json', fetchImpl);

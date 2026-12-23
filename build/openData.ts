@@ -1,0 +1,79 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Plugin } from 'vite';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const SITE = 'https://dalust.github.io/Vision-Zero-Monitor/';
+const DOI = 'https://doi.org/10.5281/zenodo.23437733';
+
+const read = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf-8'));
+
+interface Resource { name: string; path: string; title: string; description: string }
+
+/** schema.org description of the dataset, built from the published files so that it cannot go stale. */
+export function datasetDescription() {
+  const observations: { period: string }[] = read('public/data/observations.json').observations;
+  const periods = observations.map((o) => o.period).sort();
+  const resources: Resource[] = read('public/data/csv/datapackage.json').resources;
+  const sources: { publisher: string; title: string; url: string }[] = read('public/data/metadata.json').sources;
+  const updated = ['observations', 'legislation', 'commitments', 'preliminary']
+    .map((f): string => read(`public/data/${f}.json`).generated_at).sort().at(-1);
+  const json = [
+    ['observations', 'Road deaths, rates and population'],
+    ['breakdowns', 'Road deaths by category'],
+    ['preliminary', 'Preliminary road deaths'],
+    ['commitments', 'Policy commitments with quotes and targets'],
+    ['legislation', 'EU road safety legislation and proposals'],
+    ['metadata', 'Sources, coverage and validation'],
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': `${SITE}#dataset`,
+    name: 'Vision Zero Monitor: EU road safety statistics, legislation and commitments',
+    alternateName: 'Vision Zero Monitor',
+    description:
+      'Official road death statistics for the European Union and its 27 Member States by year, with rates per million inhabitants and breakdowns by road user, vehicle, age, sex and type of road (Eurostat); a register of EU road safety legislation and proposals (EUR-Lex); and EU, global and national road safety targets. Every value has its source, status and retrieval date. Missing values are left empty, never estimated.',
+    url: SITE,
+    identifier: DOI,
+    sameAs: DOI,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
+    inLanguage: 'en',
+    creator: { '@type': 'Person', name: 'Daan Steur', url: 'https://github.com/DaLuSt' },
+    keywords: ['road safety', 'road deaths', 'traffic fatalities', 'Vision Zero', 'European Union', 'Eurostat', 'open data'],
+    dateModified: updated,
+    temporalCoverage: `${periods[0]}/${periods.at(-1)}`,
+    spatialCoverage: { '@type': 'Place', name: 'European Union' },
+    variableMeasured: ['Road deaths', 'Road deaths per million inhabitants', 'Average population'],
+    isBasedOn: [...new Set(sources.map((s) => s.url)), 'https://eur-lex.europa.eu/'],
+    distribution: [
+      ...resources.map((r) => ({
+        '@type': 'DataDownload', name: `${r.title} (CSV)`, description: r.description,
+        encodingFormat: 'text/csv', contentUrl: `${SITE}data/csv/${r.path}`,
+      })),
+      ...json.map(([file, title]) => ({
+        '@type': 'DataDownload', name: `${title} (JSON)`,
+        encodingFormat: 'application/json', contentUrl: `${SITE}data/${file}.json`,
+      })),
+    ],
+  };
+}
+
+/** Puts the dataset description in the page and serves the JSON Schemas at their own `$id`. */
+export function openData(): Plugin {
+  return {
+    name: 'open-data',
+    transformIndexHtml: () => [{
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      children: JSON.stringify(datasetDescription()).replace(/</g, '\\u003c'),
+      injectTo: 'head',
+    }],
+    generateBundle() {
+      for (const file of readdirSync(resolve(ROOT, 'schemas')).filter((f) => f.endsWith('.json'))) {
+        this.emitFile({ type: 'asset', fileName: `schemas/${file}`, source: readFileSync(resolve(ROOT, 'schemas', file)) });
+      }
+    },
+  };
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "preliminary_curated.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/preliminary_curated.schema.json",
   "title": "Preliminary road deaths for the year after Eurostat's latest (input, reviewed by hand)",
   "type": "object",
   "additionalProperties": false,

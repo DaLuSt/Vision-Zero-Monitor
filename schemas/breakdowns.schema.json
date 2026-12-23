@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "breakdowns.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/breakdowns.schema.json",
   "title": "Road-death breakdowns",
   "description": "Columnar series of road deaths by category; values[i] and statuses[i] refer to periods[i].",
   "type": "object",

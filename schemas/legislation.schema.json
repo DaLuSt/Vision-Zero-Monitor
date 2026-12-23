@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "legislation.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/legislation.schema.json",
   "title": "Legislation register",
   "type": "object",
   "required": [

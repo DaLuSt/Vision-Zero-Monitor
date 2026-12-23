@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "observations.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/observations.schema.json",
   "title": "Observations",
   "type": "object",
   "required": ["schema_version", "generated_at", "observations"],

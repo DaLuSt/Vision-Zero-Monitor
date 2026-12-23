@@ -101,3 +101,18 @@ test('commitments page quotes official documents and draws targets against offic
   expect(overflow).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+
+test('the page describes the dataset and serves its schemas and CSV files', async ({ page, request }) => {
+  await page.goto('/#/data');
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '');
+  expect(ld['@type']).toBe('Dataset');
+  expect(ld.license).toContain('creativecommons.org');
+  const schema = await request.get('/schemas/observations.schema.json');
+  expect((await schema.json()).$id).toMatch(/\/schemas\/observations\.schema\.json$/);
+  const csv = await request.get('/data/csv/observations.csv');
+  expect(await csv.text()).toMatch(/^geo,geo_name,indicator,/);
+  await page.locator('summary', { hasText: 'Columns of preliminary.csv' }).click();
+  await expect(page.getByRole('table', { name: 'Columns of preliminary.csv' })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

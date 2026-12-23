@@ -1,0 +1,666 @@
+{
+  "name": "vision-zero-monitor",
+  "title": "Vision Zero Monitor: EU road safety statistics, legislation and commitments",
+  "id": "https://doi.org/10.5281/zenodo.23437733",
+  "homepage": "https://dalust.github.io/Vision-Zero-Monitor/",
+  "description": "CSV versions of the data files of Vision Zero Monitor. Cite the official source of a figure first. Quoted documents of others keep their own terms; see LICENSE-DATA.md in the repository.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat (road accident statistics, CARE database; population)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table"
+    },
+    {
+      "title": "European Commission, DG Mobility and Transport",
+      "path": "https://transport.ec.europa.eu/background/road-safety-statistics-2025_en"
+    },
+    {
+      "title": "Publications Office of the European Union (EUR-Lex metadata)",
+      "path": "https://eur-lex.europa.eu/"
+    },
+    {
+      "title": "Official policy documents, linked in each row",
+      "path": "https://dalust.github.io/Vision-Zero-Monitor/#/commitments"
+    }
+  ],
+  "resources": [
+    {
+      "name": "observations",
+      "path": "observations.csv",
+      "title": "Road deaths, rates and population",
+      "description": "One row per country or EU total, indicator and year.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "Eurostat (road accident statistics, CARE database; population)",
+          "path": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+          },
+          {
+            "name": "geo_name",
+            "type": "string",
+            "description": "Name of the country or EU total."
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "description": "road_fatalities, population_average or road_fatalities_per_million; defined in indicators.json."
+          },
+          {
+            "name": "period",
+            "type": "year",
+            "description": "Reference year."
+          },
+          {
+            "name": "frequency",
+            "type": "string",
+            "description": "Always annual."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "The figure; empty when missing at the source, never zero."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "persons, or per million inhabitants."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "final, provisional, estimated, missing or unknown (the source marked nothing); see docs/METHODOLOGY.md."
+          },
+          {
+            "name": "source_flag",
+            "type": "string",
+            "description": "Eurostat's own flag, if any."
+          },
+          {
+            "name": "status_note",
+            "type": "string",
+            "description": "Explanation of the status, if needed."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Source dataset, described in metadata.json; derived: means calculated by this project."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Page of the source, or of the calculation method."
+          },
+          {
+            "name": "source_published_at",
+            "type": "datetime",
+            "description": "When the source last updated the dataset (UTC)."
+          },
+          {
+            "name": "retrieved_at",
+            "type": "datetime",
+            "description": "When this project retrieved it (UTC)."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "geo",
+          "indicator",
+          "period"
+        ]
+      }
+    },
+    {
+      "name": "breakdowns",
+      "path": "breakdowns.csv",
+      "title": "Road deaths by category",
+      "description": "One row per country or EU total, breakdown, category and year: road user, vehicle, age, sex and type of road.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "Eurostat (road accident statistics, CARE database; population)",
+          "path": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+          },
+          {
+            "name": "dimension",
+            "type": "string",
+            "description": "Breakdown: road_user, vehicle, age, sex or road_type."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Category code; its Eurostat categories are listed in breakdowns.json."
+          },
+          {
+            "name": "category_label",
+            "type": "string",
+            "description": "Name of the category."
+          },
+          {
+            "name": "period",
+            "type": "year",
+            "description": "Reference year."
+          },
+          {
+            "name": "value",
+            "type": "integer",
+            "description": "Persons killed; empty when missing at the source, never zero."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Always persons."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "final, provisional, estimated, missing or unknown (the source marked nothing); see docs/METHODOLOGY.md."
+          },
+          {
+            "name": "eu_members_reporting",
+            "type": "integer",
+            "description": "EU rows only: Member States with a complete breakdown that year. EU values are comparable only at 27."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Source dataset, described in metadata.json."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "geo",
+          "dimension",
+          "category",
+          "period"
+        ]
+      }
+    },
+    {
+      "name": "preliminary",
+      "path": "preliminary.csv",
+      "title": "Preliminary road deaths",
+      "description": "Provisional figures the European Commission published before Eurostat. A separate series: do not mix with observations.csv.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "European Commission, DG Mobility and Transport",
+          "path": "https://transport.ec.europa.eu/background/road-safety-statistics-2025_en"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+          },
+          {
+            "name": "period",
+            "type": "year",
+            "description": "Reference year."
+          },
+          {
+            "name": "value",
+            "type": "integer",
+            "description": "Persons killed, as published by the Commission."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Always provisional."
+          },
+          {
+            "name": "validated_in_care",
+            "type": "boolean",
+            "description": "Whether the figure is validated in the EU's CARE database; empty for the EU total."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "The Commission's note on the figure, if any."
+          },
+          {
+            "name": "previous_period",
+            "type": "year",
+            "description": "The year before."
+          },
+          {
+            "name": "previous_value",
+            "type": "number",
+            "description": "Eurostat's official figure for the year before."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Change on that figure in percent."
+          },
+          {
+            "name": "superseded",
+            "type": "boolean",
+            "description": "true once Eurostat has published the year; then use observations.csv."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "The Commission's announcement."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "geo",
+          "period"
+        ]
+      }
+    },
+    {
+      "name": "commitment_targets",
+      "path": "commitment_targets.csv",
+      "title": "Targets in policy commitments",
+      "description": "One row per target, and per baseline where a target is measured from more than one. Quotes are only in commitments.json.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "Official policy documents, linked in each row",
+          "path": "https://dalust.github.io/Vision-Zero-Monitor/#/commitments"
+        },
+        {
+          "title": "Eurostat (road accident statistics, CARE database; population)",
+          "path": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "commitment_id",
+            "type": "string",
+            "description": "Identifier of the commitment in commitments.json."
+          },
+          {
+            "name": "commitment_title",
+            "type": "string",
+            "description": "Title given by this project."
+          },
+          {
+            "name": "issuer",
+            "type": "string",
+            "description": "Who made the commitment."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "eu, national or global."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Country code, for national commitments."
+          },
+          {
+            "name": "target_id",
+            "type": "string",
+            "description": "Identifier of the target within the commitment."
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "description": "The target in short."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "as_stated: baseline from the document; commission_monitoring: baseline used by the Commission. Empty when not measured."
+          },
+          {
+            "name": "baseline_year",
+            "type": "year",
+            "description": "Year the target is measured from."
+          },
+          {
+            "name": "baseline_average_of",
+            "type": "string",
+            "description": "Years averaged for the baseline; several values are separated by |."
+          },
+          {
+            "name": "baseline_value",
+            "type": "number",
+            "description": "Road deaths in the baseline, from Eurostat."
+          },
+          {
+            "name": "target_year",
+            "type": "year",
+            "description": "Year the target is set for."
+          },
+          {
+            "name": "target_value",
+            "type": "number",
+            "description": "Road deaths the target amounts to; calculated."
+          },
+          {
+            "name": "required_change_pct",
+            "type": "number",
+            "description": "Change the target requires, in percent."
+          },
+          {
+            "name": "compare_year",
+            "type": "year",
+            "description": "Latest year with an official figure."
+          },
+          {
+            "name": "compare_value",
+            "type": "number",
+            "description": "Road deaths in that year, from Eurostat."
+          },
+          {
+            "name": "compare_status",
+            "type": "string",
+            "description": "final, provisional, estimated, missing or unknown (the source marked nothing); see docs/METHODOLOGY.md."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Change since the baseline, in percent. Not a judgement on whether the target will be met."
+          },
+          {
+            "name": "not_measured_reason",
+            "type": "string",
+            "description": "Why the target is not measured, if it is not."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "The official document."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "legislation_acts",
+      "path": "legislation_acts.csv",
+      "title": "EU road safety legislation",
+      "description": "One row per legal act.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "Publications Office of the European Union (EUR-Lex metadata)",
+          "path": "https://eur-lex.europa.eu/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "celex",
+            "type": "string",
+            "description": "CELEX number, the identifier in EUR-Lex."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Official title."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Code of the type of act."
+          },
+          {
+            "name": "type_label",
+            "type": "string",
+            "description": "Type of act."
+          },
+          {
+            "name": "date_adopted",
+            "type": "date",
+            "description": "Date of adoption."
+          },
+          {
+            "name": "entry_into_force",
+            "type": "string",
+            "description": "Date of entry into force; several values are separated by |."
+          },
+          {
+            "name": "transposition_deadlines",
+            "type": "string",
+            "description": "Deadlines for national law; several values are separated by |."
+          },
+          {
+            "name": "in_force",
+            "type": "boolean",
+            "description": "Whether the act is in force according to EUR-Lex; empty if not stated."
+          },
+          {
+            "name": "end_of_validity",
+            "type": "date",
+            "description": "Date the act ceases to apply, if set."
+          },
+          {
+            "name": "responsible",
+            "type": "string",
+            "description": "Responsible Commission department, if stated."
+          },
+          {
+            "name": "proposal_celex",
+            "type": "string",
+            "description": "CELEX number of the proposal it came from."
+          },
+          {
+            "name": "amends",
+            "type": "string",
+            "description": "CELEX numbers of acts it amends; several values are separated by |."
+          },
+          {
+            "name": "amended_by",
+            "type": "string",
+            "description": "CELEX numbers of acts amending it; several values are separated by |."
+          },
+          {
+            "name": "repeals",
+            "type": "string",
+            "description": "CELEX numbers of acts it repeals; several values are separated by |."
+          },
+          {
+            "name": "repealed_by",
+            "type": "string",
+            "description": "CELEX numbers of acts repealing it; several values are separated by |."
+          },
+          {
+            "name": "replaces",
+            "type": "string",
+            "description": "CELEX numbers of acts it replaces; several values are separated by |."
+          },
+          {
+            "name": "replaced_by",
+            "type": "string",
+            "description": "CELEX numbers of acts replacing it; several values are separated by |."
+          },
+          {
+            "name": "amendment_proposals",
+            "type": "string",
+            "description": "CELEX numbers of proposals to amend it; several values are separated by |."
+          },
+          {
+            "name": "inclusion_reason",
+            "type": "string",
+            "description": "Why the act is in this register."
+          },
+          {
+            "name": "eli",
+            "type": "string",
+            "description": "European Legislation Identifier (persistent address)."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Page on EUR-Lex."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "celex"
+        ]
+      }
+    },
+    {
+      "name": "legislation_proposals",
+      "path": "legislation_proposals.csv",
+      "title": "Commission proposals on road safety",
+      "description": "One row per proposal.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "sources": [
+        {
+          "title": "Publications Office of the European Union (EUR-Lex metadata)",
+          "path": "https://eur-lex.europa.eu/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "celex",
+            "type": "string",
+            "description": "CELEX number, the identifier in EUR-Lex."
+          },
+          {
+            "name": "reference",
+            "type": "string",
+            "description": "COM reference."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Official title."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Code of the type of proposal."
+          },
+          {
+            "name": "type_label",
+            "type": "string",
+            "description": "Type of proposal."
+          },
+          {
+            "name": "date_sent",
+            "type": "date",
+            "description": "Date the Commission sent it."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Status; the rules are in docs/METHODOLOGY.md."
+          },
+          {
+            "name": "status_note",
+            "type": "string",
+            "description": "Explanation of the status, if needed."
+          },
+          {
+            "name": "end_of_validity",
+            "type": "date",
+            "description": "End of validity in EUR-Lex, if set."
+          },
+          {
+            "name": "adopted_by",
+            "type": "string",
+            "description": "CELEX numbers of the acts adopted from it; several values are separated by |."
+          },
+          {
+            "name": "proposes_to_amend",
+            "type": "string",
+            "description": "CELEX numbers of the acts it would amend; several values are separated by |."
+          },
+          {
+            "name": "indexed_road_safety",
+            "type": "boolean",
+            "description": "Whether EUR-Lex indexes it under road safety."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Page on EUR-Lex."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "celex"
+        ]
+      }
+    }
+  ]
+}

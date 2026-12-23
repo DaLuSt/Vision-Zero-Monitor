@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "indicators.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/indicators.schema.json",
   "title": "Indicators",
   "type": "object",
   "required": ["schema_version", "indicators"],

@@ -416,6 +416,9 @@ tbody th { font-weight: 500; }
 .code-block code { font-family: var(--mono); white-space: pre; }
 .data-files td, .data-files th { min-width: 140px; }
 .data-files td:nth-child(2) { min-width: 260px; }
+.csv-files > li { margin-bottom: 12px; }
+.csv-files td { white-space: normal; }
+.csv-files th code { white-space: nowrap; overflow-wrap: normal; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); font-size: 0.875rem; color: var(--text-secondary); }

@@ -117,6 +117,11 @@ Entities (generated JSON files in `public/data/`):
 | `commitments.json` | Policy commitments with quotes, targets and calculated outcomes (section 8). |
 | `preliminary.json` | The Commission's road deaths for the year after Eurostat's latest, as a separate provisional series. |
 
+After every update `scripts/open_data/build.py` writes the CSV versions and their column guide
+(`public/data/csv/datapackage.json`, a Frictionless Data Package) from these files; a test fails
+if the two differ. `build/openData.ts` adds a schema.org `Dataset` description to the page at
+build time and serves each schema at its own `$id`. Licences: [LICENSE-DATA.md](../LICENSE-DATA.md).
+
 JSON Schemas for each file live in `schemas/` and are enforced by the pipeline
 (`validate.py`) and by CI (`pytest`).
 

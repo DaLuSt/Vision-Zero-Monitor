@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "pipeline_status.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/pipeline_status.schema.json",
   "title": "Pipeline status",
   "type": "object",
   "required": ["schema_version", "last_attempt_at", "last_outcome", "last_success_at", "message"],

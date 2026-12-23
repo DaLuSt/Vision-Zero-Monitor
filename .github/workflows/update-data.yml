@@ -110,6 +110,10 @@ jobs:
           python -m scripts.preliminary.build
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Write the CSV versions of the data files
+        # Generated from the JSON files above; the same input always gives the same files.
+        run: python -m scripts.open_data.build
+
       - name: Run tests against the new data
         if: steps.pipeline.outputs.outcome == 'success' || steps.legislation.outputs.legislation_outcome == 'success' || steps.commitments.outputs.commitments_outcome == 'success' || steps.preliminary.outputs.preliminary_outcome == 'success'
         run: python -m pytest -q

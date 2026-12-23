@@ -23,6 +23,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23437734
     description: Version 1.0.0
+# The code. The data files are CC BY 4.0: see LICENSE-DATA.md. (Listing both here would mean "either one".)
 license: MIT
 repository-code: "https://github.com/DaLuSt/Vision-Zero-Monitor"
 url: "https://dalust.github.io/Vision-Zero-Monitor/"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "preliminary.schema.json",
+  "$id": "https://dalust.github.io/Vision-Zero-Monitor/schemas/preliminary.schema.json",
   "title": "Preliminary road deaths published by the European Commission before Eurostat",
   "description": "A separate series: never merged into observations.json. 'superseded' is true once Eurostat publishes the same year; the site then stops showing it.",
   "type": "object",

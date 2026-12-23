@@ -21,6 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-The license above applies to the source code. The statistical data in
-public/data/ and tests/fixtures/ are derived from Eurostat and remain subject to
-the Eurostat reuse policy: https://ec.europa.eu/eurostat/web/main/help/copyright-notice
+The license above applies to the source code. The data files have their own
+terms (CC BY 4.0, with the official sources credited): see LICENSE-DATA.md.
