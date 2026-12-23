@@ -131,7 +131,7 @@ tab.
 | # | Check | Where on the site | Source | Expected | Result |
 | --- | --- | --- | --- | --- | --- |
 | G1 | Release date of `tran_sf_roadus` | Sources & freshness | Data browser, “Last data update” | 5 Nov 2026 (Eurostat may show 05/11/2026 23:00 CET) | ☐ |
-| G2 | Latest reference year | Header | Data browser | 2024 | ☐ |
+| G2 | Reference year (the latest) | Header | Data browser | 2024 | ☐ |
 | G3 | Every chart and table names its source | Overview, Countries, Road users, Chart builder | — | Source line present | ☐ |
 | G4 | The PNG and CSV downloads from the chart builder contain the same values as the chart | Chart builder → CSV | — | Same values | ☐ |
 

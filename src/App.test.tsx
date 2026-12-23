@@ -1,7 +1,9 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { headline } from './features/overview/KpiCards';
 import { loadDataset } from './lib/data';
+import { computeEuKpis } from './lib/indicators';
 import { makeDataset } from './test/fixtures';
 import type { Dataset } from './types/data';
 
@@ -24,6 +26,23 @@ describe('App', () => {
     expect(screen.getByText('40.0%')).toBeInTheDocument(); // progress to benchmark
     expect(screen.getAllByText(/Provisional/).length).toBeGreaterThan(0);
     expect(screen.getByText(/checks for updated data weekly/)).toBeInTheDocument();
+  });
+
+  it('opens with the main message, and labels only figures that need it', async () => {
+    const d = makeDataset();
+    const plain = { ...d, observations: d.observations.map((o) => ({ ...o, status: o.value == null ? o.status : 'unknown' as const })) };
+    const { container } = renderAt('#/', plain);
+    expect(await screen.findByText('800 people died on EU roads in 2023, 20.0% fewer than in 2019. The EU benchmark is 50% fewer road deaths in 2030 than in 2019.')).toBeInTheDocument();
+    expect(container.querySelector('.kpi .badge--unknown')).toBeNull();
+    expect(screen.getByText(/appears only where the source marked a value/)).toBeInTheDocument();
+  });
+
+  it('leaves out the parts of the main message that have no figure', () => {
+    const d = makeDataset();
+    const at = (drop: (o: (typeof d.observations)[number]) => boolean) =>
+      headline(computeEuKpis(d.observations.filter((o) => !drop(o)), d.metadata.targets));
+    expect(at((o) => o.geo === 'EU27_2020')).toBeNull();
+    expect(at((o) => o.period === '2019')).toMatch(/^800 people died on EU roads in 2023\. /);
   });
 
   it('renders the EU chart with an accessible summary and data table', async () => {
