@@ -234,7 +234,7 @@ source table.
 
   | Country | Document | Target used | Translation |
   | --- | --- | --- | --- |
-  | Spain | Estrategia de Seguridad Vial 2030 (DGT), Resumen ejecutivo | −50 % road deaths 2019–2030 (baseline 1,755, equal to Eurostat) | Official (English summary, p. 52) |
+  | Spain | Estrategia de Seguridad Vial 2030 (DGT), Resumen ejecutivo; also DGT's presentation of it (14 Feb 2022) | −50 % road deaths 2019–2030 (baseline 1,755, equal to Eurostat) | Official (English summary, p. 52) |
   | Poland | Narodowy Program Bezpieczeństwa Ruchu Drogowego 2021–2030 (KRBRD), summary | −50 %, no more than 1,455 deaths in 2030 (half of 2,909 in 2019, equal to Eurostat) | Official (English version, p. 24) |
   | Germany | Verkehrssicherheitsprogramm der Bundesregierung 2021 bis 2030, checked in Bundestag Drucksache 19/31263 (the same text as the bmv.de brochure, which refuses automated requests) | −40 % road deaths by 2030; **no baseline year stated**, so not measured | Own |
   | Netherlands | Strategisch Plan Verkeersveiligheid 2030 (officielebekendmakingen.nl, blg-866302) | Zero road casualties as the ambition for 2050; no national number for 2030 | Own |
