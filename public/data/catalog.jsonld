@@ -124,6 +124,10 @@
         "@id": "http://publications.europa.eu/resource/authority/country/EUR",
         "@type": "dct:Location"
       },
+      "dct:issued": {
+        "@value": "2026-10-17",
+        "@type": "xsd:date"
+      },
       "dct:modified": {
         "@value": "2026-11-09T15:16:56Z",
         "@type": "xsd:dateTime"
@@ -383,6 +387,10 @@
         "@id": "http://publications.europa.eu/resource/authority/country/EUR",
         "@type": "dct:Location"
       },
+      "dct:issued": {
+        "@value": "2026-12-09",
+        "@type": "xsd:date"
+      },
       "dct:modified": {
         "@value": "2026-12-09T20:19:47Z",
         "@type": "xsd:dateTime"
@@ -565,6 +573,10 @@
         "@id": "http://publications.europa.eu/resource/authority/country/EUR",
         "@type": "dct:Location"
       },
+      "dct:issued": {
+        "@value": "2026-10-17",
+        "@type": "xsd:date"
+      },
       "dct:modified": {
         "@value": "2026-12-23T18:14:48Z",
         "@type": "xsd:dateTime"
@@ -736,6 +748,10 @@
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/EUR",
         "@type": "dct:Location"
+      },
+      "dct:issued": {
+        "@value": "2026-10-17",
+        "@type": "xsd:date"
       },
       "dct:modified": {
         "@value": "2026-12-15T00:38:31Z",

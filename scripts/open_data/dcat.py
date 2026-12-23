@@ -25,9 +25,9 @@ CONTEXT = {
 # English labels of the vocabulary terms used below, as the Publications Office gives them.
 LABELS = {"TRAN": "Transport", "JUST": "Justice, legal system and public safety", "STATISTICAL": "Statistical data"}
 
-# id, title, description, theme, update frequency, keywords, JSON files, CSV tables, sources
+# id, date first published, title, description, theme, update frequency, keywords, JSON files, CSV tables, sources
 DATASETS: list[dict[str, Any]] = [
-    {"id": "statistics", "from": "observations", "title": "Road deaths in the EU and its Member States",
+    {"id": "statistics", "issued": "2026-10-17", "from": "observations", "title": "Road deaths in the EU and its Member States",
      "description": "Official annual road deaths since 1999 for the EU-27 and every Member State, rates per million inhabitants, "
                     "and breakdowns by road user, vehicle, age, sex and type of road. Compiled from Eurostat, with the source, "
                     "status and retrieval date of the figures. Missing values are left empty, never estimated.",
@@ -38,20 +38,20 @@ DATASETS: list[dict[str, Any]] = [
                  "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadve/default/table",
                  "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table",
                  "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"]},
-    {"id": "preliminary", "from": "preliminary", "title": "Preliminary road deaths in the EU",
+    {"id": "preliminary", "issued": "2026-12-09", "from": "preliminary", "title": "Preliminary road deaths in the EU",
      "description": "Provisional road deaths for the latest year, as published by the European Commission before Eurostat. "
                     "A separate series that should not be mixed with the official statistics.",
      "theme": "TRAN", "frequency": "ANNUAL", "type": "STATISTICAL",
      "keywords": ["road safety", "road deaths", "provisional"],
      "json": ["preliminary"], "csv": ["preliminary"], "sources": []},
-    {"id": "commitments", "from": "commitments", "title": "Road safety targets of the EU and its Member States",
+    {"id": "commitments", "issued": "2026-10-17", "from": "commitments", "title": "Road safety targets of the EU and its Member States",
      "description": "EU, global and national road safety commitments with quotes from the official documents, their targets, and "
                     "target values calculated from official road deaths. It does not judge whether a target will be met.",
      "theme": "TRAN", "frequency": "IRREG", "type": None,
      "keywords": ["road safety", "Vision Zero", "targets", "policy"],
      "json": ["commitments"], "csv": ["commitment_targets"], "sources": [],
      "rights": "Quoted documents keep the terms of their publishers; see " + REPO + "/blob/main/LICENSE-DATA.md"},
-    {"id": "legislation", "from": "legislation", "title": "Register of EU road safety legislation",
+    {"id": "legislation", "issued": "2026-10-17", "from": "legislation", "title": "Register of EU road safety legislation",
      "description": "EU legal acts and Commission proposals on road safety with dates, transposition deadlines, status and links "
                     "between acts. Compiled from EUR-Lex metadata; EUR-Lex remains the authentic source.",
      "theme": "JUST", "frequency": "IRREG", "type": None,
@@ -124,6 +124,7 @@ def catalogue(docs: dict[str, Any]) -> dict[str, Any]:
             "dct:accrualPeriodicity": _term(f"frequency/{d['frequency']}", "dct:Frequency"),
             "dct:accessRights": _term("access-right/PUBLIC", "dct:RightsStatement"),
             "dct:spatial": _term("country/EUR", "dct:Location"),
+            "dct:issued": {"@value": d["issued"], "@type": "xsd:date"},
             "dct:modified": _time(modified[d["id"]]),
             "dcat:landingPage": _typed(SITE, "foaf:Document"),
             "prov:wasDerivedFrom": [_ref(u) for u in d["sources"] or sources.get(d["id"], [])],

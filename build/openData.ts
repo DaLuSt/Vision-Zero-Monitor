@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
@@ -7,6 +7,8 @@ const SITE = 'https://dalust.github.io/Vision-Zero-Monitor/';
 const DOI = 'https://doi.org/10.5281/zenodo.23437733';
 
 const read = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf-8'));
+
+const size = (path: string) => `${statSync(resolve(ROOT, 'public', path)).size} B`;
 
 interface Resource { name: string; path: string; title: string; description: string }
 
@@ -41,6 +43,8 @@ export function datasetDescription() {
     isAccessibleForFree: true,
     inLanguage: 'en',
     creator: { '@type': 'Person', name: 'Daan Steur', url: 'https://github.com/DaLuSt' },
+    publisher: { '@type': 'Organization', name: 'Vision Zero Monitor', url: SITE },
+    datePublished: '2026-10-17', // first release (v1.0.0)
     keywords: ['road safety', 'road deaths', 'traffic fatalities', 'Vision Zero', 'European Union', 'Eurostat', 'open data'],
     dateModified: updated,
     temporalCoverage: `${periods[0]}/${periods.at(-1)}`,
@@ -50,11 +54,11 @@ export function datasetDescription() {
     distribution: [
       ...resources.map((r) => ({
         '@type': 'DataDownload', name: `${r.title} (CSV)`, description: r.description,
-        encodingFormat: 'text/csv', contentUrl: `${SITE}data/csv/${r.path}`,
+        encodingFormat: 'text/csv', contentUrl: `${SITE}data/csv/${r.path}`, contentSize: size(`data/csv/${r.path}`),
       })),
       ...json.map(([file, title]) => ({
         '@type': 'DataDownload', name: `${title} (JSON)`,
-        encodingFormat: 'application/json', contentUrl: `${SITE}data/${file}.json`,
+        encodingFormat: 'application/json', contentUrl: `${SITE}data/${file}.json`, contentSize: size(`data/${file}.json`),
       })),
     ],
   };

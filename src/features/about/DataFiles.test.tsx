@@ -49,5 +49,7 @@ describe('Open data page', () => {
     expect(d.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(d.isBasedOn.every((u) => u.startsWith('https://'))).toBe(true);
     for (const file of d.distribution) expect(existsSync(resolve(DATA_DIR, file.contentUrl.split('/data/')[1]))).toBe(true);
+    expect(d.distribution.every((f) => /^[1-9]\d* B$/.test(f.contentSize))).toBe(true);
+    expect(d.datePublished).toBe('2026-10-17');
   });
 });
