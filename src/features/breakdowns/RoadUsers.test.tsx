@@ -62,7 +62,9 @@ describe('Road users page', () => {
     const user = userEvent.setup();
     await renderAt('#/road-users?geo=NL');
     const section = await screen.findByRole('region', { name: 'By road user' });
-    await user.click(within(section).getByRole('button', { name: 'Share of deaths' }));
+    expect(within(section).getAllByRole('figure')).toHaveLength(1); // the trend is drawn when it is opened
+    await user.click(within(section).getByText(/^Show how this changed over time/));
+    await user.click(await within(section).findByRole('button', { name: 'Share of deaths' }));
     const fig = within(section).getAllByRole('figure').at(-1)!;
     expect(fig.querySelector('.chart__subtitle')).toHaveTextContent('Share of road deaths (%), 2019–2023');
   });

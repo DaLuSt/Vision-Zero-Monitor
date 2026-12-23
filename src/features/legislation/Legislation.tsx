@@ -3,13 +3,13 @@ import type { LegalAct, Legislation as Register, Proposal, RelatedDocument } fro
 import { loadLegislation } from '../../lib/data';
 import { fmtDate, fmtInt } from '../../lib/format';
 import {
-  actCitation, actStatusLabel, actSubject, actTimeline, DEFAULT_FILTERS, filterActs, isPast, openProposals, proposalTargets,
+  actCitation, actStatusLabel, actSubject, actTimeline, DEFAULT_FILTERS, filterActs, isPast, openProposals, proposalSubject, proposalTargets,
   todayIso, typeOptions, upcomingDeadlines, type ActFilters, type ActStatusFilter, type BasisFilter,
 } from '../../lib/legislation';
 import { EmptyState, Notice } from '../../components/States';
 import { scrollArea } from '../../lib/scrollArea';
 
-const PAGE = 20;
+const PAGE = 10;
 const EURLEX_SEARCH = 'https://eur-lex.europa.eu/';
 
 type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'ready'; doc: Register };
@@ -144,31 +144,24 @@ function ActCard({ act, today, proposals }: { act: LegalAct; today: string; prop
   );
 }
 
-function ProposalRow({ p, targets }: { p: Proposal; targets: LegalAct[] }) {
+function ProposalList({ label, rows, targets }: { label: string; rows: Proposal[]; targets: Map<string, LegalAct[]> }) {
   return (
-    <tr>
-      <th scope="row" className="nowrap"><ExternalLink href={p.url}>{p.reference ?? p.celex}</ExternalLink></th>
-      <td className="nowrap">{p.date_sent ? fmtDate(p.date_sent) : 'Not recorded'}</td>
-      <td>
-        {p.title ?? p.type_label}
-        {targets.length > 0 && (
-          <span className="row-note">Would amend: {targets.map((a) => actCitation(a)).join(', ')}</span>
-        )}
-        {p.status_note && <span className="row-note row-note--warn">{p.status_note}</span>}
-      </td>
-    </tr>
-  );
-}
-
-function ProposalTable({ caption, rows, targets }: { caption: string; rows: Proposal[]; targets: Map<string, LegalAct[]> }) {
-  return (
-    <div {...scrollArea(caption)}>
-      <table>
-        <caption className="visually-hidden">{caption}</caption>
-        <thead><tr><th scope="col">Proposal</th><th scope="col">Sent</th><th scope="col">Subject</th></tr></thead>
-        <tbody>{rows.map((p) => <ProposalRow key={p.celex} p={p} targets={targets.get(p.celex) ?? []} />)}</tbody>
-      </table>
-    </div>
+    <ul className="proposal-list" aria-label={label}>
+      {rows.map((p) => {
+        const amends = targets.get(p.celex) ?? [];
+        return (
+          <li key={p.celex}>
+            <p>
+              <strong><ExternalLink href={p.url}>{p.reference ?? p.celex}</ExternalLink></strong>
+              <span className="muted"> · {p.date_sent ? `sent ${fmtDate(p.date_sent)}` : 'date not recorded'}</span>
+            </p>
+            <p>{proposalSubject(p)}</p>
+            {amends.length > 0 && <p className="small muted">Would amend: {amends.map((a) => actCitation(a)).join(', ')}</p>}
+            {p.status_note && <p className="row-note row-note--warn">{p.status_note}</p>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -278,12 +271,13 @@ export function LegislationView({ doc, today }: { doc: Register; today: string }
             <table>
               <thead><tr><th scope="col">Deadline</th><th scope="col">Directive</th></tr></thead>
               <tbody>
-                {deadlines.map(({ date, act }) => (
+                {deadlines.map(({ date, act }, i) => (
                   <tr key={`${act.celex}-${date}`}>
                     <td className="nowrap">{fmtDate(date)}</td>
                     <th scope="row">
                       <ExternalLink href={act.url}>{actCitation(act)}</ExternalLink>
-                      {actSubject(act) && <span className="row-note">{actSubject(act)}</span>}
+                      {/* A directive can have several deadlines; its subject is shown once. */}
+                      {actSubject(act) && deadlines.findIndex((d) => d.act === act) === i && <span className="row-note">{actSubject(act)}</span>}
                     </th>
                   </tr>
                 ))}
@@ -299,11 +293,11 @@ export function LegislationView({ doc, today }: { doc: Register; today: string }
           Commission proposals for which EUR-Lex records no adopted act, withdrawal or end date. Progress in Parliament
           and Council is shown on each proposal's EUR-Lex page.
         </p>
-        {pending.length ? <ProposalTable caption="Pending proposals" rows={pending} targets={targets} /> : <EmptyState>No pending proposals recorded.</EmptyState>}
+        {pending.length ? <ProposalList label="Pending proposals" rows={pending} targets={targets} /> : <EmptyState>No pending proposals recorded.</EmptyState>}
         {unclear.length > 0 && (
           <details className="unclear">
             <summary>{unclear.length} older proposal{unclear.length === 1 ? '' : 's'} with unclear status</summary>
-            <ProposalTable caption="Proposals with unclear status" rows={unclear} targets={targets} />
+            <ProposalList label="Proposals with unclear status" rows={unclear} targets={targets} />
           </details>
         )}
       </section>
