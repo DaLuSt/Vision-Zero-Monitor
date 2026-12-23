@@ -91,7 +91,12 @@ test('commitments page quotes official documents and draws targets against offic
   await page.getByRole('link', { name: 'Policy', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Policy commitments' })).toBeVisible();
   const card = page.getByRole('article', { name: /Halve road deaths and serious injuries between 2020 and 2030/ });
-  await expect(card.getByText(/between 2020 and 2030/).first()).toBeVisible();
+  await expect(card.locator('.target-summary').first()).toContainText(/Baseline.*Target.*Latest/);
+  const quote = card.locator('blockquote').first();
+  await expect(quote).toBeHidden();
+  await card.getByText(/^Quote, source and explanation/).focus();
+  await page.keyboard.press('Enter');
+  await expect(quote).toBeVisible();
   await expect(card.getByRole('link', { name: 'SWD(2019) 283 final' })).toHaveAttribute('href', /op\.europa\.eu/);
   await expect(page.locator('figure .recharts-line')).toHaveCount(4);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

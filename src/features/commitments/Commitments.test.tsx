@@ -78,6 +78,21 @@ describe('Commitments page', () => {
     expect(within(card).getByText('Comparable serious-injury figures are not yet included.')).toBeInTheDocument();
   });
 
+  it('shows the main figures first and keeps the quote and source one step away', async () => {
+    await renderPage();
+    const card = await screen.findByRole('article', { name: 'Halve road deaths and serious injuries by 2030' });
+    const details = within(card).getByText(/^Quote, source and explanation/).closest('details')!;
+    expect(details).not.toHaveAttribute('open');
+    expect(within(details).getByText(/reducing the number of road deaths by 50%/)).toBeInTheDocument();
+    const summary = card.querySelector('.target-summary')!;
+    expect(details).not.toContainElement(summary as HTMLElement);
+    expect(summary).toHaveTextContent('Baseline1,0002019Target500by 2030Latest8002023: −20.0%');
+    // Both baselines are visible, so the card does not seem to contradict the overview.
+    expect(summary).toHaveTextContent('Commission monitoring baseline (2018: 1,100): −27.3%, target 550.');
+    expect(card.querySelectorAll('.target-summary')[1]).toHaveTextContent('Not measured here.');
+    expect(card).not.toHaveTextContent(/on track/i);
+  });
+
   it('notes scope limits and lists global commitments separately', async () => {
     await renderPage();
     expect(await screen.findByText('Set for the EU as it was in 2010.')).toBeInTheDocument();

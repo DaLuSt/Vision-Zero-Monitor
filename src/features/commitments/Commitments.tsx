@@ -156,39 +156,69 @@ export function Quote({ s }: { s: CommitmentSource }) {
   );
 }
 
+/** The figures that matter most for one target; the full table is in the details. */
+function TargetSummary({ t, showTitle }: { t: CommitmentTarget; showTitle: boolean }) {
+  const o = t.outcomes[0];
+  return (
+    <div className="target-summary">
+      {showTitle && <p className="target-summary__title">{t.description}</p>}
+      {o ? (
+        <dl>
+          <div><dt>Baseline</dt><dd>{fmtInt(o.baseline_value)}<span className="row-note">{baselineLabel(o)}</span></dd></div>
+          <div><dt>Target</dt><dd>{fmtInt(o.target_value)}<span className="row-note">by {o.target_year}</span></dd></div>
+          <div><dt>{o.deadline_passed ? 'Outcome' : 'Latest'}</dt><dd>{fmtInt(o.compare_value)}<span className="row-note">{o.compare_year ?? '–'}: {fmtPct(o.change_pct)}</span></dd></div>
+        </dl>
+      ) : null}
+      {t.outcomes.slice(1).map((x) => (
+        <p key={x.basis + x.baseline_year} className="small muted">
+          {BASIS_LABEL[x.basis]} ({baselineLabel(x)}: {fmtInt(x.baseline_value)}): {fmtPct(x.change_pct)}, target {fmtInt(x.target_value)}.
+        </p>
+      ))}
+      {!o && (
+        <p className="small muted">
+          Not measured here.{t.reference && t.reference.value != null && <> Latest official figure ({t.reference.period}): {fmtInt(t.reference.value)} road deaths.</>}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function CommitmentCard({ c }: { c: Commitment }) {
   const [primary, ...others] = c.sources;
   return (
     <li className="commitment">
       <article aria-labelledby={`c-${c.id}`}>
-        <div className="act-card__head">
-          <h3 id={`c-${c.id}`} className="act-card__title">{c.title}</h3>
+        <h3 id={`c-${c.id}`} className="act-card__title">{c.title}</h3>
+        <p className="small muted commitment__meta">{c.issuer} · {docDate(c.date)}</p>
+        {c.targets.map((t) => <TargetSummary key={t.id} t={t} showTitle={c.targets.length > 1} />)}
+        <details className="commitment__details">
+          <summary>Quote, source and explanation<span className="visually-hidden">: {c.title}</span></summary>
           <div className="act-card__badges">
             <span className="badge">{FORM_LABEL[c.form]}</span>
             <span className="badge badge--act-unknown">Not legally binding</span>
+            <span className="badge">Scope: {c.scope}</span>
           </div>
-        </div>
-        <p className="small muted commitment__meta">{c.issuer} · {docDate(c.date)} · Scope: {c.scope}</p>
-        <figure className="commitment__quote">
-          <Quote s={primary} />
-          <figcaption className="small">
-            <a href={primary.url} rel="noopener noreferrer">{primary.reference}</a>, {primary.location}
-            {' — '}<cite>{primary.title}</cite>
-          </figcaption>
-        </figure>
-        {others.map((s, i) => (
-          <details key={i} className="commitment__more">
-            <summary>
-              {s.reference === primary.reference
-                ? `Also in this document: ${s.location}`
-                : `${s.role === 'first_set_out' ? 'First set out in' : s.role === 'reaffirmed' ? 'Reaffirmed in' : 'Also in'} ${s.reference} (${docDate(s.date)})`}
-            </summary>
-            <Quote s={s} />
-            <p className="small"><a href={s.url} rel="noopener noreferrer">{s.reference}</a>, {s.location} — <cite>{s.title}</cite></p>
-          </details>
-        ))}
-        <p className="small">{c.nature}</p>
-        {c.targets.map((t) => <TargetBlock key={t.id} t={t} />)}
+          <figure className="commitment__quote">
+            <Quote s={primary} />
+            <figcaption className="small">
+              <a href={primary.url} rel="noopener noreferrer">{primary.reference}</a>, {primary.location}
+              {' — '}<cite>{primary.title}</cite>
+            </figcaption>
+          </figure>
+          {others.map((s, i) => (
+            <details key={i} className="commitment__more">
+              <summary>
+                {s.reference === primary.reference
+                  ? `Also in this document: ${s.location}`
+                  : `${s.role === 'first_set_out' ? 'First set out in' : s.role === 'reaffirmed' ? 'Reaffirmed in' : 'Also in'} ${s.reference} (${docDate(s.date)})`}
+              </summary>
+              <Quote s={s} />
+              <p className="small"><a href={s.url} rel="noopener noreferrer">{s.reference}</a>, {s.location} — <cite>{s.title}</cite></p>
+            </details>
+          ))}
+          <p className="small">{c.nature}</p>
+          {c.targets.map((t) => <TargetBlock key={t.id} t={t} />)}
+        </details>
       </article>
     </li>
   );
@@ -203,8 +233,8 @@ export function CommitmentsView({ data, doc }: { data: Dataset; doc: Commitments
         <p>
           What the EU, the international community and a number of Member States have committed to on road safety,
           quoted word for word from the official documents (with an English translation where the original is in
-          another language). Where a target can be measured with the official statistics on this site, the target value
-          and the latest official figure are shown next to it.
+          another language). Where a target can be measured with the official statistics on this site, its baseline,
+          target value and latest official figure are shown. Open an entry for the quote and its source.
         </p>
         <Notice>
           None of these commitments is legally binding. Each quote was checked against the official document

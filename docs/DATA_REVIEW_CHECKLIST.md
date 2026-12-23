@@ -139,8 +139,8 @@ tab.
 
 | # | Check | Where on the site | Source | Expected | Result |
 | --- | --- | --- | --- | --- | --- |
-| H1 | One EU quote, word for word | Commitments → European Union | The linked document, at the stated location | Quote found | ☐ |
-| H2 | One national strategy: quote, translation and target | Commitments → National strategies | The linked document | Quote found; translation and target correct | ☐ |
+| H1 | One EU quote, word for word | Policy → Commitments → European Union → open an entry | The linked document, at the stated location | Quote found | ☐ |
+| H2 | One national strategy: quote, translation and target | Policy → Commitments → National strategies → open an entry | The linked document | Quote found; translation and target correct | ☐ |
 | H3 | Slovenia: at most 50 deaths in 2030, from 102 in 2019 | Countries → Slovenia | Resolution quoted on the site; [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=SI&time=2019&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 102 (2019), 68 (2024), change −33.3 % | ☐ |
 | H4 | Preliminary 2025 figure, EU-27 | Overview | [European Commission, 27 Oct 2026](https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en) | 19,350, marked “Provisional” | ☐ |
 

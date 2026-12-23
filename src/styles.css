@@ -391,6 +391,15 @@ tbody th { font-weight: 500; }
 /* Commitments */
 .commitment { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }
 .commitment__meta { margin: 4px 0 8px; }
+.commitment__details > summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
+.commitment__details[open] > summary { margin-bottom: 8px; }
+.commitment__details > .act-card__badges { margin-bottom: 8px; }
+.target-summary { margin: 0 0 8px; }
+.target-summary__title { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; }
+.target-summary p.muted { margin: 0; }
+.target-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px; margin: 0; max-width: 480px; }
+.target-summary dt { font-size: 0.75rem; color: var(--muted); }
+.target-summary dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .commitment__quote { margin: 0 0 8px; }
 .commitment__quote blockquote, .commitment__more blockquote {
   margin: 0 0 4px; padding: 8px 14px; border-left: 3px solid var(--accent); background: var(--surface-2);
