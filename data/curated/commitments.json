@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "reviewed_at": "2026-12-14",
- "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review. The second source for Spain was added and checked on 2026-12-23.",
+ "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review. The second source for Spain and the European Parliament resolution were added and checked on 2026-12-23.",
  "commitments": [
   {
    "id": "eu-2030-interim-targets",
@@ -32,6 +32,17 @@
      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018DC0293",
      "location": "Section 2 (Safe mobility)",
      "quote": "The EU will also pursue new interim targets to reduce the number of road deaths by 50 per cent between 2020 and 2030 as well as to reduce the number of serious injuries by 50 per cent in the same period (using the new common definition of serious injury agreed with all Member States)."
+    },
+    {
+     "role": "primary",
+     "title": "European Parliament resolution of 6 October 2021 on the EU Road Safety Policy Framework 2021-2030 – Recommendations on next steps towards ‘Vision Zero’ (2021/2014(INI))",
+     "reference": "European Parliament resolution of 6 October 2021",
+     "publisher": "European Parliament",
+     "date": "2021-10-06",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021IP0407",
+     "location": "Paragraph 1",
+     "language": "en",
+     "quote": "Welcomes the fact that the EU has reaffirmed in the 2021-2030 EU road safety policy framework its long-term strategic goal to get close to zero deaths and zero serious injuries on EU roads by 2050 (Vision Zero), and its medium-term goal to reduce deaths and serious injuries by 50 % by 2030 in line with the Valletta Declaration"
     }
    ],
    "targets": [
@@ -100,6 +111,17 @@
      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018DC0293",
      "location": "Section 2 (Safe mobility)",
      "quote": "The EU's long-term goal will remain moving as close as possible to zero fatalities in road transport by 2050 (\"Vision Zero\"). The same should be achieved for serious injuries."
+    },
+    {
+     "role": "primary",
+     "title": "European Parliament resolution of 6 October 2021 on the EU Road Safety Policy Framework 2021-2030 – Recommendations on next steps towards ‘Vision Zero’ (2021/2014(INI))",
+     "reference": "European Parliament resolution of 6 October 2021",
+     "publisher": "European Parliament",
+     "date": "2021-10-06",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021IP0407",
+     "location": "Paragraph 1",
+     "language": "en",
+     "quote": "Welcomes the fact that the EU has reaffirmed in the 2021-2030 EU road safety policy framework its long-term strategic goal to get close to zero deaths and zero serious injuries on EU roads by 2050 (Vision Zero), and its medium-term goal to reduce deaths and serious injuries by 50 % by 2030 in line with the Valletta Declaration"
     }
    ],
    "targets": [

@@ -225,6 +225,7 @@ source table.
   | Council conclusions 9994/17 (Valletta Declaration) | 8 Jun 2017 | Member States: −50 % deaths 2010–2020; set a −50 % serious-injury target 2020–2030 |
   | COM(2018) 293 — Europe on the Move | 17 May 2018 | −50 % deaths and serious injuries 2020–2030; Vision Zero reaffirmed |
   | SWD(2019) 283 — EU Road Safety Policy Framework 2021–2030 | 2019 | −50 % deaths and serious injuries 2020–2030 |
+  | European Parliament resolution P9_TA(2021)0407 | 6 Oct 2021 | Welcomes both goals: close to zero by 2050 and −50 % deaths and serious injuries by 2030 |
   | Stockholm Declaration (3rd Global Ministerial Conference) | 20 Feb 2020 | At least −50 % road deaths 2020–2030 (global) |
   | UN General Assembly resolution A/RES/74/299 | 31 Aug 2020 | At least −50 % deaths and injuries 2021–2030 (global) |
   | Commission “Road safety statistics 2025 in more detail”, Figure 1 | 2026 | Monitoring baseline 2019 for the 2030 target |
@@ -293,7 +294,7 @@ source table.
 * **Reuse:** EU documents under Commission Decision 2011/833/EU (© European Union); UN
   documents are public. Only short quotes are reproduced, with links to the full texts.
 * **Not yet included:** the other national road safety strategies (to be added country by
-  country) and the European Parliament resolution of 6 October 2021 on the policy framework. Serious-injury targets are listed but not measured; see §8
+  country). Serious-injury targets are listed but not measured; see §8
   for why no MAIS3+ series is used.
 
 ## 8. Serious injuries (MAIS3+): assessment, not used
