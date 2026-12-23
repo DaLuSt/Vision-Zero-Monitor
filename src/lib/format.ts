@@ -53,6 +53,11 @@ export const STATUS_DESCRIPTION: Record<Status, string> = {
   unknown: 'Published by Eurostat without a status flag. Not marked provisional or estimated, but finality cannot be confirmed; official figures can still be revised.',
 };
 
+/** Whether a figure needs a visible label: everything except values the source published without reservation. */
+export function needsStatusLabel(s: Status): boolean {
+  return s !== 'final' && s !== 'unknown';
+}
+
 /** Provisional/estimated values are "qualified": shown with a hollow marker and a text label. */
 export function isQualified(s: Status): boolean {
   return s === 'provisional' || s === 'estimated';

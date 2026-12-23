@@ -8,10 +8,10 @@ import { EuTrend } from '../trends/EuTrend';
 export function Overview({ data }: { data: Dataset }) {
   return (
     <>
-      <Notice>{data.metadata.frequency_notice}</Notice>
       <KpiCards data={data} />
       <PreliminaryFigure data={data} geo="EU27_2020" name="the EU" />
       <EuTrend data={data} />
+      <Notice>{data.metadata.frequency_notice}</Notice>
       <FreshnessPanel data={data} />
     </>
   );

@@ -61,15 +61,14 @@ export function Header({ route, data }: { route: Route; data: Dataset | null }) 
         <div className="brand">
           <p className="brand__eyebrow">Independent public-interest data</p>
           <h1 className="brand__title"><a href="#/">Vision Zero Monitor</a></h1>
-          <p className="brand__mission">
-            Open-source platform monitoring Europe's road safety progress, legislation, policy commitments, and progress
-            towards Vision Zero.
-          </p>
+          {route.page === 'overview' && (
+            <p className="brand__mission">Road deaths, road safety laws and targets in the EU, from official sources.</p>
+          )}
         </div>
         {data && (
           <dl className="header-meta">
             <div><dt>{checked ? 'Last checked' : 'Data retrieved'}</dt><dd>{fmtDate(checked ?? refreshed)}</dd></div>
-            <div><dt>Latest reference year</dt><dd>{period ?? 'Not available'}</dd></div>
+            <div><dt>Reference year</dt><dd>{period ?? 'Not available'}</dd></div>
             <div><dt>Data status</dt><dd><StatusIndicator data={data} /></dd></div>
           </dl>
         )}

@@ -235,6 +235,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .kpi__value--na { font-size: 1.25rem; color: var(--muted); }
 .kpi__meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8125rem; color: var(--muted); margin: 0; }
 .kpi__note { font-size: 0.8125rem; color: var(--text-secondary); }
+.headline { font-size: clamp(1.2rem, 2.6vw, 1.5rem); line-height: 1.4; font-weight: 600; margin: 0 0 16px; max-width: 46ch; }
 .meter { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; margin: 4px 0 8px; border: 1px solid var(--border); }
 .meter__fill { height: 100%; background: var(--series-1); border-radius: 4px; }
 
@@ -423,6 +424,15 @@ tbody th { font-weight: 500; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); font-size: 0.875rem; color: var(--text-secondary); }
 .site-footer__inner { padding-top: 20px; padding-bottom: 20px; }
+
+@media (max-width: 720px) {
+  .site-header__inner { padding-top: 12px; padding-bottom: 10px; gap: 8px 20px; }
+  .brand { flex-basis: 100%; }
+  .brand__eyebrow { display: none; }
+  .brand__title { margin-bottom: 2px; }
+  .brand__mission { font-size: 0.875rem; }
+  .header-meta { gap: 6px 20px; font-size: 0.875rem; }
+}
 
 @media (max-width: 480px) {
   .panel { padding: 16px; }
