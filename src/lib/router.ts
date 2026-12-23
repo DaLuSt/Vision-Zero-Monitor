@@ -65,7 +65,7 @@ export function useRoute(): Route {
 const PAGE_TITLES: Record<Exclude<Route['page'], 'country'>, string> = {
   overview: 'Overview', countries: 'Countries', explorer: 'Data explorer', charts: 'Chart builder',
   'road-users': 'Road users', legislation: 'Legislation', commitments: 'Policy commitments',
-  methodology: 'Methodology', about: 'About', data: 'Open data', sources: 'Sources', notfound: 'Page not found',
+  methodology: 'Methodology', about: 'About', data: 'Open data files', sources: 'Sources', notfound: 'Page not found',
 };
 
 /** Document title per page, so tabs, history and screen readers can tell pages apart (WCAG 2.4.2). */

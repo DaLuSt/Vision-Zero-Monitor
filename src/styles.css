@@ -131,7 +131,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 /* Header */
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
-.site-header__inner, .site-nav__inner, .main, .site-footer__inner {
+.site-header__inner, .main, .site-footer__inner {
   max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px;
 }
 .site-header__inner {
@@ -159,28 +159,21 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .status-pill--warn { color: var(--warn); }
 .status-pill--fail { color: var(--fail); background: var(--fail-bg); }
 
-/* Navigation */
+/* Navigation: five sections, always visible; it wraps on very narrow screens */
 .site-nav { border-top: 1px solid var(--border); }
-.site-nav__inner { display: flex; align-items: center; }
-.nav-toggle {
-  display: none; font: inherit; background: none; border: 1px solid var(--border); color: var(--text);
-  border-radius: var(--radius); padding: 6px 12px; margin: 8px 0; cursor: pointer;
-}
-.nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+.nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px; max-width: 1200px; margin: 0 auto; padding: 0 6px; }
 .nav-list a {
   display: block; padding: 12px 10px; color: var(--text-secondary); text-decoration: none;
   border-bottom: 3px solid transparent;
 }
 .nav-list a:hover { color: var(--text); }
-.nav-list a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.nav-list a[aria-current] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.site-nav--sub { background: var(--surface-2); font-size: 0.9375rem; }
+.site-nav--sub .nav-list a { padding: 8px 10px; border-bottom-width: 2px; }
 
-@media (max-width: 720px) {
-  .nav-toggle { display: inline-flex; gap: 6px; align-items: center; }
-  .site-nav__inner { flex-direction: column; align-items: stretch; }
-  .nav-list { display: none; flex-direction: column; padding-bottom: 8px; }
-  .nav-list--open { display: flex; }
-  .nav-list a { border-bottom: 0; border-left: 3px solid transparent; }
-  .nav-list a[aria-current='page'] { border-left-color: var(--accent); }
+@media (max-width: 480px) {
+  .nav-list { gap: 0; padding: 0 8px; }
+  .nav-list a { padding: 10px 8px; font-size: 0.9375rem; }
 }
 
 /* Layout */
