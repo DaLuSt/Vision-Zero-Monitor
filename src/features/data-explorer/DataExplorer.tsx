@@ -1,11 +1,22 @@
 import { useMemo, useState } from 'react';
-import type { Dataset, IndicatorId, Status } from '../../types/data';
-import { downloadCsv } from '../../lib/csv';
+import type { Dataset, Observation, Status } from '../../types/data';
+import { breakdownRecords, breakdownRecordsCsv, MEMBER_STATE_COUNT, type BreakdownRecord } from '../../lib/breakdowns';
+import { toCsv } from '../../lib/csv';
+import { downloadText } from '../../lib/exportChart';
 import { fmtInt, fmtRate, STATUS_LABEL } from '../../lib/format';
 import { StatusBadge } from '../../components/StatusBadge';
 import { scrollArea } from '../../lib/scrollArea';
 
 const PAGE_SIZE = 50;
+const BREAKDOWN = 'by:';
+
+/** Eurostat counts deaths of non-reporting countries as "unknown" in the EU total of a breakdown. */
+function coverageNote(r: BreakdownRecord): string | null {
+  return r.eu_members_reporting != null && r.eu_members_reporting < MEMBER_STATE_COUNT
+    ? `Not comparable: only ${r.eu_members_reporting} of ${MEMBER_STATE_COUNT} countries reported this breakdown` : null;
+}
+
+const sourceName = (id: string) => id.replace('eurostat:', 'Eurostat ').replace('derived:', 'Derived: ');
 
 export function DataExplorer({ data }: { data: Dataset }) {
   const periods = useMemo(() => [...new Set(data.observations.map((o) => o.period))].sort(), [data]);
@@ -15,22 +26,28 @@ export function DataExplorer({ data }: { data: Dataset }) {
     return [...seen.entries()];
   }, [data]);
   const [geo, setGeo] = useState('all');
-  const [indicator, setIndicator] = useState<IndicatorId | 'all'>('road_fatalities');
+  const [indicator, setIndicator] = useState<string>('road_fatalities');
+  const [category, setCategory] = useState('all');
   const [status, setStatus] = useState<Status | 'all'>('all');
   const [from, setFrom] = useState(periods[0] ?? '');
   const [to, setTo] = useState(periods[periods.length - 1] ?? '');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
 
+  const bd = data.breakdowns ?? null;
+  const dim = indicator.startsWith(BREAKDOWN) ? bd?.dimensions.find((d) => d.id === indicator.slice(BREAKDOWN.length)) : undefined;
+  const records = useMemo(() => (bd && dim ? breakdownRecords(bd, dim, geos) : null), [bd, dim, geos]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return data.observations.filter((o) =>
+    const rows: (Observation | BreakdownRecord)[] = records ?? data.observations;
+    return rows.filter((o) =>
       (geo === 'all' || o.geo === geo)
-      && (indicator === 'all' || o.indicator === indicator)
+      && ('indicator' in o ? indicator === 'all' || o.indicator === indicator : category === 'all' || o.category === category)
       && (status === 'all' || o.status === status)
       && o.period >= from && o.period <= to
       && (!q || o.geo_name.toLowerCase().includes(q) || o.geo.toLowerCase() === q || o.period.includes(q)));
-  }, [data, geo, indicator, status, from, to, query]);
+  }, [data, records, geo, indicator, category, status, from, to, query]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages - 1);
@@ -41,7 +58,8 @@ export function DataExplorer({ data }: { data: Dataset }) {
     <section className="panel" aria-labelledby="explorer-heading">
       <h2 id="explorer-heading">Data explorer</h2>
       <p>
-        All observations used by this dashboard, with their status and source. Missing values are listed explicitly.
+        All observations used by this dashboard, with their status and source, including road deaths by road user,
+        mode of transport, age, sex and type of road. Missing values are listed explicitly.
         The CSV export contains exactly the rows matching the current filters. See the{' '}
         <a href="#/methodology">methodology</a> for definitions.
       </p>
@@ -56,11 +74,22 @@ export function DataExplorer({ data }: { data: Dataset }) {
           </select>
         </label>
         <label className="field"><span>Indicator</span>
-          <select value={indicator} onChange={(e) => reset(setIndicator)(e.target.value as IndicatorId | 'all')}>
-            <option value="all">All</option>
+          <select value={indicator} onChange={(e) => { reset(setIndicator)(e.target.value); setCategory('all'); }}>
+            <option value="all">All totals and rates</option>
             {data.indicators.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+            {bd?.dimensions.map((d) => (
+              <option key={d.id} value={BREAKDOWN + d.id}>Road fatalities by {d.label.toLowerCase()}</option>
+            ))}
           </select>
         </label>
+        {dim && (
+          <label className="field"><span>{dim.label}</span>
+            <select value={category} onChange={(e) => reset(setCategory)(e.target.value)}>
+              <option value="all">All</option>
+              {dim.categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+            </select>
+          </label>
+        )}
         <label className="field"><span>Status</span>
           <select value={status} onChange={(e) => reset(setStatus)(e.target.value as Status | 'all')}>
             <option value="all">All</option>
@@ -81,7 +110,10 @@ export function DataExplorer({ data }: { data: Dataset }) {
       <div className="explorer-bar">
         <p aria-live="polite">{filtered.length.toLocaleString('en-GB')} {filtered.length === 1 ? 'observation' : 'observations'}</p>
         <button type="button" className="button" disabled={!filtered.length}
-          onClick={() => downloadCsv(filtered, `eu-road-safety-observations-${new Date().toISOString().slice(0, 10)}.csv`)}>
+          onClick={() => downloadText(
+            dim ? breakdownRecordsCsv(filtered as BreakdownRecord[]) : toCsv(filtered as Observation[]),
+            `eu-road-safety-${dim ? `deaths-by-${dim.id.replace('_', '-')}` : 'observations'}-${new Date().toISOString().slice(0, 10)}.csv`,
+          )}>
           Download CSV
         </button>
       </div>
@@ -93,12 +125,22 @@ export function DataExplorer({ data }: { data: Dataset }) {
             <caption className="visually-hidden">Filtered observations</caption>
             <thead>
               <tr>
-                <th scope="col">Geography</th><th scope="col">Year</th><th scope="col">Indicator</th>
+                <th scope="col">Geography</th><th scope="col">Year</th><th scope="col">{dim?.label ?? 'Indicator'}</th>
                 <th scope="col" className="num">Value</th><th scope="col">Unit</th><th scope="col">Status</th><th scope="col">Source</th>
               </tr>
             </thead>
             <tbody>
-              {visible.map((o) => (
+              {visible.map((o) => ('category' in o ? (
+                <tr key={`${o.geo}-${o.category}-${o.period}`}>
+                  <th scope="row">{o.geo_name} <span className="muted">({o.geo})</span></th>
+                  <td>{o.period}</td>
+                  <td>{o.category_label}</td>
+                  <td className="num">{fmtInt(o.value)}</td>
+                  <td>{dim?.unit}{coverageNote(o) && <span className="row-note">{coverageNote(o)}</span>}</td>
+                  <td><StatusBadge status={o.status} flag={null} compact /></td>
+                  <td><a href={dim?.source_url}>{sourceName(o.source_id)}</a></td>
+                </tr>
+              ) : (
                 <tr key={`${o.geo}-${o.indicator}-${o.period}`}>
                   <th scope="row">{o.geo_name} <span className="muted">({o.geo})</span></th>
                   <td>{o.period}</td>
@@ -106,9 +148,9 @@ export function DataExplorer({ data }: { data: Dataset }) {
                   <td className="num">{o.indicator === 'road_fatalities_per_million' ? fmtRate(o.value) : fmtInt(o.value)}</td>
                   <td>{o.unit}</td>
                   <td><StatusBadge status={o.status} flag={o.source_flag} compact /></td>
-                  <td><a href={o.source_url}>{o.source_id.replace('eurostat:', 'Eurostat ').replace('derived:', 'Derived: ')}</a></td>
+                  <td><a href={o.source_url}>{sourceName(o.source_id)}</a></td>
                 </tr>
-              ))}
+              )))}
             </tbody>
           </table>
         </div>

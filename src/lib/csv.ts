@@ -1,6 +1,6 @@
 import type { Observation } from '../types/data';
 
-export const CSV_COLUMNS: (keyof Observation)[] = [
+export const CSV_COLUMNS: (keyof Observation & string)[] = [
   'geo', 'geo_name', 'period', 'indicator', 'value', 'unit', 'status', 'source_flag',
   'source_id', 'source_url', 'source_published_at', 'retrieved_at',
 ];
@@ -13,20 +13,12 @@ function cell(v: unknown): string {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function toCsv(rows: Observation[]): string {
-  const lines = [CSV_COLUMNS.join(',')];
-  for (const r of rows) lines.push(CSV_COLUMNS.map((c) => cell(r[c])).join(','));
+export function csvText<T extends object>(columns: (keyof T & string)[], rows: T[]): string {
+  const lines = [columns.join(',')];
+  for (const r of rows) lines.push(columns.map((c) => cell(r[c])).join(','));
   return `${lines.join('\r\n')}\r\n`;
 }
 
-export function downloadCsv(rows: Observation[], filename: string): void {
-  const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+export function toCsv(rows: Observation[]): string {
+  return csvText(CSV_COLUMNS, rows);
 }
