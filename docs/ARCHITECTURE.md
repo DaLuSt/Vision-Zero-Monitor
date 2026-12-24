@@ -176,6 +176,10 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
   `package.json`, merges that through a pull request once `ci.yml` passes on it, and
   tags the merge commit and publishes a GitHub release.
   Zenodo archives each release with its own DOI (metadata from `.zenodo.json`).
+* **Data record:** `zenodo-data.yml` runs after every release. `scripts/zenodo/bundle.py` packs the data
+  files from the release tag (JSON checked against the schemas, CSV, column guide, methodology, licence), and
+  `scripts/zenodo/publish.py` adds them as a new version of one Zenodo dataset record. It checks the
+  uploaded files and fields on the draft before publishing, because a published record cannot be deleted.
 * **First deployment:** a real, validated dataset is committed in the repository,
   so the very first deploy works before any scheduled run.
 * **Failure isolation:** the build only ever reads committed data; a failed

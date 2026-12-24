@@ -217,6 +217,18 @@ the tip of `main` and merges that commit through a pull request once the full CI
 like the data update. It then tags the merge commit and publishes the release with notes generated
 from the merged pull requests (the workflows' own data and version pull requests are left out).
 
+**Data record on Zenodo.** Zenodo's GitHub link archives each release as *software* (MIT). The workflow
+**Publish data on Zenodo** (`.github/workflows/zenodo-data.yml`) also publishes the data files of the
+release as a *dataset* (CC BY 4.0) with its own DOI. It runs after every release, however that was made, and
+can be run by hand for one tag; a version that is already on Zenodo is left alone. One-time setup:
+
+1. On Zenodo: **your account → Applications → Personal access tokens → New token**, scopes
+   `deposit:write` and `deposit:actions`. The token gives access to all uploads of that account, so
+   use it only here.
+2. In this repository: **Settings → Secrets and variables → Actions → Secrets**: add `ZENODO_TOKEN`.
+
+Without the secret the workflow ends with a warning and publishes nothing.
+
 **Data bot GitHub App.** GitHub holds CI on pull requests opened with the built-in `GITHUB_TOKEN`
 until someone approves it, so the data and release workflows open and merge their pull requests as
 a small GitHub App owned by the repository owner when one is set up:

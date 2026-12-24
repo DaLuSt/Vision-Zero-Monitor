@@ -1,0 +1,94 @@
+name: Publish data on Zenodo
+
+# Publishes the data files of a release as a new version of their own Zenodo record (a
+# dataset under CC BY 4.0). The software record is made by Zenodo's own GitHub link.
+#
+# Runs when a release is published on GitHub, and is called by release.yml, whose releases
+# start no other workflow. By hand: Actions → Publish data on Zenodo → Run workflow.
+# A version that is already on Zenodo is left alone. Needs the secret ZENODO_TOKEN (README,
+# "Releases"); without it the run ends with a warning.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (vX.Y.Z)
+        type: string
+        required: true
+      draft_only:
+        description: Prepare and check a draft on Zenodo, do not publish it
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+    secrets:
+      ZENODO_TOKEN:
+        required: false
+
+concurrency:
+  group: zenodo-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      HAS_TOKEN: ${{ secrets.ZENODO_TOKEN != '' }}
+    steps:
+      - name: Stop when no Zenodo token is set
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::ZENODO_TOKEN is not set, so the data of $TAG were not published on Zenodo (see README, Releases)"
+
+      - name: Find the release
+        id: release
+        if: env.HAS_TOKEN == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a release tag"; exit 1; }
+          published=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.published_at[0:10]')
+          echo "date=$published" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_TOKEN == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_TOKEN == 'true'
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: env.HAS_TOKEN == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install dependencies
+        if: env.HAS_TOKEN == 'true'
+        run: pip install -r requirements.lock
+
+      - name: Publish the data files
+        if: env.HAS_TOKEN == 'true'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          DATE: ${{ steps.release.outputs.date }}
+          DRAFT_ONLY: ${{ inputs.draft_only || false }}
+        run: |
+          mode=()
+          if [ "$DRAFT_ONLY" = true ]; then mode=(--draft-only); fi
+          set -o pipefail
+          python -m scripts.zenodo.publish --source release-source --tag "$TAG" --date "$DATE" "${mode[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -34,6 +34,9 @@ on:
       DATA_BOT_PRIVATE_KEY:
         description: Private key of the data bot GitHub App (optional; see update-data.yml)
         required: false
+      ZENODO_TOKEN:
+        description: Zenodo token for the data record (optional; see zenodo-data.yml)
+        required: false
 
 concurrency:
   group: release
@@ -45,6 +48,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-24.04
+    outputs:
+      tag: v${{ steps.bump.outputs.version }}
     permissions:
       contents: write # version branch, merge, tag and release
       pull-requests: write # open the version pull request
@@ -111,3 +116,14 @@ jobs:
           gh release create "v$VERSION" --target "$MERGE_SHA" \
             --title "Vision Zero Monitor $VERSION" --notes "$notes" --generate-notes
           echo "### Released v$VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+  zenodo-data:
+    # A release made with GITHUB_TOKEN does not start zenodo-data.yml by itself.
+    needs: release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/zenodo-data.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+    secrets:
+      ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
