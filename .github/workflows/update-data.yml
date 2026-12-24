@@ -235,6 +235,7 @@ jobs:
     uses: ./.github/workflows/release.yml
     secrets:
       DATA_BOT_PRIVATE_KEY: ${{ secrets.DATA_BOT_PRIVATE_KEY }}
+      ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
     with:
       bump: minor
       reason: "Adds the official road safety statistics for ${{ needs.update.outputs.latest_period }}, published by Eurostat."
