@@ -48,7 +48,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | A2 | Press Tab once, then Enter | “Skip to content”; focus moves to the main content | ☐ |
 | A3 | List the landmarks | Banner, navigation “Main” (in the Policy and Data sections also “Policy pages” or “Data pages”), main, content info (footer) | ☐ |
 | A4 | Open “Road users” from the main navigation | The new page title “Road users · Vision Zero Monitor” is announced, or is read when you ask for it | ☐ |
-| A5 | List the headings on the overview | One level-1 heading “Vision Zero Monitor”, then level-2 “Key figures for the European Union”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “EU road fatalities over time”, “Data freshness” | ☐ |
+| A5 | List the headings on the overview | One level-1 heading “Vision Zero Monitor”, then at level 2 (with one level-3 heading per figure) “Key figures for the European Union”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “EU road fatalities over time”, “Data freshness” | ☐ |
 | A6 | Switch your system to dark mode and repeat A5 | Same result | ☐ |
 
 ## B. Figures and charts
@@ -57,7 +57,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | --- | --- | --- | --- |
 | B1 | Overview: move to the chart | A figure named “Road deaths, European Union (27), 1999–2024”, with a short text summary of the trend as its description | ☐ |
 | B2 | Under the chart, open “Show data table” | A table with years and values; column headers are read as you move across | ☐ |
-| B3 | Road users (any country): move to the first bar chart | A figure named like “Road deaths by road user: Netherlands : 2024 · 566 deaths”: title and subtitle with a pause between them, not run together | ☐ |
+| B3 | Road users (any country): move to the first bar chart | A figure named like “Road deaths by road user: Netherlands: 2024 · 566 deaths”: title and subtitle with a pause between them, not run together | ☐ |
 | B4 | In that section, move to the table next to the chart | Category, latest year, share, 2019 and change, with each category as a row header | ☐ |
 | B5 | Note how the chart itself is announced (Recharts exposes it as an interactive “application”) | Record what you hear; if it is confusing or traps the virtual cursor, ❌ and describe it | ☐ |
 
@@ -78,9 +78,10 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 
 | # | Do | Expect | Result |
 | --- | --- | --- | --- |
-| D1 | Road users: move to the “CSV” button of a section | “CSV of deaths by road user in [country]” | ☐ |
-| D2 | Road users: open “Show how this changed over time”, move to the “PNG” button | “PNG image of [chart title]” | ☐ |
-| D3 | Header: move to the GitHub link | “GitHub repository (external)” | ☐ |
+| D1 | Road users (Netherlands): move to the “CSV” button of the first section | “CSV of deaths by road user in the Netherlands” | ☐ |
+| D2 | In the same section, move to the “PNG” button | “PNG image of Road deaths by road user: Netherlands” | ☐ |
+| D3 | Open “Show how this changed over time, by road user” | Announced as collapsed, then expanded; the trend chart follows | ☐ |
+| D4 | Footer: move to the GitHub link | “Source code on GitHub” | ☐ |
 
 ## After the review
 
