@@ -1,7 +1,7 @@
 {
   "name": "vision-zero-monitor",
   "title": "Vision Zero Monitor: EU road safety statistics, legislation and commitments",
-  "id": "https://doi.org/10.5281/zenodo.23437733",
+  "id": "https://doi.org/10.5281/zenodo.25611788",
   "homepage": "https://dalust.github.io/Vision-Zero-Monitor/",
   "description": "CSV versions of the data files of Vision Zero Monitor. Cite the official source of a figure first. Quoted documents of others keep their own terms; see LICENSE-DATA.md in the repository.",
   "licenses": [

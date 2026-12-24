@@ -26,6 +26,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23437734
     description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.25611788
+    description: The data files only (dataset, CC BY 4.0), all versions
 # The code. The data files are CC BY 4.0: see LICENSE-DATA.md. (Listing both here would mean "either one".)
 license: MIT
 repository-code: "https://github.com/DaLuSt/Vision-Zero-Monitor"

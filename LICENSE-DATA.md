@@ -15,7 +15,7 @@ The [MIT licence](LICENSE) covers the source code. The data have their own terms
 
 Cite the official source of a figure first, for example:
 
-> Source: Eurostat, dataset `tran_sf_roadus`, via Vision Zero Monitor (https://doi.org/10.5281/zenodo.23437733), CC BY 4.0.
+> Source: Eurostat, dataset `tran_sf_roadus`, via Vision Zero Monitor (https://doi.org/10.5281/zenodo.25611788), CC BY 4.0.
 
 Say so if you changed the data. Rates, percentages and target values are calculated by this
 project from the official figures ([methodology](docs/METHODOLOGY.md)); do not present them as

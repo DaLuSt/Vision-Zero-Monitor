@@ -6,6 +6,7 @@ import zipfile
 
 import pytest
 
+from scripts.open_data.build import DOI as DATA_DOI
 from scripts.release.prepare import ROOT, current_version
 from scripts.zenodo.bundle import TITLE, BundleError, build
 from scripts.zenodo.publish import BASE, Zenodo, ZenodoError, publish
@@ -24,7 +25,7 @@ def test_archive_holds_the_published_files(bundle):
     for name in ("observations", "commitments", "legislation"):
         assert files[f"json/{name}.json"] == (ROOT / f"public/data/{name}.json").read_bytes()
     pkg = json.loads(files["csv/datapackage.json"])
-    assert "id" not in pkg and pkg["version"] == current_version()
+    assert pkg["id"] == f"https://doi.org/{DATA_DOI}" and pkg["version"] == current_version()
     for resource in pkg["resources"]:
         assert files[f"csv/{resource['path']}"] == (ROOT / "public/data/csv" / resource["path"]).read_bytes()
         assert f"### `{resource['path']}`" in files["README.md"].decode()

@@ -1,4 +1,4 @@
-import { DOCS_URL, DOI_ALL, ISSUES_URL, MAINTAINER_LINKEDIN_URL, MAINTAINER_URL, REPO_URL } from '../../lib/site';
+import { DOCS_URL, DOI_ALL, DOI_DATA, ISSUES_URL, MAINTAINER_LINKEDIN_URL, MAINTAINER_URL, REPO_URL } from '../../lib/site';
 
 export function About() {
   return (
@@ -55,9 +55,14 @@ export function About() {
         Steur, D. (2026). <em>Vision Zero Monitor: EU road safety statistics, legislation and commitments</em> [software
         and data]. Zenodo. <a href={`https://doi.org/${DOI_ALL}`}>https://doi.org/{DOI_ALL}</a>
       </blockquote>
+      <p>If you used the data files, cite the data:</p>
+      <blockquote className="citation">
+        Steur, D. (2026). <em>Vision Zero Monitor: data on EU road safety statistics, legislation and commitments</em> [data
+        set]. Zenodo. <a href={`https://doi.org/${DOI_DATA}`}>https://doi.org/{DOI_DATA}</a>
+      </blockquote>
       <p>
-        This DOI always points to the latest release. Every release of the code and data files is archived on Zenodo with
-        its own DOI, so you can also cite the exact version you used (listed on the Zenodo page). The repository's{' '}
+        These DOIs always point to the latest release. Every release is archived on Zenodo with its own DOIs, so you can also
+        cite the exact version you used (listed on the Zenodo pages). The repository's{' '}
         <a href={`${REPO_URL}/blob/main/CITATION.cff`}>citation file</a> gives the details in a machine-readable
         form; on GitHub, use “Cite this repository”.
       </p>

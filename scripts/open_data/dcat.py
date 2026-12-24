@@ -10,7 +10,7 @@ from typing import Any
 
 SITE = "https://dalust.github.io/Vision-Zero-Monitor/"
 REPO = "https://github.com/DaLuSt/Vision-Zero-Monitor"
-DOI = "https://doi.org/10.5281/zenodo.23437733"
+DOI = "https://doi.org/10.5281/zenodo.25611788"  # the data record, all versions
 EU_VOCABULARY = "http://publications.europa.eu/resource/authority/"
 MEDIA_TYPE = {"CSV": "https://www.iana.org/assignments/media-types/text/csv",
               "JSON": "https://www.iana.org/assignments/media-types/application/json"}
@@ -152,7 +152,7 @@ def catalogue(docs: dict[str, Any]) -> dict[str, Any]:
         "@id": SITE + "#catalog", "@type": "dcat:Catalog",
         "dct:title": _text("Vision Zero Monitor: open data on road safety in the EU"),
         "dct:description": _text("Road safety statistics, targets and legislation for the EU, compiled from official sources. "
-                                 f"Each release is archived with a DOI: {DOI}."),
+                                 f"The data of each release are archived with a DOI: {DOI}."),
         "dct:publisher": PUBLISHER, "dct:license": LICENCE,
         "dct:language": _term("language/ENG", "dct:LinguisticSystem"),
         "dct:modified": _time(max(modified.values())),

@@ -293,6 +293,10 @@ release is archived on Zenodo with a DOI: version 1.1.0 is
 [10.5281/zenodo.23437734](https://doi.org/10.5281/zenodo.23437734), and
 [10.5281/zenodo.23437733](https://doi.org/10.5281/zenodo.23437733) always points to the latest version.
 
+The data files of each release also have their own record (dataset, CC BY 4.0); cite this one if you used the
+data: [10.5281/zenodo.25611788](https://doi.org/10.5281/zenodo.25611788) for the latest version,
+[10.5281/zenodo.25611789](https://doi.org/10.5281/zenodo.25611789) for the data of version 1.1.0.
+
 ## License
 
 Code: [MIT](LICENSE). Data files: [CC BY 4.0](LICENSE-DATA.md). The official figures and

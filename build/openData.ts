@@ -4,7 +4,8 @@ import type { Plugin } from 'vite';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SITE = 'https://dalust.github.io/Vision-Zero-Monitor/';
-const DOI = 'https://doi.org/10.5281/zenodo.23437733';
+/** Zenodo DOI of the data record, all versions (the software has its own, see src/lib/site.ts). */
+const DOI = 'https://doi.org/10.5281/zenodo.25611788';
 
 const read = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf-8'));
 
