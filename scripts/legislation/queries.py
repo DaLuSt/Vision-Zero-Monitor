@@ -116,3 +116,18 @@ WHERE {{
   OPTIONAL {{ ?p cdm:resource_legal_proposes_to_amend_resource_legal ?t . ?t cdm:resource_legal_id_celex ?targetc }}
   OPTIONAL {{ ?e cdm:expression_belongs_to_work ?p ; cdm:expression_uses_language {ENG} ; cdm:expression_title ?title }}
 }} GROUP BY ?celex"""
+
+
+def proposal_steps(celexes) -> str:
+    """Dated steps in Parliament, the Council and other institutions for the given proposals."""
+    return PREFIXES + f"""PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?celex ?step ?date ?type ?label ?institution ?cancelled WHERE {{
+  VALUES ?celex {{ {_values(celexes)} }}
+  ?p cdm:resource_legal_id_celex ?celex ; cdm:work_part_of_dossier ?d .
+  ?e cdm:event_legal_part_of_dossier ?d ; cdm:event_legal_date ?date ; cdm:event_legal_type ?type ; owl:sameAs ?step .
+  FILTER(CONTAINS(STR(?step), "/procedure-event/"))
+  OPTIONAL {{ ?e cdm:event_legal_has_type_concept_type_event_legal ?t . ?t skos:prefLabel ?label . FILTER(LANG(?label) = "en") }}
+  OPTIONAL {{ ?e cdm:event_legal_initiated_by_institution ?i . BIND(STRAFTER(STR(?i), "corporate-body/") AS ?institution) }}
+  BIND(EXISTS {{ ?e a cdm:event_legal_cancelled }} AS ?cancelled)
+}}"""

@@ -211,6 +211,24 @@ export interface LegalAct {
 
 export type ProposalStatus = 'adopted' | 'open' | 'closed_without_act';
 
+export interface ProposalStep {
+  date: string;
+  /** The Publications Office's code for the type of step. */
+  type: string;
+  label: string;
+  institution: string | null;
+}
+
+/** Progress of a pending proposal in Parliament, the Council and other institutions. */
+export interface Procedure {
+  reference: string;
+  url: string;
+  /** Oldest first; meetings and paperwork are left out. */
+  key_steps: ProposalStep[];
+  /** The latest recorded step of any kind, including meetings. */
+  latest_activity: ProposalStep | null;
+}
+
 export interface Proposal {
   celex: string;
   reference: string | null;
@@ -225,6 +243,8 @@ export interface Proposal {
   adopted_by: string[];
   proposes_to_amend: string[];
   indexed_road_safety: boolean;
+  /** Absent in files before schema version 1.1.0; null when no steps are recorded. */
+  procedure?: Procedure | null;
   url: string;
 }
 

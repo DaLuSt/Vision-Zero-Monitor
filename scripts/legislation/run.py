@@ -34,9 +34,12 @@ class RegisterFailed(RuntimeError):
 
 
 def live_runner(save_raw: Path | None) -> Runner:
+    largest: dict[str, int] = {}
+
     def run(step: str, query: str) -> list[dict[str, str]]:
         rows, payload = sparql.query(query)
-        if save_raw:
+        if save_raw and len(rows) > largest.get(step, -1):  # a repeated query keeps its fullest answer
+            largest[step] = len(rows)
             save_raw.mkdir(parents=True, exist_ok=True)
             (save_raw / f"{step}.json").write_text(json.dumps(payload), encoding="utf-8")
             (save_raw / f"{step}.rq").write_text(query, encoding="utf-8")

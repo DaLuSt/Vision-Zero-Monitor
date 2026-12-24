@@ -370,7 +370,7 @@ tbody th { font-weight: 500; }
 .row-note--warn { color: var(--warn); }
 .unclear { margin-top: 12px; }
 .proposal-list { list-style: none; margin: 0; padding: 0; }
-.proposal-list li { padding: 10px 0; border-top: 1px solid var(--grid); }
+.proposal-list > li { padding: 10px 0; border-top: 1px solid var(--grid); }
 .proposal-list p { margin: 0 0 2px; overflow-wrap: anywhere; }
 .trend { margin-top: 12px; }
 .trend > summary { cursor: pointer; color: var(--accent); padding: 4px 0; }

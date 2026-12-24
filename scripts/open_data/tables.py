@@ -80,7 +80,11 @@ def _acts(d: dict) -> Iterator[dict]:
 
 
 def _proposals(d: dict) -> Iterator[dict]:
-    yield from d["legislation"]["proposals"]
+    for p in d["legislation"]["proposals"]:
+        proc = p.get("procedure") or {}
+        latest = (proc.get("key_steps") or [{}])[-1]
+        yield {**p, "procedure": proc.get("reference"), "latest_key_step": latest.get("label"),
+               "latest_key_step_date": latest.get("date")}
 
 
 TABLES: list[Table] = [
@@ -189,6 +193,9 @@ TABLES: list[Table] = [
            ("adopted_by", "string", f"CELEX numbers of the acts adopted from it; {LIST}."),
            ("proposes_to_amend", "string", f"CELEX numbers of the acts it would amend; {LIST}."),
            ("indexed_road_safety", "boolean", "Whether EUR-Lex indexes it under road safety."),
+           ("procedure", "string", "Reference of the EU legislative procedure; pending proposals only."),
+           ("latest_key_step", "string", "Latest recorded key step in Parliament, the Council or another institution."),
+           ("latest_key_step_date", "date", "Date of that step."),
            ("url", "string", "Page on EUR-Lex.")],
           _proposals, ["celex"], ("eurlex",)),
 ]

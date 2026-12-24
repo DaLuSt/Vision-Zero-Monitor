@@ -133,6 +133,69 @@ def test_long_open_proposals_are_flagged(register):
     assert recent and all(p["status_note"] is None for p in recent)
 
 
+# --- progress of pending proposals ---------------------------------------------
+
+def test_pending_proposals_have_their_progress(register):
+    props = {p["reference"]: p for p in register["proposals"]}
+    roadworthiness = props["COM(2025) 180"]["procedure"]
+    assert roadworthiness["reference"] == "2025/0097"
+    assert roadworthiness["url"] == "https://eur-lex.europa.eu/procedure/EN/2025_97"
+    key = [(s["date"], s["type"]) for s in roadworthiness["key_steps"]]
+    assert key == sorted(key)
+    assert key[0] == ("2025-04-24", "ADP_PROPLEG_byCOM")
+    assert ("2026-05-05", "ADP_REP_byEP_CMT") in key
+    assert not {t for _, t in key} & config.ROUTINE_STEPS
+    assert roadworthiness["latest_activity"]["date"] <= RETRIEVED[:10]
+    # No steps are recorded for the two old proposals, and only pending ones are looked up.
+    assert props["COM(2017) 602"]["procedure"] is None
+    assert all(p["procedure"] is None for p in register["proposals"] if p["status"] != "open")
+
+
+def step(date, type_, **kw):
+    uri = f"http://publications.europa.eu/resource/procedure-event/2025_97.{date}_{type_}"
+    return {"celex": "x", "step": uri, "date": date, "type": type_, **kw}
+
+
+def test_cancelled_and_future_steps_are_left_out():
+    p = build.procedure([
+        step("2026-01-10", "ADP_APPRGEN_byCONSIL", institution="CONSIL", cancelled="0"),
+        step("2026-01-12", "VOTE_byEP", institution="EP", cancelled="1"),
+        step("2026-01-11", "DELIB_WP_byCONSIL", institution="CONSIL"),
+        step("2026-02-01", "ENDORSE_AGRPROV_COREPER_byCONSIL", institution="CONSIL"),
+    ], until="2026-01-31")
+    assert [s["type"] for s in p["key_steps"]] == ["ADP_APPRGEN_byCONSIL"]
+    assert p["latest_activity"]["type"] == "DELIB_WP_byCONSIL"
+
+
+def test_incomplete_answers_are_combined():
+    replay, calls = run_mod.replay_runner(FIXTURE), []
+
+    def uneven(step_name, query):
+        rows = replay(step_name, query)
+        if step_name != "proposal_steps":
+            return rows
+        calls.append(step_name)
+        return rows if len(calls) == 3 else rows[:5]
+
+    full = build.fetch_rows(replay)["proposal_steps"]
+    combined = build.fetch_rows(uneven)["proposal_steps"]
+    assert len(calls) == config.STEP_QUERIES
+    assert sorted(r["step"] for r in combined) == sorted(r["step"] for r in full)
+
+
+def test_a_published_step_that_disappears_is_reported(register):
+    previous = copy.deepcopy(register)
+    p = next(p for p in register["proposals"] if p["reference"] == "COM(2025) 180")
+    p["procedure"]["key_steps"].pop()
+    assert "steps_removed" in codes(check_register(register, previous), "warning")
+
+
+def test_unknown_step_types_are_key_steps_with_the_source_label():
+    p = build.procedure([step("2026-01-10", "NEW_byEP", label="Something new")], until="2026-01-31")
+    assert p["key_steps"] == [{"date": "2026-01-10", "type": "NEW_byEP", "label": "Something new", "institution": None}]
+    assert build.procedure([], until="2026-01-31") is None
+
+
 def test_register_has_provenance(register):
     src = register["source"]
     assert src["endpoint"] == config.SPARQL_ENDPOINT

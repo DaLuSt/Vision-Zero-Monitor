@@ -1,0 +1,13 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?celex ?step ?date ?type ?label ?institution ?cancelled WHERE {
+  VALUES ?celex { "52011PC0451"^^xsd:string "52017PC0602"^^xsd:string "52023PC0445"^^xsd:string "52025PC0179"^^xsd:string "52025PC0180"^^xsd:string "52025PC0993"^^xsd:string "52025PC0999"^^xsd:string "52026PC0548"^^xsd:string }
+  ?p cdm:resource_legal_id_celex ?celex ; cdm:work_part_of_dossier ?d .
+  ?e cdm:event_legal_part_of_dossier ?d ; cdm:event_legal_date ?date ; cdm:event_legal_type ?type ; owl:sameAs ?step .
+  FILTER(CONTAINS(STR(?step), "/procedure-event/"))
+  OPTIONAL { ?e cdm:event_legal_has_type_concept_type_event_legal ?t . ?t skos:prefLabel ?label . FILTER(LANG(?label) = "en") }
+  OPTIONAL { ?e cdm:event_legal_initiated_by_institution ?i . BIND(STRAFTER(STR(?i), "corporate-body/") AS ?institution) }
+  BIND(EXISTS { ?e a cdm:event_legal_cancelled } AS ?cancelled)
+}

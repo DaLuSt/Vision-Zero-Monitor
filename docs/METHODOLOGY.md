@@ -262,6 +262,14 @@ replaces, and pending proposals to amend it.
 | pending (`open`) | No adopting act and no end-of-validity date recorded |
 | closed without act | An end-of-validity date is recorded (for example withdrawal) and no act adopts it |
 
+**Progress of pending proposals.** The Publications Office records dated steps in each procedure. The site
+shows the latest *key step* and lists the others. Meetings and paperwork (working party, Coreper and Council
+discussions, tabled documents and amendments, and the plenary vote that is recorded next to its result) are
+not key steps; they only count as the latest activity. The full list is `ROUTINE_STEPS` in
+`scripts/legislation/config.py`; a type of step that is new to the pipeline counts as a key step and keeps the
+source's label. Labels are shortened from the source's. Cancelled steps and dates in the future are left out.
+Council steps come from its meeting calendar and may differ from the outcome.
+
 A pending proposal sent more than five years before the register was built gets a
 `status_note` and is shown separately as "unclear status": EUR-Lex does not always record
 the end of a procedure. Only Commission proposals (`PROP_DIR`, `PROP_REG`, `PROP_DEC`)

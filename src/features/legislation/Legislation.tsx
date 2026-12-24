@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { LegalAct, Legislation as Register, Proposal, RelatedDocument } from '../../types/data';
+import type { LegalAct, Legislation as Register, Procedure, Proposal, RelatedDocument } from '../../types/data';
 import { loadLegislation } from '../../lib/data';
 import { fmtDate, fmtInt } from '../../lib/format';
 import {
@@ -144,6 +144,32 @@ function ActCard({ act, today, proposals }: { act: LegalAct; today: string; prop
   );
 }
 
+/** The latest key step up front; the others, and any later meeting, on request. */
+function Progress({ name, procedure }: { name: string; procedure: Procedure }) {
+  const { key_steps: steps, latest_activity: activity } = procedure;
+  const latest = steps[steps.length - 1];
+  return (
+    <>
+      {latest && <p><strong>Latest key step:</strong> {latest.label} <span className="muted">({fmtDate(latest.date)})</span></p>}
+      <details>
+        <summary>{steps.length === 1 ? '1 key step' : `All ${steps.length} key steps`}<span className="visually-hidden"> of {name}</span></summary>
+        <ol className="timeline" aria-label={`Key steps of ${name}`}>
+          {steps.map((s) => (
+            <li key={`${s.date}-${s.type}`} className="timeline__item">
+              <time dateTime={s.date} className="timeline__date">{fmtDate(s.date)}</time>
+              <span className="timeline__label">{s.label}</span>
+            </li>
+          ))}
+        </ol>
+        {activity && latest && activity.date > latest.date && (
+          <p className="small muted">Latest recorded activity: {activity.label} ({fmtDate(activity.date)}).</p>
+        )}
+        <p className="small"><ExternalLink href={procedure.url}>Procedure {procedure.reference}</ExternalLink></p>
+      </details>
+    </>
+  );
+}
+
 function ProposalList({ label, rows, targets }: { label: string; rows: Proposal[]; targets: Map<string, LegalAct[]> }) {
   return (
     <ul className="proposal-list" aria-label={label}>
@@ -158,6 +184,7 @@ function ProposalList({ label, rows, targets }: { label: string; rows: Proposal[
             <p>{proposalSubject(p)}</p>
             {amends.length > 0 && <p className="small muted">Would amend: {amends.map((a) => actCitation(a)).join(', ')}</p>}
             {p.status_note && <p className="row-note row-note--warn">{p.status_note}</p>}
+            {p.procedure && p.procedure.key_steps.length > 0 && <Progress name={p.reference ?? p.celex} procedure={p.procedure} />}
           </li>
         );
       })}
@@ -290,8 +317,9 @@ export function LegislationView({ doc, today }: { doc: Register; today: string }
       <section className="panel" aria-labelledby="proposals-heading">
         <h2 id="proposals-heading">Proposals in the legislative process</h2>
         <p className="small muted">
-          Commission proposals for which EUR-Lex records no adopted act, withdrawal or end date. Progress in Parliament
-          and Council is shown on each proposal's EUR-Lex page.
+          Commission proposals for which EUR-Lex records no adopted act, withdrawal or end date.
+          Steps are shown as the EU Publications Office records them. The Council's come from its meeting calendar, so
+          they say what was on the agenda and may differ from the outcome.
         </p>
         {pending.length ? <ProposalList label="Pending proposals" rows={pending} targets={targets} /> : <EmptyState>No pending proposals recorded.</EmptyState>}
         {unclear.length > 0 && (
