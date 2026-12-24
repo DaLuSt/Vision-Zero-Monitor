@@ -41,10 +41,22 @@ def test_rows_are_unique_and_columns_known(table, files):
     assert data and len(set(keys)) == len(keys)
     # Every described column holds something in at least one row, so no column name is a typo.
     # These may be empty at any time, depending on the sources.
-    optional = {"note", "status_note", "source_flag", "replaces", "replaced_by"}
+    optional = {"note", "status_note", "source_flag", "replaces", "replaced_by",
+                # Only pending proposals have these; the test below covers them.
+                "procedure", "latest_key_step", "latest_key_step_date"}
     for name, _, description in table.columns:
         assert description
         assert name in optional or any(r[name] for r in data), name
+
+
+def test_proposals_show_their_latest_key_step():
+    table = next(t for t in TABLES if t.name == "legislation_proposals")
+    steps = [{"date": "2025-04-24", "label": "First"}, {"date": "2026-12-16", "label": "Last"}]
+    pending = {"celex": "a", "procedure": {"reference": "2025/0097", "key_steps": steps}}
+    out = list(table.rows({"legislation": {"proposals": [pending, {"celex": "b", "procedure": None}, {"celex": "c"}]}}))
+    columns = ("procedure", "latest_key_step", "latest_key_step_date")
+    assert [tuple(r[c] for c in columns) for r in out] == [
+        ("2025/0097", "Last", "2026-12-16"), (None, None, None), (None, None, None)]
 
 
 def test_observations_keep_every_value(files):
