@@ -46,9 +46,8 @@ def _years(root: Path) -> tuple[int, int, list[int]]:
 
 
 def _package(root: Path, version: str) -> dict[str, Any]:
-    """The column guide, without the DOI of the software record: this archive is another object."""
+    """The column guide, with the version of this archive."""
     pkg = json.loads((root / "public/data/csv/datapackage.json").read_text(encoding="utf-8"))
-    pkg.pop("id", None)
     if LICENCE_NOTE not in pkg["description"]:
         raise BundleError("datapackage.json no longer points to LICENSE-DATA.md")
     pkg["description"] = pkg["description"].replace(LICENCE_NOTE, "see LICENSE-DATA.md in this archive.")

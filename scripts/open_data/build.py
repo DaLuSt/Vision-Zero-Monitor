@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA = ROOT / "public" / "data"
 INPUTS = ("observations", "breakdowns", "preliminary", "commitments", "legislation")
 SITE = "https://dalust.github.io/Vision-Zero-Monitor/"
-DOI = "10.5281/zenodo.23437733"
+DOI = "10.5281/zenodo.25611788"  # Zenodo data record, all versions
 LICENCE = {"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0 International",
            "path": "https://creativecommons.org/licenses/by/4.0/"}
 SOURCES = {

@@ -44,7 +44,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ DCAT-AP catalogue of the four datasets for open data portals (`public/data/catalog.jsonld`, Dec 2026, #101).
 * ✅ Simpler site (Dec 2026, #97–#100, #112): five menu sections without a menu button, the main message as the first sentence, fewer status labels, short commitment cards, trend charts on request.
 * ✅ F-UJI scores after release 1.1.0 (metrics v0.8, 23 Dec 2026): site 96.2%, DOI 88.5% (#103).
-* 🔜 Separate Zenodo record for the data (#102).
+* ✅ Separate Zenodo record for the data, published automatically with every release (#102): [10.5281/zenodo.25611788](https://doi.org/10.5281/zenodo.25611788); first version 1.1.0 (24 Dec 2026).
 * ✅ GitHub Pages enabled with GitHub Actions as source; first deploy succeeded 2026-10-14.
 * ✅ `main` protected by a ruleset (Nov 2026): pull request and the three CI checks required, no bypass. The data and release workflows merge their commits through pull requests (`scripts/ci/merge-via-pr.sh`).
 * ⏳ Data bot GitHub App (Dec 2026) set up so that CI on those pull requests is not held for approval; still to be confirmed by a run that has data to merge (issue #26).
