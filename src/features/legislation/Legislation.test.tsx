@@ -30,6 +30,26 @@ describe('Legislation page', () => {
     expect(within(section).getByText(/may have ended/)).toBeInTheDocument();
   });
 
+  it('shows the latest key step of a pending proposal and lists the others', async () => {
+    const doc = makeLegislation();
+    const step = (date: string, type: string, label: string) => ({ date, type, label, institution: 'EP' });
+    doc.proposals.find((p) => p.reference === 'COM(2023) 126')!.procedure = {
+      reference: '2023/0052', url: 'https://eur-lex.europa.eu/procedure/EN/2023_52',
+      key_steps: [step('2023-03-01', 'A', 'Commission adopts the proposal'), step('2024-02-06', 'B', 'Parliament adopts its position')],
+      latest_activity: step('2024-03-01', 'C', 'Discussion in the Council'),
+    };
+    render(<Legislation load={() => Promise.resolve(doc)} today="2026-10-15" />);
+    const section = await screen.findByRole('region', { name: 'Proposals in the legislative process' });
+    const row = within(section).getByRole('link', { name: /COM\(2023\) 126/ }).closest('li')!;
+    expect(row).toHaveTextContent('Latest key step: Parliament adopts its position (6 Feb 2024)');
+    expect(within(row).getByText('All 2 key steps')).toBeInTheDocument();
+    const steps = within(row).getByRole('list', { name: 'Key steps of COM(2023) 126', hidden: true });
+    expect(within(steps).getAllByRole('listitem', { hidden: true }).map((l) => l.textContent)).toEqual([
+      '1 Mar 2023Commission adopts the proposal', '6 Feb 2024Parliament adopts its position',
+    ]);
+    expect(row).toHaveTextContent('Latest recorded activity: Discussion in the Council (1 Mar 2024).');
+  });
+
   it('shows acts in force by default and filters by status and search', async () => {
     const user = userEvent.setup();
     renderPage();

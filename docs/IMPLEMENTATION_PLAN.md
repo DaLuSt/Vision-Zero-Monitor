@@ -82,7 +82,8 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Pytest (replay of saved SPARQL responses), Vitest and Playwright tests.
 * Acceptance met: every act has a CELEX identifier and EUR-Lex link; dates and statuses are as recorded by the source; no compliance judgements.
 * ✅ Timeline per act.
-* 🔜 Next: stage of pending proposals in Parliament and Council (needs a source assessment of the Legislative Observatory); national transposition measures (only as published by EUR-Lex, never as a compliance verdict).
+* ✅ Progress of pending proposals in Parliament and the Council, from the same source (Dec 2026).
+* 🔜 Next: national transposition measures (only as published by EUR-Lex, never as a compliance verdict).
 
 ## Milestone 8 — Policy commitments pillar ✅ (EU, global and 12 national strategies)
 

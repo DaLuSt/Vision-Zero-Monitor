@@ -185,9 +185,23 @@ source table.
   project does not second-guess the indexing.
 * **Proposal status:** the metadata records when a proposal was adopted (an act
   "adopts" it) and an end-of-validity date when a procedure ended (for example a
-  withdrawal). It does **not** record the stage reached in Parliament and Council. A
+  withdrawal). A
   proposal with neither is shown as pending; when that has been the case for more than
   five years the site flags the status as unclear (see METHODOLOGY.md).
+* **Progress of pending proposals** (assessed 24 Dec 2026): the same endpoint records dated steps
+  (`cdm:event_legal`) for each procedure, from Parliament, the Council, the Commission and the advisory
+  committees. It covered all six pending proposals (236 steps) and none of the two with unclear status.
+  * The Council's entries come from its meeting planning (`CONSIL:FilePlanning`), including cancelled and
+    future ones; both are left out. The rest say what was planned, not what was decided.
+  * The endpoint does not always give the same answer: in 10 of 16 identical queries 22 of the 236 steps
+    were missing, always the same ones. Answers never contradicted each other. The pipeline
+    asks 12 times and combines the answers.
+  * Checked against the Council's press release of 2 Dec 2026 on the
+    [provisional agreement on roadworthiness](https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/roadworthiness-package-council-and-parliament-agree-on-updated-eu-rules-on-inspections-of-vehicles-and-their-registration/):
+    the register has the negotiation on the same date for both proposals.
+  * *Alternative:* Parliament's open data API (`data.europarl.europa.eu/api/v2`, CC BY 4.0, 500 requests per
+    5 minutes) also has all six, but only Parliament's own steps. The Legislative Observatory is a website
+    without a documented data service. Neither is used.
 * **Source inconsistencies seen:** one act (32016R0130) has an end-of-validity date
   before its adoption date. Such cases are published as recorded and reported as
   validation warnings.
@@ -371,7 +385,6 @@ and claims about them below are to be verified in that assessment.
 | Pillar | Candidate source | What to assess |
 | --- | --- | --- |
 | Legislation | National transposition measures (EUR-Lex "national implementing measures") | Coverage and meaning; must not be presented as a compliance assessment |
-| Legislation | Legislative Observatory of the European Parliament (OEIL) | Procedure stages of pending proposals; machine-readable access and reuse terms |
 | Legislation | European Commission road safety pages (DG MOVE) | Which acts are listed as road-safety relevant; suitability as a curation reference |
 | Vision Zero progress | EU road safety KPIs (speed, seat belts, alcohol, etc.; serious injuries assessed in §8) | Which countries report, definitions, machine-readable availability |
 | Coverage | Eurostat data for EFTA and candidate countries (same datasets) | Completeness and comparability per country |

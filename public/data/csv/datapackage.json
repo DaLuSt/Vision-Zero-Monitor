@@ -649,6 +649,21 @@
             "description": "Whether EUR-Lex indexes it under road safety."
           },
           {
+            "name": "procedure",
+            "type": "string",
+            "description": "Reference of the EU legislative procedure; pending proposals only."
+          },
+          {
+            "name": "latest_key_step",
+            "type": "string",
+            "description": "Latest recorded key step in Parliament, the Council or another institution."
+          },
+          {
+            "name": "latest_key_step_date",
+            "type": "date",
+            "description": "Date of that step."
+          },
+          {
             "name": "url",
             "type": "string",
             "description": "Page on EUR-Lex."

@@ -47,6 +47,15 @@ def check_register(doc: dict, previous: dict | None = None) -> list[dict]:
         if p["date_sent"] and p["end_of_validity"] and p["end_of_validity"] < p["date_sent"]:
             issues.append(issue("error", "dates", f"{p['celex']}: closed before it was sent"))
 
+    now = {p["celex"]: p for p in props}
+    for p in (previous or {}).get("proposals", []):
+        before, current = p.get("procedure"), now.get(p["celex"], {})
+        if before and current.get("status") == "open":
+            kept = {(s["date"], s["type"]) for s in (current.get("procedure") or {}).get("key_steps", [])}
+            lost = [f"{s['date']} {s['type']}" for s in before["key_steps"] if (s["date"], s["type"]) not in kept]
+            if lost:
+                issues.append(issue("warning", "steps_removed", f"{p['celex']}: steps no longer recorded: {lost[:5]}"))
+
     if previous and previous.get("acts"):
         old = len(previous["acts"])
         if old and (old - len(acts)) / old > config.COUNT_DROP_FAIL_FRACTION:

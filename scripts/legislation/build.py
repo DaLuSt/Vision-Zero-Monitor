@@ -6,6 +6,7 @@ The steps are:
   relations          → proposal adopted, amendments, repeals, replacements, proposals to amend
   discover_proposals → proposals tagged "road safety"
   proposal_details   → status of every proposal referenced above
+  proposal_steps     → progress of the open proposals in Parliament and the Council
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from typing import Callable
 
 from . import config, queries
 
-STEPS = ("discover_acts", "act_details", "relations", "discover_proposals", "proposal_details")
+STEPS = ("discover_acts", "act_details", "relations", "discover_proposals", "proposal_details", "proposal_steps")
 
 CELEX_RE = re.compile(r"^[0-9][0-9]{4}[A-Z]{1,3}[0-9]{4,6}(\([0-9]{2}\))?$")
 OPEN_END = "9999-12-31"
@@ -91,7 +92,45 @@ def fetch_rows(run: Runner) -> dict[str, list[dict[str, str]]]:
         if r.get("relation") == "adopts" and r.get("direction") == "out" and "PC" in r.get("other", "")
     }
     out["proposal_details"] = run("proposal_details", queries.proposal_details(proposal_ids))
+    pending = {r["celex"] for r in out["proposal_details"]
+               if r.get("type") in config.PROPOSAL_TYPES and proposal_status(r) == "open"}
+    answers = [run("proposal_steps", queries.proposal_steps(pending))
+               for _ in range(config.STEP_QUERIES if pending else 0)]
+    out["proposal_steps"] = list({tuple(sorted(r.items())): r for rows in answers for r in rows}.values())
     return out
+
+
+STEP_RE = re.compile(r"/procedure-event/(\d{4})_(\d+)\.")  # e.g. …/procedure-event/2025_97.2026-05-21_VOTE_byEP
+
+
+def procedure(rows: list[dict[str, str]], until: str) -> dict | None:
+    """Progress of one proposal: its key steps and the latest recorded activity, up to a date.
+
+    The Council's entries come from its meeting planning, so cancelled and future ones are left out.
+    """
+    refs = sorted({m.groups() for r in rows if (m := STEP_RE.search(r["step"]))})
+    if not refs:
+        return None
+    year, number = refs[0]
+    cancelled = {r["step"] for r in rows if _bool(r.get("cancelled")) is True}
+    steps = {}
+    for r in rows:
+        date = _date(r.get("date"))
+        if r["step"] in cancelled or not date or date > until:
+            continue
+        steps[(date, r["type"])] = {
+            "date": date,
+            "type": r["type"],
+            "label": config.STEP_LABELS.get(r["type"]) or r.get("label") or r["type"],
+            "institution": r.get("institution") or None,
+        }
+    ordered = [steps[k] for k in sorted(steps)]
+    return {
+        "reference": f"{year}/{int(number):04d}",
+        "url": config.PROCEDURE_URL.format(year=year, number=int(number)),
+        "key_steps": [s for s in ordered if s["type"] not in config.ROUTINE_STEPS],
+        "latest_activity": ordered[-1] if ordered else None,
+    }
 
 
 def _related(r: dict[str, str]) -> dict:
@@ -109,6 +148,9 @@ def build_register(rows: dict[str, list[dict[str, str]]], retrieved_at: str, gen
 
     # Proposals referenced anywhere, with their status.
     tagged_proposals = {r["celex"] for r in rows["discover_proposals"]}
+    steps: dict[str, list[dict[str, str]]] = {}
+    for r in rows["proposal_steps"]:
+        steps.setdefault(r["celex"], []).append(r)
     proposals = {}
     for p in rows["proposal_details"]:
         celex = p["celex"]
@@ -127,6 +169,7 @@ def build_register(rows: dict[str, list[dict[str, str]]], retrieved_at: str, gen
             "adopted_by": sorted(x for x in (p.get("adopted_by") or "").split("|") if x),
             "proposes_to_amend": sorted(x for x in (p.get("proposes_to_amend") or "").split("|") if x),
             "indexed_road_safety": celex in tagged_proposals,
+            "procedure": procedure(steps.get(celex, []), retrieved_at[:10]),
             "url": eurlex_url(celex),
         }
 

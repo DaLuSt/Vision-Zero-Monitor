@@ -62,6 +62,35 @@
       "type": "string",
       "pattern": "^[0-9A-Z][0-9A-Za-z()/._-]{4,40}$",
       "description": "Any CELEX identifier (incl. treaty and corrigendum forms); used for referenced documents"
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "type",
+        "label",
+        "institution"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "institution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     }
   },
   "properties": {
@@ -381,6 +410,46 @@
               "string",
               "null"
             ]
+          },
+          "procedure": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "description": "Progress of a pending proposal, as recorded by the EU Publications Office. Absent in files before version 1.1.0; null when no steps are recorded.",
+            "required": [
+              "reference",
+              "url",
+              "key_steps",
+              "latest_activity"
+            ],
+            "properties": {
+              "reference": {
+                "type": "string",
+                "pattern": "^\\d{4}/\\d{4}$"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://eur-lex\\.europa\\.eu/procedure/EN/\\d{4}_\\d+$"
+              },
+              "key_steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/step"
+                }
+              },
+              "latest_activity": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/step"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
           }
         }
       }
