@@ -71,7 +71,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Coverage-aware EU figures (complete from 2016), unknown-share warnings, partition and pedestrian cross-checks.
 * ✅ Road users page; chart builder "Who" filter (e.g. cyclists per million across countries).
 * ✅ Age and sex breakdowns (`tran_sf_roadus` `age`, `sex`) and type of road (`tran_sf_roadro`), on the Road users page and in the chart builder.
-* 🔜 Breakdown rows in the data explorer.
+* ✅ Breakdown rows in the data explorer, with filters and CSV export.
 
 ## Milestone 7 — Legislation pillar ✅ (first release)
 

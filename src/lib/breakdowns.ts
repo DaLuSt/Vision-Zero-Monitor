@@ -1,4 +1,5 @@
 import type { BreakdownDimension, BreakdownDimensionId, Breakdowns, Observation, Status } from '../types/data';
+import { csvText } from './csv';
 import { combineStatus, EU, series, type Point } from './indicators';
 
 export const MEMBER_STATE_COUNT = 27;
@@ -160,17 +161,43 @@ export function barRows(rows: CategoryRow[], ordinal: boolean): CategoryRow[] {
   return ordinal ? present : [...present].sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
 }
 
+/** One published breakdown value, for tables and CSV files. */
+export interface BreakdownRecord {
+  geo: string;
+  geo_name: string;
+  dimension: BreakdownDimensionId;
+  category: string;
+  category_label: string;
+  period: string;
+  value: number | null;
+  status: Status;
+  /** EU rows only: Member States with a complete breakdown that year. */
+  eu_members_reporting: number | null;
+  source_id: string;
+}
+
+/** Published values for every year; for the EU, the coverage shows which years are comparable. */
+export function breakdownRecords(bd: Breakdowns, dim: BreakdownDimension, geos: [string, string][]): BreakdownRecord[] {
+  const byKey = new Map(bd.series.filter((s) => s.dimension === dim.id).map((s) => [`${s.geo}.${s.category}`, s]));
+  return geos.flatMap(([geo, geo_name]) => dim.categories.flatMap((c) => {
+    const s = byKey.get(`${geo}.${c.id}`);
+    return bd.periods.map((period, i) => ({
+      geo, geo_name, dimension: dim.id, category: c.id, category_label: c.label, period,
+      value: s?.values[i] ?? null, status: s?.statuses[i] ?? ('missing' as Status),
+      eu_members_reporting: geo === EU ? dim.eu_members_reporting?.[i] ?? null : null,
+      source_id: dim.source_id,
+    }));
+  }));
+}
+
+const RECORD_COLUMNS: (keyof BreakdownRecord & string)[] = [
+  'geo', 'geo_name', 'dimension', 'category', 'category_label', 'period', 'value', 'status', 'eu_members_reporting', 'source_id',
+];
+
+export function breakdownRecordsCsv(records: BreakdownRecord[]): string {
+  return csvText(RECORD_COLUMNS, records);
+}
+
 export function breakdownCsv(bd: Breakdowns, geo: string, geoName: string, dim: BreakdownDimension): string {
-  // Published values for every year; for the EU, the coverage column shows which years are comparable.
-  const lines = ['geo,geo_name,dimension,category,category_label,period,value,status,eu_members_reporting,source_id'];
-  for (const c of dim.categories) {
-    const s = bd.series.find((x) => x.geo === geo && x.dimension === dim.id && x.category === c.id);
-    bd.periods.forEach((period, i) => {
-      const label = /[",]/.test(c.label) ? `"${c.label.replace(/"/g, '""')}"` : c.label;
-      const name = /[",]/.test(geoName) ? `"${geoName.replace(/"/g, '""')}"` : geoName;
-      const cov = geo === EU ? dim.eu_members_reporting?.[i] ?? '' : '';
-      lines.push([geo, name, dim.id, c.id, label, period, s?.values[i] ?? '', s?.statuses[i] ?? 'missing', cov, dim.source_id].join(','));
-    });
-  }
-  return `${lines.join('\r\n')}\r\n`;
+  return breakdownRecordsCsv(breakdownRecords(bd, dim, [[geo, geoName]]));
 }
