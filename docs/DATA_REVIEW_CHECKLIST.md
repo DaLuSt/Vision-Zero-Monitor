@@ -12,7 +12,7 @@ pipeline, the data mapping or the display of figures.
 ## How to use it
 
 1. Note the review details below. Checks must be done against the dataset version shown on
-   the site's **Sources & freshness** page; if Eurostat has published a newer release since,
+   the site's **Sources** page (Data → Sources); if Eurostat has published a newer release since,
    the site and the source can legitimately differ until the next weekly refresh.
 2. For each row, look the value up on the **site** (column *Where on the site*) and at the
    **source** (column *Source*), and compare both with *Expected*.
@@ -27,7 +27,7 @@ pipeline, the data mapping or the display of figures.
   per-million column (see note R).
 * Dates (legislation): exact match.
 * Status labels: the label on the site matches the Eurostat flag (`p` provisional,
-  `e` estimated, `b` break in series; no flag → “No status flag”).
+  `e` estimated, `b` break in series; no flag → “No status flag”, or “No flag” in tables).
 
 **Source links.** *Data browser* links open Eurostat's table viewer (set the filters named in
 the row). *API* links return the number directly as JSON: look for `"value":{"0": …}`.
@@ -38,8 +38,8 @@ the row). *API* links return the number directly as JSON: look for `"value":{"0"
 | --- | --- |
 | Reviewer | |
 | Date of review | |
-| Site version (*Sources & freshness*, “Data retrieved”) | |
-| Eurostat release of `tran_sf_roadus` (shown on *Sources & freshness*) | |
+| Site version (top of every page, “Data retrieved”) | |
+| Eurostat release of `tran_sf_roadus` (Data → Sources, “Source updated”) | |
 | Result | ☐ All passed ☐ Issues found (links): |
 
 Expected values below were taken from the published data on **22 Dec 2026** (Eurostat
@@ -87,7 +87,7 @@ not count a small difference with that column as a failure.
 | --- | --- | --- | --- | --- | --- |
 | C1 | EU-27 rate 2024 is marked as estimated (population flagged `e` / `ep`) | Overview, rate KPI badge | [Population API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=EU27_2020&indic_de=AVG&time=2024) — look at `"status"` | “Estimated” | ☐ |
 | C2 | France rate 2024 is marked as provisional (`p`) | Data explorer: France, rate, 2024 | [Population API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=FR&indic_de=AVG&time=2024) | “Provisional” | ☐ |
-| C3 | Death counts carry no flag at the source and show “No status flag”, not “Final” | Data explorer: any count | API from A3 (no `"status"` entry) | “No status flag” | ☐ |
+| C3 | Death counts carry no flag at the source and show “No flag”, not “Final” | Data explorer: any count | API from A3 (no `"status"` entry) | “No flag” | ☐ |
 
 ## D. Breakdowns — `tran_sf_roadus` (road user, age, sex), `tran_sf_roadve` (mode of transport), `tran_sf_roadro` (type of road)
 
@@ -130,7 +130,7 @@ tab.
 
 | # | Check | Where on the site | Source | Expected | Result |
 | --- | --- | --- | --- | --- | --- |
-| G1 | Release date of `tran_sf_roadus` | Sources & freshness | Data browser, “Last data update” | 5 Nov 2026 (Eurostat may show 05/11/2026 23:00 CET) | ☐ |
+| G1 | Release date of `tran_sf_roadus` | Data → Sources, “Source updated” | Data browser, “Last data update” | 5 Nov 2026 (Eurostat may show 05/11/2026 23:00 CET) | ☐ |
 | G2 | Reference year (the latest) | Header | Data browser | 2024 | ☐ |
 | G3 | Every chart and table names its source | Overview, Countries, Road users, Chart builder | — | Source line present | ☐ |
 | G4 | The PNG and CSV downloads from the chart builder contain the same values as the chart | Chart builder → CSV | — | Same values | ☐ |
