@@ -1,6 +1,6 @@
 {
- "schema_version": "1.0.0",
- "generated_at": "2026-12-15T00:38:31Z",
+ "schema_version": "1.1.0",
+ "generated_at": "2026-12-24T20:01:55Z",
  "source": {
   "publisher": "Publications Office of the European Union (Cellar / EUR-Lex metadata)",
   "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
@@ -23,7 +23,7 @@
     "reason": "Speed limitation devices for heavy vehicles; not indexed under 'road safety'."
    }
   ],
-  "retrieved_at": "2026-12-15T00:38:31Z",
+  "retrieved_at": "2026-12-24T20:01:55Z",
   "licence": "EUR-Lex data reuse: Commission Decision 2011/833/EU; © European Union"
  },
  "summary": {
@@ -7060,6 +7060,24 @@
     "32018R0858"
    ],
    "indexed_road_safety": true,
+   "procedure": {
+    "reference": "2026/0387",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2026_387",
+    "key_steps": [
+     {
+      "date": "2026-12-09",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-09",
+     "type": "ADP_PROPLEG_byCOM",
+     "label": "Commission adopts the proposal",
+     "institution": "COM"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1185"
   },
   {
@@ -7077,6 +7095,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0548"
   },
   {
@@ -7094,6 +7113,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0243"
   },
   {
@@ -7111,6 +7131,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0087"
   },
   {
@@ -7128,6 +7149,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0015"
   },
   {
@@ -7145,6 +7167,78 @@
     "31992L0006"
    ],
    "indexed_road_safety": true,
+   "procedure": {
+    "reference": "2025/0424",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2025_424",
+    "key_steps": [
+     {
+      "date": "2025-12-17",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     },
+     {
+      "date": "2026-02-09",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-03-18",
+      "type": "OPI_byEESC",
+      "label": "Opinion of the European Economic and Social Committee",
+      "institution": "EESC"
+     },
+     {
+      "date": "2026-05-11",
+      "type": "REP_R1_byEP_CMT",
+      "label": "Draft report in the responsible Parliament committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-10-14",
+      "type": "OPI_byCOR",
+      "label": "Opinion of the European Committee of the Regions",
+      "institution": "COR"
+     },
+     {
+      "date": "2026-11-04",
+      "type": "ADP_REP_byEP_CMT",
+      "label": "The responsible Parliament committee adopts its report",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-09",
+      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) adopt the Council's negotiating mandate",
+      "institution": "CONSIL"
+     },
+     {
+      "date": "2026-12-15",
+      "type": "AMEND_byEP",
+      "label": "Parliament votes on amendments to the proposal",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-15",
+      "type": "REF_toCMT_NGTINST_byEP_PLEN",
+      "label": "Parliament adopts its mandate for negotiations with the Council",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-17",
+      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) adopt the Council's negotiating mandate",
+      "institution": "CONSIL"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-21",
+     "type": "DELIB_COREPER_byCONSIL",
+     "label": "Discussion among Member States' ambassadors (Coreper)",
+     "institution": "CONSIL"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0999"
   },
   {
@@ -7167,6 +7261,78 @@
     "32024R1257"
    ],
    "indexed_road_safety": false,
+   "procedure": {
+    "reference": "2025/0422",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2025_422",
+    "key_steps": [
+     {
+      "date": "2025-12-17",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     },
+     {
+      "date": "2026-02-09",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-03-18",
+      "type": "OPI_byEESC",
+      "label": "Opinion of the European Economic and Social Committee",
+      "institution": "EESC"
+     },
+     {
+      "date": "2026-10-14",
+      "type": "OPI_byCOR",
+      "label": "Opinion of the European Committee of the Regions",
+      "institution": "COR"
+     },
+     {
+      "date": "2026-10-22",
+      "type": "OPI_R1_byEP_CMT",
+      "label": "Another Parliament committee adopts its opinion",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-11-04",
+      "type": "ADP_REP_byEP_CMT",
+      "label": "The responsible Parliament committee adopts its report",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-09",
+      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) adopt the Council's negotiating mandate",
+      "institution": "CONSIL"
+     },
+     {
+      "date": "2026-12-15",
+      "type": "AMEND_byEP",
+      "label": "Parliament votes on amendments to the proposal",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-15",
+      "type": "REF_toCMT_NGTINST_byEP_PLEN",
+      "label": "Parliament adopts its mandate for negotiations with the Council",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-17",
+      "type": "ADP_MAND_NGT_INST_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) adopt the Council's negotiating mandate",
+      "institution": "CONSIL"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-21",
+     "type": "DELIB_COREPER_byCONSIL",
+     "label": "Discussion among Member States' ambassadors (Coreper)",
+     "institution": "CONSIL"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0993"
   },
   {
@@ -7184,6 +7350,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0499"
   },
   {
@@ -7201,6 +7368,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0251"
   },
   {
@@ -7219,6 +7387,84 @@
     "32014L0047"
    ],
    "indexed_road_safety": true,
+   "procedure": {
+    "reference": "2025/0097",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2025_97",
+    "key_steps": [
+     {
+      "date": "2025-04-24",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     },
+     {
+      "date": "2025-07-10",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2025-09-18",
+      "type": "OPI_byEESC",
+      "label": "Opinion of the European Economic and Social Committee",
+      "institution": "EESC"
+     },
+     {
+      "date": "2025-12-04",
+      "type": "ADP_APPRGEN_byCONSIL",
+      "label": "Council agrees its general approach",
+      "institution": "CONSIL"
+     },
+     {
+      "date": "2025-12-15",
+      "type": "REP_R1_byEP_CMT",
+      "label": "Draft report in the responsible Parliament committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-05-05",
+      "type": "ADP_REP_byEP_CMT",
+      "label": "The responsible Parliament committee adopts its report",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-05-21",
+      "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+      "label": "Parliament endorses the start of negotiations with the Council",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-07-02",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-10-20",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-02",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-16",
+      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+      "institution": "CONSIL"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-16",
+     "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+     "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+     "institution": "CONSIL"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0180"
   },
   {
@@ -7236,6 +7482,84 @@
     "31999L0037"
    ],
    "indexed_road_safety": true,
+   "procedure": {
+    "reference": "2025/0096",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2025_96",
+    "key_steps": [
+     {
+      "date": "2025-04-24",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     },
+     {
+      "date": "2025-07-10",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2025-09-18",
+      "type": "OPI_byEESC",
+      "label": "Opinion of the European Economic and Social Committee",
+      "institution": "EESC"
+     },
+     {
+      "date": "2025-12-03",
+      "type": "REP_R1_byEP_CMT",
+      "label": "Draft report in the responsible Parliament committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2025-12-04",
+      "type": "ADP_APPRGEN_byCONSIL",
+      "label": "Council agrees its general approach",
+      "institution": "CONSIL"
+     },
+     {
+      "date": "2026-01-27",
+      "type": "OPI_R1_byEP_CMT",
+      "label": "Another Parliament committee adopts its opinion",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-04-08",
+      "type": "ADP_REP_byEP_CMT",
+      "label": "The responsible Parliament committee adopts its report",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-04-29",
+      "type": "ENDORSE_CMT_DEC_NGTINST_byEP_PLEN",
+      "label": "Parliament endorses the start of negotiations with the Council",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-07-02",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-02",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-16",
+      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+      "institution": "CONSIL"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-16",
+     "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+     "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+     "institution": "CONSIL"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0179"
   },
   {
@@ -7253,6 +7577,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0057"
   },
   {
@@ -7270,6 +7595,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0031"
   },
   {
@@ -7287,6 +7613,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024PC0486"
   },
   {
@@ -7304,6 +7631,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024PC0219"
   },
   {
@@ -7321,6 +7649,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024PC0061"
   },
   {
@@ -7342,6 +7671,7 @@
     "32014R0165"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0591"
   },
   {
@@ -7364,6 +7694,7 @@
     "32019R1020"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0451"
   },
   {
@@ -7382,6 +7713,90 @@
     "32020R1056"
    ],
    "indexed_road_safety": true,
+   "procedure": {
+    "reference": "2023/0265",
+    "url": "https://eur-lex.europa.eu/procedure/EN/2023_265",
+    "key_steps": [
+     {
+      "date": "2023-07-12",
+      "type": "ADP_PROPLEG_byCOM",
+      "label": "Commission adopts the proposal",
+      "institution": "COM"
+     },
+     {
+      "date": "2023-09-14",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2023-10-20",
+      "type": "REP_R1_byEP_CMT",
+      "label": "Draft report in the responsible Parliament committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2023-10-25",
+      "type": "OPI_byEESC",
+      "label": "Opinion of the European Economic and Social Committee",
+      "institution": "EESC"
+     },
+     {
+      "date": "2024-02-01",
+      "type": "OPI_byCOR",
+      "label": "Opinion of the European Committee of the Regions",
+      "institution": "COR"
+     },
+     {
+      "date": "2024-02-14",
+      "type": "ADP_REP_byEP_CMT",
+      "label": "The responsible Parliament committee adopts its report",
+      "institution": "EP"
+     },
+     {
+      "date": "2024-03-12",
+      "type": "AMEND_R1_byEP",
+      "label": "Parliament adopts its position at first reading",
+      "institution": "EP"
+     },
+     {
+      "date": "2024-11-13",
+      "type": "REF_OF_byEP",
+      "label": "Parliament refers the proposal to the responsible committee",
+      "institution": "EP"
+     },
+     {
+      "date": "2025-12-04",
+      "type": "ADP_APPRGEN_byCONSIL",
+      "label": "Council agrees its general approach",
+      "institution": "CONSIL"
+     },
+     {
+      "date": "2025-12-09",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-06-11",
+      "type": "NGT_INST_byEP_CONSIL_COM",
+      "label": "Negotiation between Parliament, Council and Commission (trilogue)",
+      "institution": "EP"
+     },
+     {
+      "date": "2026-12-16",
+      "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+      "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+      "institution": "CONSIL"
+     }
+    ],
+    "latest_activity": {
+     "date": "2026-12-16",
+     "type": "ENDORSE_AGRPROV_COREPER_byCONSIL",
+     "label": "Member States' ambassadors (Coreper) endorse the provisional agreement",
+     "institution": "CONSIL"
+    }
+   },
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0445"
   },
   {
@@ -7401,6 +7816,7 @@
     "32006R0561"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0256"
   },
   {
@@ -7418,6 +7834,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0264"
   },
   {
@@ -7437,6 +7854,7 @@
     "32019R1020"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0178"
   },
   {
@@ -7454,6 +7872,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0144"
   },
   {
@@ -7476,6 +7895,7 @@
     "32019R1020"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0160"
   },
   {
@@ -7493,6 +7913,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0128"
   },
   {
@@ -7515,6 +7936,7 @@
     "32022L2561"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0127"
   },
   {
@@ -7534,6 +7956,7 @@
     "32015L0413"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0126"
   },
   {
@@ -7551,6 +7974,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022PC0532"
   },
   {
@@ -7568,6 +7992,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022PC0313"
   },
   {
@@ -7587,6 +8012,7 @@
     "32010L0040"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0813"
   },
   {
@@ -7604,6 +8030,7 @@
     "31996L0053"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0769"
   },
   {
@@ -7621,6 +8048,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0657"
   },
   {
@@ -7638,6 +8066,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0243"
   },
   {
@@ -7664,6 +8093,7 @@
     "32019R2144"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0206"
   },
   {
@@ -7683,6 +8113,7 @@
     "32003L0059"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0034"
   },
   {
@@ -7700,6 +8131,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0026"
   },
   {
@@ -7717,6 +8149,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020PC0656"
   },
   {
@@ -7734,6 +8167,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020PC0216"
   },
   {
@@ -7751,6 +8185,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018PC0664"
   },
   {
@@ -7788,6 +8223,7 @@
     "32015R0166"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018PC0286"
   },
   {
@@ -7807,6 +8243,7 @@
     "31996L0053"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018PC0275"
   },
   {
@@ -7826,6 +8263,7 @@
     "32008L0096"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018PC0274"
   },
   {
@@ -7841,6 +8279,7 @@
    "adopted_by": [],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017PC0602"
   },
   {
@@ -7861,6 +8300,7 @@
     "32014R0165"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017PC0277"
   },
   {
@@ -7880,6 +8320,7 @@
     "32010L0040"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017PC0136"
   },
   {
@@ -7900,6 +8341,7 @@
     "32006L0126"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017PC0047"
   },
   {
@@ -7923,6 +8365,7 @@
     "32011R0582"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52016PC0031"
   },
   {
@@ -7940,6 +8383,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52015PC0537"
   },
   {
@@ -7957,6 +8401,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52014PC0476"
   },
   {
@@ -7976,6 +8421,7 @@
     "32007L0046"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52013PC0316"
   },
   {
@@ -7993,6 +8439,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52013PC0315"
   },
   {
@@ -8019,6 +8466,7 @@
     "32006L0126"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52013PC0057"
   },
   {
@@ -8143,6 +8591,7 @@
     "41996D0409"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52013PC0051"
   },
   {
@@ -8162,6 +8611,7 @@
     "32000L0030"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52012PC0382"
   },
   {
@@ -8181,6 +8631,7 @@
     "31999L0037"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52012PC0381"
   },
   {
@@ -8200,6 +8651,7 @@
     "31970L0157"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52011PC0856"
   },
   {
@@ -8217,6 +8669,7 @@
     "32006L0126"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52011PC0710"
   },
   {
@@ -8235,6 +8688,7 @@
     "32006R0561"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52011PC0451"
   },
   {
@@ -8252,6 +8706,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52010PC0377"
   },
   {
@@ -8269,6 +8724,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008PC0887"
   },
   {
@@ -8286,6 +8742,7 @@
     "32002L0015"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008PC0650"
   },
   {
@@ -8354,6 +8811,7 @@
     "32007L0046"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008PC0316"
   },
   {
@@ -8371,6 +8829,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008PC0151"
   },
   {
@@ -8435,6 +8894,7 @@
     "32006R0166"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52008PC0071"
   },
   {
@@ -8452,6 +8912,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52007PC0560"
   },
   {
@@ -8469,6 +8930,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52006PC0570"
   },
   {
@@ -8486,6 +8948,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52006PC0569"
   },
   {
@@ -8505,6 +8968,7 @@
     "31991L0439"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0621"
   },
   {
@@ -8522,6 +8986,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0628"
   },
   {
@@ -8541,6 +9006,7 @@
     "31970L0156"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0586"
   },
   {
@@ -8560,6 +9026,7 @@
     "31976L0115"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0362"
   },
   {
@@ -8579,6 +9046,7 @@
     "31974L0408"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0361"
   },
   {
@@ -8596,6 +9064,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0350"
   },
   {
@@ -8615,6 +9084,7 @@
     "31970L0156"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52003PC0067"
   },
   {
@@ -8632,6 +9102,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52002PC0769"
   },
   {
@@ -8789,6 +9260,7 @@
     "31999R0975"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52001PC0789(02)"
   },
   {
@@ -8806,6 +9278,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52001PC0573"
   },
   {
@@ -8825,6 +9298,7 @@
     "31992L0006"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52001PC0318"
   },
   {
@@ -8844,6 +9318,7 @@
     "31991L0671"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52000PC0815"
   },
   {
@@ -8861,6 +9336,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51998PC0662(02)"
   },
   {
@@ -8881,6 +9357,7 @@
     "31992L0061"
    ],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51998PC0285"
   },
   {
@@ -8898,6 +9375,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51998PC0117"
   },
   {
@@ -8935,6 +9413,7 @@
     "31989L0173"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51996PC0196"
   },
   {
@@ -8954,6 +9433,7 @@
     "31970L0156"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51994PC0520"
   },
   {
@@ -8973,6 +9453,7 @@
     "31989L0686"
    ],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51992PC0421"
   },
   {
@@ -8990,6 +9471,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51991PC0291"
   },
   {
@@ -9007,6 +9489,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51991PC0239"
   },
   {
@@ -9024,6 +9507,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51989PC0377"
   },
   {
@@ -9041,6 +9525,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": false,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51988PC0544"
   },
   {
@@ -9058,6 +9543,7 @@
    ],
    "proposes_to_amend": [],
    "indexed_road_safety": true,
+   "procedure": null,
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:51988PC0339"
   }
  ]
