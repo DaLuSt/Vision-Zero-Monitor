@@ -28,6 +28,8 @@ from .bundle import TITLE, Bundle, BundleError, build
 BASE = "https://zenodo.org/api/"
 SOFTWARE_CONCEPT = "23437733"
 USER_AGENT = "VisionZeroMonitor-release/1.0 (+https://github.com/DaLuSt/Vision-Zero-Monitor)"
+RETRY_STATUS = (429, 500, 502, 503, 504)
+RETRY_WAITS = (5, 15, 30, 60)  # seconds
 TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 
 
@@ -50,10 +52,24 @@ class Zenodo:
         url = url if url.startswith("https://") else BASE + url
         if not url.startswith(BASE):  # links come from responses: never send the token anywhere else
             raise ZenodoError(f"refusing to call {url}")
-        r = self.http.request(method, url, headers=self.headers, timeout=120, allow_redirects=False, **kwargs)
-        if r.status_code not in expected:
-            raise ZenodoError(f"{method} {url}: HTTP {r.status_code} {r.text[:500]}")
-        return r.json() if r.content else None
+        # Zenodo is sometimes briefly unavailable. Repeating a GET, PUT or DELETE is harmless; a POST
+        # (create, new version, publish) may have worked in spite of the error, so it is never repeated
+        # here. Running the workflow again sorts that out: it looks at what is on Zenodo first.
+        waits = RETRY_WAITS if method != "POST" else ()
+        for wait in (*waits, None):
+            try:
+                r = self.http.request(method, url, headers=self.headers, timeout=120, allow_redirects=False, **kwargs)
+                problem = f"HTTP {r.status_code} {r.text[:500]}"
+                if r.status_code in expected:
+                    return r.json() if r.content else None
+                if r.status_code not in RETRY_STATUS:
+                    break
+            except requests.RequestException as exc:
+                problem = str(exc)
+            if wait is not None:
+                print(f"{method} {url}: {problem[:80]!r}; trying again in {wait} s", file=sys.stderr)
+                time.sleep(wait)
+        raise ZenodoError(f"{method} {url}: {problem}")
 
     def own_records(self) -> list[dict[str, Any]]:
         found: list[dict[str, Any]] = []
@@ -93,7 +109,7 @@ def publish(api: Zenodo, bundle: Bundle, draft_only: bool = False) -> dict[str, 
 
     url = f"deposit/depositions/{draft['id']}"
     for old in draft.get("files", []):
-        api.call("DELETE", f"{url}/files/{old['id']}", (204,))
+        api.call("DELETE", f"{url}/files/{old['id']}", (204, 404))  # 404: already gone
     api.call("PUT", url, json={"metadata": bundle.metadata})
     sums = {}
     for path in (bundle.archive, bundle.readme):

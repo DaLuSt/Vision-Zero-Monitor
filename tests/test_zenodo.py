@@ -149,6 +149,36 @@ def test_nothing_is_published_when_something_is_wrong(bundle, fake):
     assert not fake.published()
 
 
+class Flaky(FakeZenodo):
+    """Answers the first `times` calls of one kind with a 504."""
+
+    def __init__(self, method, part, times):
+        super().__init__()
+        self.method, self.part, self.times, self.tries = method, part, times, 0
+
+    def request(self, method, url, **kwargs):
+        if method == self.method and self.part in url:
+            self.tries += 1
+            if self.tries <= self.times:
+                return Response(504, "<html>")
+        return super().request(method, url, **kwargs)
+
+
+def test_a_brief_outage_during_the_upload_is_retried(bundle, monkeypatch):
+    monkeypatch.setattr("scripts.zenodo.publish.time.sleep", lambda s: None)
+    assert run(Flaky("PUT", "files/b", 2), bundle)["submitted"]
+    with pytest.raises(ZenodoError, match="504"):
+        run(Flaky("PUT", "files/b", 99), bundle)
+
+
+def test_publishing_is_never_repeated_blindly(bundle, monkeypatch):
+    monkeypatch.setattr("scripts.zenodo.publish.time.sleep", lambda s: None)
+    fake = Flaky("POST", "actions/publish", 1)
+    with pytest.raises(ZenodoError, match="504"):
+        run(fake, bundle)
+    assert fake.tries == 1
+
+
 def test_token_only_goes_to_zenodo():
     fake = FakeZenodo()
     with pytest.raises(ZenodoError, match="refusing"):
