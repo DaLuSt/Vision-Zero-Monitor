@@ -62,7 +62,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * 🔜 Independent data-integrity review of displayed figures against Eurostat data browser ([checklist](DATA_REVIEW_CHECKLIST.md)).
 * ✅ Public URL `https://dalust.github.io/Vision-Zero-Monitor/` serves the site (checked in Chromium after the rename).
 * ✅ Relative asset URLs, so renames and custom domains do not require reconfiguration.
-* ✅ Citation metadata (`CITATION.cff`, `.zenodo.json`); releases are archived on Zenodo with a DOI. Release 1.1.0 (23 Dec 2026): [10.5281/zenodo.25578733](https://doi.org/10.5281/zenodo.25578733); release 1.0.0 (17 Oct 2026): [10.5281/zenodo.23437734](https://doi.org/10.5281/zenodo.23437734); all versions: [10.5281/zenodo.23437733](https://doi.org/10.5281/zenodo.23437733).
+* ✅ Citation metadata (`CITATION.cff`, `.zenodo.json`); releases are archived on Zenodo with a DOI. Release 1.2.0 (25 Dec 2026): [10.5281/zenodo.25632251](https://doi.org/10.5281/zenodo.25632251); release 1.1.0 (23 Dec 2026): [10.5281/zenodo.25578733](https://doi.org/10.5281/zenodo.25578733); release 1.0.0 (17 Oct 2026): [10.5281/zenodo.23437734](https://doi.org/10.5281/zenodo.23437734); all versions: [10.5281/zenodo.23437733](https://doi.org/10.5281/zenodo.23437733).
 * ✅ Release workflow: by hand, or automatically when a new reference year is published; CI on the version pull request gates every release.
 
 ## Milestone 6 — Breakdowns ✅
