@@ -1,4 +1,5 @@
-import type { BreakdownDimension, BreakdownDimensionId, Breakdowns, Observation, Status } from '../types/data';
+import type { BreakdownDimension, BreakdownDimensionId, Breakdowns, Country, Observation, Status } from '../types/data';
+import { euMember } from './country';
 import { csvText } from './csv';
 import { combineStatus, EU, series, type Point } from './indicators';
 
@@ -124,13 +125,21 @@ export interface CategoryRow {
   changeFromBaseline: number | null;
 }
 
-/** Latest year in which every category has a value (so shares add up to 100 %). */
+/**
+ * Latest year in which every category has a value (so shares add up to 100 %). Years with 0 deaths are skipped:
+ * they have no breakdown to show, and would hide that a later year with deaths has none.
+ */
 export function latestCompletePeriod(bd: Breakdowns, geo: string, dim: BreakdownDimension): string | null {
   const pts = dim.categories.map((c) => categoryPoints(bd, geo, dim.id, c.id));
   for (let i = bd.periods.length - 1; i >= 0; i--) {
-    if (pts.every((p) => p[i].value != null)) return bd.periods[i];
+    if (pts.every((p) => p[i].value != null) && pts.some((p) => p[i].value! > 0)) return bd.periods[i];
   }
   return null;
+}
+
+/** Whether at least one breakdown can be shown for this geography. */
+export function hasBreakdown(bd: Breakdowns, geo: string): boolean {
+  return bd.dimensions.some((d) => latestCompletePeriod(bd, geo, d) != null);
 }
 
 export function categoryRows(bd: Breakdowns, geo: string, dim: BreakdownDimension, period: string, baselinePeriod = '2019'): CategoryRow[] {
@@ -174,30 +183,33 @@ export interface BreakdownRecord {
   /** EU rows only: Member States with a complete breakdown that year. */
   eu_members_reporting: number | null;
   source_id: string;
+  /** Null for the EU total. */
+  eu_member: boolean | null;
 }
 
 /** Published values for every year; for the EU, the coverage shows which years are comparable. */
-export function breakdownRecords(bd: Breakdowns, dim: BreakdownDimension, geos: [string, string][]): BreakdownRecord[] {
+export function breakdownRecords(bd: Breakdowns, dim: BreakdownDimension, geos: [string, string][], countries: Country[]): BreakdownRecord[] {
   const byKey = new Map(bd.series.filter((s) => s.dimension === dim.id).map((s) => [`${s.geo}.${s.category}`, s]));
   return geos.flatMap(([geo, geo_name]) => dim.categories.flatMap((c) => {
     const s = byKey.get(`${geo}.${c.id}`);
+    const eu_member = euMember(countries, geo);
     return bd.periods.map((period, i) => ({
       geo, geo_name, dimension: dim.id, category: c.id, category_label: c.label, period,
       value: s?.values[i] ?? null, status: s?.statuses[i] ?? ('missing' as Status),
       eu_members_reporting: geo === EU ? dim.eu_members_reporting?.[i] ?? null : null,
-      source_id: dim.source_id,
+      source_id: dim.source_id, eu_member,
     }));
   }));
 }
 
 const RECORD_COLUMNS: (keyof BreakdownRecord & string)[] = [
-  'geo', 'geo_name', 'dimension', 'category', 'category_label', 'period', 'value', 'status', 'eu_members_reporting', 'source_id',
+  'geo', 'geo_name', 'dimension', 'category', 'category_label', 'period', 'value', 'status', 'eu_members_reporting', 'source_id', 'eu_member',
 ];
 
 export function breakdownRecordsCsv(records: BreakdownRecord[]): string {
   return csvText(RECORD_COLUMNS, records);
 }
 
-export function breakdownCsv(bd: Breakdowns, geo: string, geoName: string, dim: BreakdownDimension): string {
-  return breakdownRecordsCsv(breakdownRecords(bd, dim, [[geo, geoName]]));
+export function breakdownCsv(bd: Breakdowns, geo: string, geoName: string, dim: BreakdownDimension, countries: Country[]): string {
+  return breakdownRecordsCsv(breakdownRecords(bd, dim, [[geo, geoName]], countries));
 }

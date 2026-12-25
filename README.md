@@ -25,13 +25,15 @@ figure and every claim links back to an official source.
 
 | Pillar | What it covers | Status |
 | --- | --- | --- |
-| **Road safety progress** | Official road deaths for the 27 EU Member States, rates per million, trends since 1999, deaths by road user, mode of transport, age, sex and type of road | ✅ Live |
+| **Road safety progress** | Official road deaths for the 27 EU Member States and for Iceland, Liechtenstein, Norway and Switzerland (not EU Member States), rates per million, trends since 1999, deaths by road user, mode of transport, age, sex and type of road | ✅ Live |
 | **Progress towards Vision Zero** | 2030 fatality benchmark (−50 %) measured from 2019 as in the Commission's own monitoring, progress share and an analytical straight-line path | ✅ Live (fatalities only; serious injuries not yet covered) |
 | **Legislation** | EU road safety acts and pending Commission proposals: adoption, entry into force, in-force status, transposition deadlines, amendments and repeals, linked to EUR-Lex | ✅ Live (EU acts) |
 | **Policy commitments** | EU, global and national targets and declarations, quoted from the official texts and compared with the official figures | ✅ Live (EU, global and national strategies: ES, PL, DE, NL, SE, AT, HR, CZ, SI, SK, LV, EE) |
 
-Geographic coverage today is the **EU-27**. Extending it to other European countries
-(EFTA, candidate countries) is planned where comparable official data exist. Planned
+Geographic coverage of the statistics today: the **27 EU Member States, plus Iceland,
+Liechtenstein, Norway and Switzerland** (not EU Member States). The last four are never part
+of EU totals, ranks or targets. Extending the coverage to
+candidate countries is planned where comparable official data exist. Planned
 pillars follow the same rules as the statistics: official sources only, provenance on
 every item, and no interpretation presented as fact. See [docs/SCOPE.md](docs/SCOPE.md).
 
@@ -52,10 +54,10 @@ every item, and no interpretation presented as fact. See [docs/SCOPE.md](docs/SC
 | --- | --- |
 | How many people die on EU roads? | Overview KPI cards (latest reference year, EU27) |
 | How has this changed? | EU trend chart (1999→), deaths or per million inhabitants |
-| What is the picture for one country? | Country pages (e.g. [Netherlands](https://dalust.github.io/Vision-Zero-Monitor/#/countries/NL)): deaths and rate with the EU comparison and rank, who dies, EU commitments and the national strategy covering the country, upcoming transposition deadlines |
-| Which Member States have the highest rates? | Countries: sortable table + per-country detail |
+| What is the picture for one country? | Country pages (e.g. [Netherlands](https://dalust.github.io/Vision-Zero-Monitor/#/countries/NL)): deaths and rate with the EU comparison, who dies and, for Member States, the rank, EU commitments and the national strategy covering the country, upcoming transposition deadlines |
+| Which Member States have the highest rates? | Countries: sortable table + per-country detail. Ranks are for Member States only; the other four countries are listed separately |
 | Who dies: pedestrians, cyclists, motorcyclists…? | [Road users](https://dalust.github.io/Vision-Zero-Monitor/#/road-users): deaths by road user, mode of transport, age, sex and type of road, latest year and trends, per country |
-| How does my country compare? | [Chart builder](https://dalust.github.io/Vision-Zero-Monitor/#/charts): graphs for the EU total and any Member States, for all deaths or one group (e.g. cyclists), as deaths, per million or index 2019 = 100; PNG/CSV download; shareable link |
+| How does my country compare? | [Chart builder](https://dalust.github.io/Vision-Zero-Monitor/#/charts): graphs for the EU total and any country, for all deaths or one group (e.g. cyclists), as deaths, per million or index 2019 = 100; PNG/CSV download; shareable link |
 | Is the EU on course for 2030? | 2030 benchmark (−50 %) from 2019, progress share, linear analytical path; both baselines (2019 and the stated 2020) on the commitments page |
 | Which EU road safety rules apply, and what is in the pipeline? | [Legislation](https://dalust.github.io/Vision-Zero-Monitor/#/legislation): acts in force, pending Commission proposals, upcoming transposition deadlines, searchable register with links to EUR-Lex |
 | What have the EU and Member States committed to, and how do the figures compare? | [Commitments](https://dalust.github.io/Vision-Zero-Monitor/#/commitments): EU, global and national targets quoted word for word, target values next to official figures, chart of EU road deaths against every measurable target |
@@ -65,7 +67,7 @@ every item, and no interpretation presented as fact. See [docs/SCOPE.md](docs/SC
 
 | Dataset | Use |
 | --- | --- |
-| Eurostat [`tran_sf_roadus`](https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table) (CARE / DG MOVE) | Road deaths, EU27 + Member States; deaths by road user, age and sex |
+| Eurostat [`tran_sf_roadus`](https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table) (CARE / DG MOVE) | Road deaths, EU27 + Member States + Iceland, Liechtenstein, Norway, Switzerland; deaths by road user, age and sex |
 | Eurostat [`tran_sf_roadve`](https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadve/default/table) | Deaths by mode of transport |
 | Eurostat [`tran_sf_roadro`](https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table) | Deaths by type of road (urban, rural, motorway) |
 | Eurostat [`demo_gind`](https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table) (`AVG`) | Average population → rates per million |
@@ -259,7 +261,10 @@ update then deploys the same commit twice (one after the other); that is harmles
   published before Eurostat's, are shown separately as **preliminary** on the overview
   and country pages (curated in `data/curated/preliminary_fatalities.json`); they are
   not used in charts, rankings or target calculations.
-* Coverage is the EU-27 only; other European countries are not yet included.
+* The statistics cover the 27 EU Member States, plus Iceland, Liechtenstein, Norway and
+  Switzerland (not EU Member States). Candidate countries are not yet included.
+* Small countries have few road deaths a year, so their rates and percentages can change a
+  lot by chance. Eurostat gives no breakdown for the road deaths in Liechtenstein.
 * Eurostat publishes no status flags for death counts, so they display as
   “No status flag” rather than “final”.
 * The fatality benchmark does not cover the serious-injury half of the 2030 objective.

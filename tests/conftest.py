@@ -12,6 +12,7 @@ from scripts.data_pipeline import config  # noqa: E402
 from scripts.data_pipeline.run import load_raw  # noqa: E402
 
 FIXTURE_DIR = ROOT / "tests" / "fixtures" / "eurostat_2026-10-14"
+FIXTURE_DIR_2026_12 = ROOT / "tests" / "fixtures" / "eurostat_2026-12-24"
 
 
 @pytest.fixture
@@ -23,6 +24,14 @@ def raw_sources():
 @pytest.fixture
 def fixture_dir():
     return FIXTURE_DIR
+
+
+@pytest.fixture(scope="session")
+def raw_sources_2026_12():
+    """Real Eurostat responses captured 2026-12-24, with Iceland, Liechtenstein, Norway and Switzerland.
+
+    Loaded once and shared: a test that changes it must work on its own deep copy."""
+    return load_raw(FIXTURE_DIR_2026_12)
 
 
 def make_jsonstat(dims: dict[str, list[str]], values: dict[tuple, float], statuses: dict[tuple, str] | None = None,

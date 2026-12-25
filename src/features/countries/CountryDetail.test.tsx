@@ -1,16 +1,17 @@
 import { render, screen, within } from '@testing-library/react';
 import App from '../../App';
-import { makeDataset } from '../../test/fixtures';
+import { drawCharts, makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
+import type { Dataset } from '../../types/data';
 import { makeLegislation } from '../../test/legislationFixture';
 import { makeCommitments, makeCommitmentsWithNational } from '../../test/commitmentsFixture';
 
 afterEach(() => { window.location.hash = ''; vi.useRealTimers(); });
 
-async function renderCountry(geo: string, opts: { register?: () => Promise<never> } = {}) {
+async function renderCountry(geo: string, opts: { register?: () => Promise<never>; data?: Dataset } = {}) {
   window.location.hash = `#/countries/${geo}`;
   await new Promise((r) => setTimeout(r, 0));
   return render(
-    <App load={() => Promise.resolve(makeDataset())}
+    <App load={() => Promise.resolve(opts.data ?? makeDataset())}
       loadRegister={opts.register ?? (() => Promise.resolve(makeLegislation()))}
       loadPledges={() => Promise.resolve(makeCommitments())} />,
   );
@@ -93,6 +94,67 @@ describe('Country page', () => {
     expect(within(section).getByText(/does not track whether a country has done so/)).toBeInTheDocument();
     const item = (await within(section).findByRole('link', { name: /2025\/2205/ })).closest('li')!;
     expect(item).toHaveTextContent('26 Nov 2027, 26 Nov 2028, 26 Nov 2029'); // staged deadlines grouped per directive
+  });
+
+  it('gives a country outside the EU its figures, but no EU ranking, target, commitments or deadlines', async () => {
+    onTestFinished(drawCharts());
+    await renderCountry('NO', { data: makeDatasetWithNonEu() });
+    expect(await screen.findByText('Norway is not an EU Member State.')).toBeInTheDocument();
+    expect(screen.getByText(/In 2023, Norway recorded/)).toHaveTextContent(
+      /^In 2023, Norway recorded 16.0 road deaths per million inhabitants, against 40.0 for the EU as a whole\.$/);
+    expect(screen.getByRole('region', { name: 'Who dies on the roads in Norway' })).toBeInTheDocument();
+    expect(screen.getByRole('main')).not.toHaveTextContent(/Member States with|50% reduction|baseline|benchmark|on track/i);
+    expect(screen.queryByRole('region', { name: /Commitments covering|transposition deadlines/ })).not.toBeInTheDocument();
+    // The charts are drawn, but without the mark that the page of a Member State has (next test).
+    for (const name of ['Road deaths, Norway', 'Road deaths per million inhabitants, Norway']) {
+      const svg = screen.getByRole('figure', { name }).querySelector('svg.recharts-surface');
+      expect(svg).toHaveTextContent('2023');
+      expect(svg).not.toHaveTextContent('2019 baseline');
+      expect(svg!.querySelector('.recharts-reference-line')).toBeNull();
+    }
+    expect(screen.getByRole('link', { name: 'Who dies on the roads in Norway' })).toHaveAttribute('href', '#/road-users?geo=NO');
+    expect(screen.queryByText(/Small numbers/)).not.toBeInTheDocument();
+    const select = screen.getByLabelText('Country');
+    expect(within(within(select).getByRole('group', { name: 'Not EU Member States' })).getAllByRole('option').map((o) => o.textContent))
+      .toEqual(['Liechtenstein', 'Norway']);
+  });
+
+  it('changes nothing on the page of a Member State when other countries are added', async () => {
+    onTestFinished(drawCharts());
+    const text = async (data: Dataset) => {
+      const { unmount } = await renderCountry('NL', { data });
+      await screen.findByText(/not yet covered by this site/);
+      await screen.findByRole('link', { name: /2025\/2205/ });
+      const main = screen.getByRole('main').cloneNode(true) as HTMLElement;
+      main.querySelector('select')!.remove();
+      unmount();
+      return main.textContent;
+    };
+    const before = await text(makeDataset());
+    expect(before).toContain('the lowest rate of the 2 Member States');
+    expect(before).toContain('A 50% reduction from 2019');
+    expect(before).toContain('2019 baseline');
+    expect(await text(makeDatasetWithNonEu())).toBe(before);
+  });
+
+  it('says that small numbers change by chance, and why a change from 0 has no percentage', async () => {
+    await renderCountry('LI', { data: makeDatasetWithNonEu() });
+    expect(await screen.findByText(/Small numbers: Liechtenstein had 3 road deaths in 2023/)).toHaveTextContent(
+      /With fewer than 50 deaths a year, .* A change in percent cannot be calculated from 0 deaths\.$/);
+    expect(screen.getByText('Change on previous year').nextSibling).toHaveTextContent('Not available');
+    const who = screen.getByRole('region', { name: 'Who dies on the roads in Liechtenstein' });
+    expect(who).toHaveTextContent('No breakdown is available for Liechtenstein.');
+    expect(within(who).queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Who dies on the roads/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Compare Liechtenstein with the EU total/ })).toBeInTheDocument();
+    expect(screen.getByText(/Road deaths in Liechtenstein went from 0 in 2019 to 3 in 2023\./)).toBeInTheDocument();
+    expect(screen.getByRole('main')).not.toHaveTextContent('(Not available)');
+  });
+
+  it('gives the caution for a small Member State too', async () => {
+    await renderCountry('MT');
+    const note = await screen.findByText(/Small numbers: Malta had 12 road deaths in 2022/);
+    expect(note).not.toHaveTextContent(/cannot be calculated/);
   });
 
   it('keeps the rest of the page when the legislation file cannot be loaded', async () => {

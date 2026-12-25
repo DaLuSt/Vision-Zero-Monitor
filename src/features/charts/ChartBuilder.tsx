@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Dataset } from '../../types/data';
-import { EU } from '../../lib/indicators';
+import type { Country, Dataset } from '../../types/data';
+import { EU, latestPoint, series as pointsOf } from '../../lib/indicators';
 import {
-  assignSlots, BUILDER_MEASURES, builderQuery, inRange, niceCeil, MAX_COMBINED_SERIES, MEASURES, measureSeries, parseBuilderParams,
+  assignSlots, BUILDER_MEASURES, builderQuery, INDEX_BASE, inRange, niceCeil, MAX_COMBINED_SERIES, MEASURES, measureSeries, parseBuilderParams,
   type BuilderState, type Layout,
 } from '../../lib/chartData';
-import { euComparableFrom, parseCategoryKey } from '../../lib/breakdowns';
+import { euComparableFrom, hasBreakdown, latestCompletePeriod, parseCategoryKey } from '../../lib/breakdowns';
+import { chartName, inSentence, isSmallCount, splitCountries } from '../../lib/country';
+import { SmallNumbersInChart } from '../../components/SmallNumbers';
 import { Notice } from '../../components/States';
+import { NoBreakdown } from '../breakdowns/NoBreakdown';
 import { MultiSeriesChart, sourceLine, type ChartSeries } from './MultiSeriesChart';
 
 const EU_LABEL = 'EU total';
@@ -16,9 +19,12 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
     () => [...new Set(data.observations.filter((o) => o.indicator === 'road_fatalities').map((o) => o.period))].sort(),
     [data],
   );
-  const countries = useMemo(() => [...data.countries].sort((a, b) => a.name.localeCompare(b.name)), [data]);
-  // EU total first, then countries alphabetically: the order of charts, legend entries and URL.
-  const names = useMemo(() => new Map<string, string>([[EU, EU_LABEL], ...countries.map((c) => [c.geo, c.name] as [string, string])]), [countries]);
+  const { eu, other } = useMemo(() => splitCountries(data.countries), [data]);
+  // EU total first, then Member States and other countries alphabetically: the order of charts, legend entries and URL.
+  const names = useMemo(() => new Map<string, string>([
+    [EU, EU_LABEL],
+    ...[...eu, ...other].map((c) => [c.geo, chartName(c)] as [string, string]),
+  ]), [eu, other]);
   const order = (geos: string[]) => [...names.keys()].filter((g) => geos.includes(g));
 
   const bd = data.breakdowns ?? null;
@@ -51,16 +57,25 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
   };
   const toggle = (geo: string) => setGeos(state.geos.includes(geo) ? state.geos.filter((g) => g !== geo) : [...state.geos, geo]);
 
-  const series: ChartSeries[] = useMemo(() => state.geos.map((geo) => ({
+  const cat = parseCategoryKey(state.cat, bd);
+  // Without any complete year, a country has values only for its years with 0 deaths (and for "unknown"):
+  // its line would look as if nobody of this category ever died, so it is left out and explained instead.
+  const leftOut = useMemo(() => {
+    const dim = parseCategoryKey(state.cat, bd)?.dimension;
+    return bd && dim ? state.geos.filter((g) => g !== EU && !latestCompletePeriod(bd, g, dim)) : [];
+  }, [bd, state]);
+  const shown = useMemo(() => state.geos.filter((g) => !leftOut.includes(g)), [state, leftOut]);
+
+  const series: ChartSeries[] = useMemo(() => shown.map((geo) => ({
     geo,
     name: names.get(geo) ?? geo,
     points: inRange(measureSeries(data.observations, geo, state.measure, bd, state.cat), state.from, state.to),
     color: `var(--cat-${(slots[geo] ?? 0) + 1})`,
-  })), [data, state, slots, names]);
+  })), [data, bd, state, shown, slots, names]);
 
   const tooMany = state.layout === 'combined' && series.length > MAX_COMBINED_SERIES;
   const layout: Layout = tooMany ? 'separate' : state.layout;
-  const scaleMismatch = layout === 'combined' && state.measure === 'deaths' && state.geos.includes(EU) && state.geos.length > 1;
+  const scaleMismatch = layout === 'combined' && state.measure === 'deaths' && shown.includes(EU) && shown.length > 1;
 
   const sharedDomain = useMemo<[number, number] | undefined>(() => {
     if (layout !== 'separate' || !sameScale) return undefined;
@@ -78,8 +93,26 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
     }
   };
 
-  const allCountries = countries.map((c) => c.geo);
-  const cat = parseCategoryKey(state.cat, bd);
+  const selected = [...eu, ...other].filter((c) => shown.includes(c.geo));
+  const small = state.measure === 'deaths' ? []
+    : selected.filter((c) => isSmallCount(latestPoint(pointsOf(data.observations, c.geo, 'road_fatalities'))?.value ?? null));
+  // The base year itself has index 100, so a series without any value has no base to compare with.
+  const noIndex = state.measure !== 'index' ? []
+    : shown.filter((g) => measureSeries(data.observations, g, 'index', bd, state.cat).every((p) => p.value == null))
+      .map((g) => (g === EU ? 'the EU total' : inSentence(selected.find((c) => c.geo === g)?.name ?? g)));
+  const checkboxes = (countries: Country[]) => (
+    <div className="check-grid">
+      {countries.map((c) => (
+        <label key={c.geo} className="check">
+          <input type="checkbox" checked={state.geos.includes(c.geo)} onChange={() => toggle(c.geo)} />
+          {c.name}
+        </label>
+      ))}
+    </div>
+  );
+  const noBreakdowns = bd && cat && leftOut.map((g) => (
+    <NoBreakdown key={g} data={data} geo={g} by={hasBreakdown(bd, g) ? cat.dimension.label : undefined} />
+  ));
   const subject = cat ? `${cat.category.label} killed` : 'Road deaths';
   const source = sourceLine([
     cat ? cat.dimension.source_id.replace('eurostat:', '') : 'tran_sf_roadus',
@@ -102,7 +135,7 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
           </button>
         </div>
         <p>
-          Create a graph for the EU total and any Member State. Choose one combined chart or one chart per selection,
+          Create a graph for the EU total and any country. Choose one combined chart or one chart per selection,
           then download it as an image or CSV. The link in your address bar always reproduces the current chart.
         </p>
 
@@ -114,17 +147,16 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
               {EU_LABEL} <span className="muted">(EU27)</span>
             </label>
             <div className="builder__quick">
-              <button type="button" className="button button--ghost button--small" onClick={() => setGeos([...state.geos.filter((g) => g === EU), ...allCountries])}>All countries</button>
+              <button type="button" className="button button--ghost button--small" onClick={() => setGeos([...state.geos.filter((g) => g === EU), ...[...eu, ...other].map((c) => c.geo)])}>All countries</button>
               <button type="button" className="button button--ghost button--small" onClick={() => setGeos(state.geos.filter((g) => g === EU))}>Clear countries</button>
             </div>
-            <div className="check-grid">
-              {countries.map((c) => (
-                <label key={c.geo} className="check">
-                  <input type="checkbox" checked={state.geos.includes(c.geo)} onChange={() => toggle(c.geo)} />
-                  {c.name}
-                </label>
-              ))}
-            </div>
+            {checkboxes(eu)}
+            {other.length > 0 && (
+              <div role="group" aria-labelledby="non-eu-label">
+                <p id="non-eu-label" className="builder__group">Not EU Member States</p>
+                {checkboxes(other)}
+              </div>
+            )}
           </fieldset>
 
           <div className="builder__options">
@@ -177,7 +209,9 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
         </div>
       </section>
 
-      {series.length === 0 ? (
+      {leftOut.length > 0 && series.length === 0 ? (
+        <section className="panel">{noBreakdowns}</section>
+      ) : series.length === 0 ? (
         <section className="panel"><p className="state state--empty">Select the EU total or at least one country to create a chart.</p></section>
       ) : (
         <>
@@ -200,6 +234,11 @@ export function ChartBuilder({ data, query }: { data: Dataset; query: string }) 
               <button type="button" className="linklike" onClick={() => update({ measure: 'rate' })}>per million inhabitants</button> or{' '}
               <button type="button" className="linklike" onClick={() => update({ layout: 'separate' })}>one chart each</button>
             </Notice>
+          )}
+          {leftOut.length > 0 && <Notice>{noBreakdowns}</Notice>}
+          <SmallNumbersInChart names={small.map((c) => c.name)} />
+          {noIndex.length > 0 && (
+            <Notice>No index for {noIndex.join(', ')}: there is no {INDEX_BASE} figure above 0 to compare with.</Notice>
           )}
           {layout === 'combined' ? (
             <section className="panel">

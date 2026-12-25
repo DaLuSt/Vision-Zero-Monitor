@@ -11,6 +11,8 @@ from typing import Any, Callable, Iterator
 
 STATUS = "final, provisional, estimated, missing or unknown (the source marked nothing); see docs/METHODOLOGY.md."
 GEO = "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+GEO_ALL = GEO + " IS, LI, NO and CH are not EU Member States."
+EU_MEMBER = "true for EU Member States, false for Iceland, Liechtenstein, Norway and Switzerland, empty for the EU total."
 LIST = "several values are separated by |"
 
 
@@ -25,12 +27,19 @@ class Table:
     sources: tuple[str, ...]
 
 
+def _eu_member(d: dict) -> dict[str, bool]:
+    """By country code. The EU total is not a country, so it has no entry."""
+    return {c["geo"]: c["eu_member"] for c in d["countries"]["countries"]}
+
+
 def _observations(d: dict) -> Iterator[dict]:
-    yield from d["observations"]["observations"]
+    eu_member = _eu_member(d)
+    for o in d["observations"]["observations"]:
+        yield {**o, "eu_member": eu_member.get(o["geo"])}
 
 
 def _breakdowns(d: dict) -> Iterator[dict]:
-    doc = d["breakdowns"]
+    doc, eu_member = d["breakdowns"], _eu_member(d)
     dims = {x["id"]: x for x in doc["dimensions"]}
     for s in doc["series"]:
         dim = dims[s["dimension"]]
@@ -40,7 +49,7 @@ def _breakdowns(d: dict) -> Iterator[dict]:
                 "geo": s["geo"], "dimension": s["dimension"], "category": s["category"], "category_label": label,
                 "period": period, "value": s["values"][i], "unit": dim["unit"], "status": s["statuses"][i],
                 "eu_members_reporting": dim["eu_members_reporting"][i] if s["geo"] == "EU27_2020" else None,
-                "source_id": dim["source_id"],
+                "source_id": dim["source_id"], "eu_member": eu_member.get(s["geo"]),
             }
 
 
@@ -90,7 +99,7 @@ def _proposals(d: dict) -> Iterator[dict]:
 TABLES: list[Table] = [
     Table("observations", "Road deaths, rates and population",
           "One row per country or EU total, indicator and year.",
-          [("geo", "string", GEO),
+          [("geo", "string", GEO_ALL),
            ("geo_name", "string", "Name of the country or EU total."),
            ("indicator", "string", "road_fatalities, population_average or road_fatalities_per_million; defined in indicators.json."),
            ("period", "year", "Reference year."),
@@ -103,11 +112,12 @@ TABLES: list[Table] = [
            ("source_id", "string", "Source dataset, described in metadata.json; derived: means calculated by this project."),
            ("source_url", "string", "Page of the source, or of the calculation method."),
            ("source_published_at", "datetime", "When the source last updated the dataset (UTC)."),
-           ("retrieved_at", "datetime", "When this project retrieved it (UTC).")],
+           ("retrieved_at", "datetime", "When this project retrieved it (UTC)."),
+           ("eu_member", "boolean", EU_MEMBER)],
           _observations, ["geo", "indicator", "period"], ("eurostat",)),
     Table("breakdowns", "Road deaths by category",
           "One row per country or EU total, breakdown, category and year: road user, vehicle, age, sex and type of road.",
-          [("geo", "string", GEO),
+          [("geo", "string", GEO_ALL),
            ("dimension", "string", "Breakdown: road_user, vehicle, age, sex or road_type."),
            ("category", "string", "Category code; its Eurostat categories are listed in breakdowns.json."),
            ("category_label", "string", "Name of the category."),
@@ -116,7 +126,8 @@ TABLES: list[Table] = [
            ("unit", "string", "Always persons."),
            ("status", "string", STATUS),
            ("eu_members_reporting", "integer", "EU rows only: Member States with a complete breakdown that year. EU values are comparable only at 27."),
-           ("source_id", "string", "Source dataset, described in metadata.json.")],
+           ("source_id", "string", "Source dataset, described in metadata.json."),
+           ("eu_member", "boolean", EU_MEMBER)],
           _breakdowns, ["geo", "dimension", "category", "period"], ("eurostat",)),
     Table("preliminary", "Preliminary road deaths",
           "Provisional figures the European Commission published before Eurostat. A separate series: do not mix with observations.csv.",

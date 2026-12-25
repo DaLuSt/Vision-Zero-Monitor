@@ -1,5 +1,6 @@
 import type { Dataset, Status } from '../../types/data';
 import { fmtInt, STATUS_DESCRIPTION, STATUS_LABEL } from '../../lib/format';
+import { SMALL_COUNT } from '../../lib/country';
 import { DOCS_URL } from '../../lib/site';
 import { StatusBadge } from '../../components/StatusBadge';
 
@@ -77,6 +78,21 @@ export function Methodology({ data }: { data: Dataset }) {
         EU breakdowns are shown only for years in which all 27 Member States reported them (from 2016; for type of
         road from 2020). Full mapping in the{' '}
         <a href={`${DOCS_URL}/METHODOLOGY.md#breakdowns`}>methodology document</a>.
+      </p>
+
+      <h3 id="outside-eu">Countries outside the EU</h3>
+      <p>
+        Iceland, Liechtenstein, Norway and Switzerland are not EU Member States. Their figures come from the same
+        Eurostat datasets. They are never part of the EU total, the EU ranking, the count of reporting Member States or
+        the 2030 benchmark.
+      </p>
+
+      <h3 id="small-numbers">Small numbers</h3>
+      <p>
+        When a country had fewer than {SMALL_COUNT} road deaths in its latest year, this site shows a caution. One or two crashes
+        can then change the rate a lot. The limit of {SMALL_COUNT} is our own choice. In the figures of December 2026,
+        Eurostat recorded all road deaths in Liechtenstein as “unknown” by road user, vehicle, age, sex and type of road.
+        This site shows no breakdown for a country as long as that is the case.
       </p>
 
       <h3>Missing data and revisions</h3>

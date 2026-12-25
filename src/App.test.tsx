@@ -4,7 +4,7 @@ import App from './App';
 import { headline } from './features/overview/KpiCards';
 import { loadDataset } from './lib/data';
 import { computeEuKpis } from './lib/indicators';
-import { makeDataset } from './test/fixtures';
+import { makeDataset, makeDatasetWithNonEu } from './test/fixtures';
 import type { Dataset } from './types/data';
 
 function renderAt(hash: string, data: Dataset | Error = makeDataset()) {
@@ -145,6 +145,28 @@ describe('App', () => {
     expect(names()[0]).toBe('Malta'); // +20% largest, descending first
   });
 
+  it('has no group headings when every country is a Member State', async () => {
+    renderAt('#/countries');
+    await screen.findByRole('table');
+    expect(screen.queryByRole('rowheader', { name: /EU Member States/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/sorted separately/)).not.toBeInTheDocument();
+  });
+
+  it('lists countries outside the EU in a group of their own, sorted separately, and marks small numbers', async () => {
+    const user = userEvent.setup();
+    renderAt('#/countries', makeDatasetWithNonEu());
+    const table = await screen.findByRole('table', { name: 'Road deaths by country, sorted by Per million inhabitants (descending) within each group' });
+    const names = () => within(table).getAllByRole('rowheader').map((c) => c.textContent);
+    // Liechtenstein has the highest rate of all and Norway the lowest; neither moves into the EU group.
+    expect(names()).toEqual(['EU Member States', 'Belgium', 'Netherlands', 'Malta', 'Not EU Member States', 'Liechtenstein', 'Norway']);
+    await user.click(within(table).getByRole('button', { name: /^Per million/ }));
+    expect(names()).toEqual(['EU Member States', 'Netherlands', 'Belgium', 'Malta', 'Not EU Member States', 'Norway', 'Liechtenstein']);
+    expect(screen.getByText(/sorted separately/)).toBeInTheDocument();
+    expect(screen.getByText(/^† Small numbers: fewer than 50 deaths/)).toBeInTheDocument();
+    const marked = within(table).getAllByText('(small numbers)').map((s) => within(s.closest('tr')!).getByRole('rowheader').textContent);
+    expect(marked).toEqual(['Malta', 'Liechtenstein']);
+  });
+
   it('warns about mixed reference years and missing countries', async () => {
     renderAt('#/countries');
     expect(await screen.findByText(/different reference years \(2022, 2023\)/)).toBeInTheDocument();
@@ -156,14 +178,14 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Netherlands', level: 2 })).toBeInTheDocument();
     expect(screen.getByRole('figure', { name: 'Road deaths, Netherlands' })).toBeInTheDocument();
     expect(screen.getByText(/gaps in 2020, 2021/)).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText('Member State'), 'BE');
+    await user.selectOptions(screen.getByLabelText('Country'), 'BE');
     expect(window.location.hash).toBe('#/countries/BE');
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Belgium', level: 2 })).toBeInTheDocument());
   });
 
   it('handles an unknown country code', async () => {
     renderAt('#/countries/XX');
-    expect(await screen.findByText(/not an EU Member State code/)).toBeInTheDocument();
+    expect(await screen.findByText(/“XX” is not a country code used on this site/)).toBeInTheDocument();
   });
 
   it('filters the data explorer and exports the filtered rows as CSV', async () => {

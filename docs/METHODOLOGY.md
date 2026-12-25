@@ -97,6 +97,32 @@ benchmark_path[y]   = baseline + (y - 2019)/(2030 - 2019) * (target_2030 - basel
   different, error if it looks double-counted).
 * Status of a comparison = most cautious status of the two observations compared.
 
+## Countries outside the EU
+
+Iceland, Liechtenstein, Norway and Switzerland are not EU Member States
+(`eu_member: false` in `countries.json`). Their figures come from the same Eurostat datasets
+and follow the same rules for rates, statuses, missing values and breakdowns.
+
+| | Applied to these four countries? |
+| --- | --- |
+| Road deaths, rates, breakdowns, change on the year before, change since 2019 | Yes. The change since 2019 is only a comparison of two years, not a target |
+| EU total (`EU27_2020`) | No. It is Eurostat's own total of the 27 Member States |
+| Rank and lowest or highest rate among countries | No. These are for the 27 Member States |
+| Coverage of the latest year (27 of 27) and `eu_members_reporting` | No |
+| EU 2030 benchmark, EU commitments and EU deadlines | Not shown on their pages |
+| Preliminary figures of the Commission | No. These are for the EU-27 only |
+
+Iceland, Liechtenstein and Norway are in the European Economic Area, so some EU law on road
+safety can also apply there. This site does not show which acts.
+
+## Small numbers
+
+The site shows a caution for every country, in or outside the EU, that had **fewer than 50 road
+deaths** in its latest year. With so few deaths, one or two crashes can change the rate, the
+shares and the percentages a lot. At 50 deaths a year, chance alone changes the number by about
+14 % (1 ÷ √50); with fewer deaths this is more. The limit of 50 is our own choice, not a rule
+of Eurostat. The figures themselves are not changed or hidden.
+
 ## Breakdowns
 
 `public/data/breakdowns.json` splits road deaths five ways. Each split adds up to the total.
@@ -142,6 +168,12 @@ Rules:
   from 2020, because Malta did not report it for 2019); earlier EU aggregates
   count non-reporting countries' deaths as unknown and are not comparable.
   Published values remain in the file and in CSV exports, with the coverage column.
+  `eu_members_reporting` counts the EU-27 only, not Iceland, Liechtenstein, Norway or Switzerland.
+* **Liechtenstein:** in the data of December 2026, Eurostat records all its road deaths as unknown
+  in every split and gives no value for the other categories. These cells are `null` / `missing`,
+  never 0, because the category of the deaths is not known. The site shows no breakdown for a
+  country as long as that is the case.
+* A year with 0 deaths has no breakdown to show, also when every category has the value 0.
 * A warning is shown when more than 10 % of a country's deaths are "unknown"/"other and unknown"
   (in every dimension; for age, sex and type of road the EU unknown share is below 1 % from 2016).
 * Rates per million for a category use the same average population and rounding as the
@@ -151,7 +183,7 @@ Rules:
 
 ## Charts
 
-The chart builder (`#/charts`) plots the EU total and any Member States, for all road deaths
+The chart builder (`#/charts`) plots the EU total and any country, for all road deaths
 or one breakdown category (e.g. cyclists), with three measures:
 
 * **Deaths**: `road_fatalities` as published.
@@ -187,7 +219,8 @@ values may change when final data are published.
 * Missing = `null`, never `0`. No interpolation, no carry-forward.
 * Charts break the line at gaps (`connectNulls=false`); tables say “Not available”.
 * Coverage of the latest year (Member States with data) is reported in
-  `metadata.json → coverage` and on the dashboard.
+  `metadata.json → coverage` and on the dashboard. It counts the EU-27 only. A gap for
+  Iceland, Liechtenstein, Norway or Switzerland gives a validation warning.
 
 ## Revisions
 
@@ -195,7 +228,11 @@ Official data are revised. Each run compares new values with the previously
 published dataset (`metadata.json → revisions`):
 
 * revisions of road deaths > 5 % → warning;
-* fewer non-null observations by > 10 % → **error** (not published);
+* fewer non-null values by > 10 % for the EU total and the Member States together →
+  **error** (not published);
+* fewer non-null values by > 50 % for Iceland, Liechtenstein, Norway and Switzerland together →
+  **error**. This group has its own rule, so that it cannot hide a loss of Member States, and a
+  gap in one small country does not stop the update. Both rules also apply to the breakdowns;
 * latest EU reference year moves backwards → **error**;
 * removed values → warning.
 

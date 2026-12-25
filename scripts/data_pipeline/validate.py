@@ -117,6 +117,10 @@ def check_observations(observations: list[dict], source_ids: set[str]) -> list[d
         missing = [g for g in config.MEMBER_STATES if by_key.get((g, "road_fatalities", latest), {}).get("value") is None]
         if missing:
             issues.append(issue("warning", "coverage", f"{latest}: no road fatality data for {', '.join(missing)}"))
+        others = [g for g in config.NON_EU_COUNTRIES if by_key.get((g, "road_fatalities", latest), {}).get("value") is None]
+        if others:
+            issues.append(issue("warning", "coverage", f"{latest}: no road fatality data for {', '.join(others)} "
+                                                       "(not EU Member States)"))
 
     for t in config.TARGETS:
         base = by_key.get((t["geo"], t["indicator"], t["baseline_period"]), {})
@@ -160,6 +164,21 @@ def cross_check(observations: list[dict], cross: dict) -> list[dict]:
     return issues
 
 
+def coverage_drops(what: str, old: Counter, new: Counter) -> list[dict]:
+    """Errors for a collapse in the number of non-null values per geo, counted separately for the EU
+    (total and Member States) and the other countries, so that one group cannot hide a loss in the other."""
+    issues = []
+    for group, geos, limit in (
+        ("the EU total and Member States", [config.EU_AGGREGATE, *config.MEMBER_STATES], config.COVERAGE_DROP_FAIL_FRACTION),
+        ("countries that are not EU Member States", list(config.NON_EU_COUNTRIES), config.NON_EU_COVERAGE_DROP_FAIL_FRACTION),
+    ):
+        before, after = sum(old[g] for g in geos), sum(new[g] for g in geos)
+        if before and (before - after) / before > limit:
+            issues.append(issue("error", "coverage_drop",
+                                f"{what} for {group} dropped from {before} to {after}; refusing to publish"))
+    return issues
+
+
 def compare_with_previous(new: list[dict], previous: list[dict] | None, previous_generated_at: str | None) -> tuple[dict, list[dict]]:
     """Detect revisions and coverage drops relative to the last valid dataset."""
     summary = {"compared_with": previous_generated_at, "changed": 0, "added": 0, "removed": 0, "examples": []}
@@ -191,12 +210,10 @@ def compare_with_previous(new: list[dict], previous: list[dict] | None, previous
         issues.append(issue("warning", "large_revision",
                             f"{len(big_revisions)} road fatality value(s) revised by more than "
                             f"{config.REVISION_WARN_FRACTION:.0%}; review: {'; '.join(big_revisions[:10])}"))
-    old_nonnull = sum(1 for v in old.values() if v is not None)
-    new_nonnull = sum(1 for v in cur.values() if v is not None)
-    if old_nonnull and (old_nonnull - new_nonnull) / old_nonnull > config.COVERAGE_DROP_FAIL_FRACTION:
-        issues.append(issue("error", "coverage_drop",
-                            f"Non-null observations dropped from {old_nonnull} to {new_nonnull}; refusing to publish"))
-    elif summary["removed"]:
+    drops = coverage_drops("Non-null observations", Counter(k[0] for k, v in old.items() if v is not None),
+                           Counter(k[0] for k, v in cur.items() if v is not None))
+    issues += drops
+    if summary["removed"] and not drops:
         issues.append(issue("warning", "removed", f"{summary['removed']} previously available value(s) are no longer published"))
 
     def latest(obs):
@@ -285,9 +302,7 @@ def check_breakdowns(doc: dict, observations: list[dict], previous: dict | None 
                                 f"{len(off)} case(s), e.g. {', '.join(off[:5])}; review the vehicle mapping"))
 
     if previous and previous.get("series"):
-        old = sum(v is not None for s in previous["series"] for v in s.get("values", []))
-        new = sum(v is not None for s in doc["series"] for v in s["values"])
-        if old and (old - new) / old > config.COVERAGE_DROP_FAIL_FRACTION:
-            issues.append(issue("error", "coverage_drop",
-                                f"breakdowns: non-null values dropped from {old} to {new}; refusing to publish"))
+        old = Counter(s["geo"] for s in previous["series"] for v in s.get("values", []) if v is not None)
+        new = Counter(s["geo"] for s in doc["series"] for v in s["values"] if v is not None)
+        issues += coverage_drops("breakdowns: non-null values", old, new)
     return issues

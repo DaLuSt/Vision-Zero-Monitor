@@ -33,7 +33,7 @@
     "@type": "dct:LinguisticSystem"
   },
   "dct:modified": {
-    "@value": "2026-12-24T20:01:55Z",
+    "@value": "2026-12-24T20:27:28Z",
     "@type": "xsd:dateTime"
   },
   "foaf:homepage": {
@@ -54,11 +54,11 @@
       "@type": "dcat:Dataset",
       "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-statistics",
       "dct:title": {
-        "@value": "Road deaths in the EU and its Member States",
+        "@value": "Road deaths in the EU and EFTA countries",
         "@language": "en"
       },
       "dct:description": {
-        "@value": "Official annual road deaths since 1999 for the EU-27 and every Member State, rates per million inhabitants, and breakdowns by road user, vehicle, age, sex and type of road. Compiled from Eurostat, with the source, status and retrieval date of the figures. Missing values are left empty, never estimated.",
+        "@value": "Official annual road deaths since 1999 for the EU-27, every Member State and four countries that are not EU Member States (Iceland, Liechtenstein, Norway and Switzerland), rates per million inhabitants, and breakdowns by road user, vehicle, age, sex and type of road. Compiled from Eurostat, with the source, status and retrieval date of the figures. Missing values are left empty, never estimated.",
         "@language": "en"
       },
       "dct:publisher": {
@@ -120,16 +120,34 @@
         "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
         "@type": "dct:RightsStatement"
       },
-      "dct:spatial": {
-        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
-        "@type": "dct:Location"
-      },
+      "dct:spatial": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/ISL",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/LIE",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/NOR",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/CHE",
+          "@type": "dct:Location"
+        }
+      ],
       "dct:issued": {
         "@value": "2026-10-17",
         "@type": "xsd:date"
       },
       "dct:modified": {
-        "@value": "2026-11-09T15:16:56Z",
+        "@value": "2026-12-24T20:27:19Z",
         "@type": "xsd:dateTime"
       },
       "dcat:landingPage": {
@@ -183,7 +201,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-11-09T15:16:56Z",
+            "@value": "2026-12-24T20:27:19Z",
             "@type": "xsd:dateTime"
           }
         },
@@ -219,7 +237,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-11-09T15:16:56Z",
+            "@value": "2026-12-24T20:27:19Z",
             "@type": "xsd:dateTime"
           }
         },
@@ -255,7 +273,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-11-09T15:16:56Z",
+            "@value": "2026-12-24T20:27:19Z",
             "@type": "xsd:dateTime"
           }
         },
@@ -291,7 +309,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-11-09T15:16:56Z",
+            "@value": "2026-12-24T20:27:19Z",
             "@type": "xsd:dateTime"
           }
         }
@@ -578,7 +596,7 @@
         "@type": "xsd:date"
       },
       "dct:modified": {
-        "@value": "2026-12-23T18:30:37Z",
+        "@value": "2026-12-24T20:27:28Z",
         "@type": "xsd:dateTime"
       },
       "dcat:landingPage": {
@@ -618,7 +636,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-23T18:30:37Z",
+            "@value": "2026-12-24T20:27:28Z",
             "@type": "xsd:dateTime"
           },
           "dct:rights": {
@@ -661,7 +679,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-23T18:30:37Z",
+            "@value": "2026-12-24T20:27:28Z",
             "@type": "xsd:dateTime"
           },
           "dct:rights": {

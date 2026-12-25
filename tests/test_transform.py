@@ -130,7 +130,8 @@ def test_targets_and_latest(raw_sources):
     assert eu["change_from_baseline_percent"] == pytest.approx((19933 - 22757) / 22757 * 100)
     assert eu["progress_towards_target_fraction"] == pytest.approx((22757 - 19933) / (22757 - 11378.5))
     assert latest["coverage"]["member_states_reporting"] == 27
-    assert len(latest["countries"]) == 27
+    assert len(latest["countries"]) == 31
+    assert sum(c["eu_member"] for c in latest["countries"]) == 27
 
 
 def test_pct_change_handles_missing():

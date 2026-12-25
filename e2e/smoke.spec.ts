@@ -16,7 +16,7 @@ test('overview renders real data without console errors or horizontal overflow',
 test('navigation to countries and a country detail works', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Countries', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Member State comparison' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Country comparison' })).toBeVisible();
   await page.getByRole('link', { name: 'Netherlands' }).click();
   await expect(page.getByRole('heading', { name: 'Netherlands', level: 2, exact: true })).toBeVisible();
   await expect(page.getByText(/road deaths per million inhabitants, against .* for the EU as a whole/)).toBeVisible();
@@ -25,6 +25,22 @@ test('navigation to countries and a country detail works', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Upcoming EU transposition deadlines' }).getByRole('listitem').first()).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+// Live data: check only what does not depend on Eurostat's figures for one country.
+test('a country outside the EU has figures but no EU ranking, commitments or deadlines', async ({ page }) => {
+  await page.goto('/#/countries');
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await expect(page.getByRole('rowheader', { name: 'Not EU Member States' })).toBeVisible();
+  expect(await overflow()).toBeLessThanOrEqual(0);
+  await page.getByRole('link', { name: 'Norway' }).click();
+  await expect(page.getByRole('heading', { name: 'Norway', level: 2, exact: true })).toBeVisible();
+  await expect(page.getByText('Norway is not an EU Member State.')).toBeVisible();
+  await expect(page.getByRole('figure', { name: 'Road deaths, Norway' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Data availability and sources' })).toBeVisible();
+  await expect(page.getByRole('region', { name: /^Commitments covering|^Upcoming EU transposition deadlines/ })).toHaveCount(0);
+  await expect(page.getByText(/of the \d+ Member States|50% reduction/)).toHaveCount(0);
+  expect(await overflow()).toBeLessThanOrEqual(0);
 });
 
 test('chart builder plots a comparison and exports a PNG', async ({ page }) => {

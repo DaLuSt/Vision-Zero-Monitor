@@ -1,8 +1,8 @@
 {
- "schema_version": "1.2.0",
- "last_attempt_at": "2026-11-09T15:16:56Z",
+ "schema_version": "1.3.0",
+ "last_attempt_at": "2026-12-24T20:27:19Z",
  "last_outcome": "success",
- "last_success_at": "2026-11-09T15:16:56Z",
- "message": "Data updated. Latest EU reference period 2024; 0 changed, 0 added, 0 removed value(s); 2 validation warning(s).",
- "run_url": "https://github.com/DaLuSt/Vision-Zero-Monitor/actions/runs/42643046350"
+ "last_success_at": "2026-12-24T20:27:19Z",
+ "message": "Data updated. Latest EU reference period 2024; 0 changed, 312 added, 0 removed value(s); 2 validation warning(s).",
+ "run_url": null
 }

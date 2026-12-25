@@ -60,11 +60,11 @@ def check(curated: dict, observations: dict, countries: dict, today: str) -> lis
     issues = validate_schema("preliminary_curated", curated)
     if issues:
         return issues
-    known = {c["geo"] for c in countries.get("countries", [])} | {EU}
+    known = {c["geo"] for c in countries.get("countries", []) if c["eu_member"]} | {EU}
     values = curated["values"]
     for g in sorted(set(values) | set(curated["validated_in_care"]) | set(curated["notes"])):
         if g not in known:
-            issues.append(issue("error", "geo", f"{g} is not a country on this site"))
+            issues.append(issue("error", "geo", f"{g} is not an EU Member State on this site"))
     if EU not in values:
         issues.append(issue("error", "geo", "no EU-27 total"))
     if curated["reviewed_at"] > today:
@@ -147,7 +147,7 @@ def table_values(page: str, countries: dict) -> dict[str, int]:
     tables = re.findall(r"(?is)<table.*?</table>", page)
     if not tables:
         raise PreliminaryFailed("no table on the source page")
-    by_name = {c["name"]: c["geo"] for c in countries["countries"]} | {"EU-27": EU}
+    by_name = {c["name"]: c["geo"] for c in countries["countries"] if c["eu_member"]} | {"EU-27": EU}
     out: dict[str, int] = {}
     for row in re.findall(r"(?is)<tr.*?</tr>", tables[0]):
         cells = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()

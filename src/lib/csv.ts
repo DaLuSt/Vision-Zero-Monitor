@@ -1,8 +1,11 @@
-import type { Observation } from '../types/data';
+import type { Country, Observation } from '../types/data';
+import { euMember } from './country';
 
-export const CSV_COLUMNS: (keyof Observation & string)[] = [
+type CsvRow = Observation & { eu_member: boolean | null };
+
+export const CSV_COLUMNS: (keyof CsvRow & string)[] = [
   'geo', 'geo_name', 'period', 'indicator', 'value', 'unit', 'status', 'source_flag',
-  'source_id', 'source_url', 'source_published_at', 'retrieved_at',
+  'source_id', 'source_url', 'source_published_at', 'retrieved_at', 'eu_member',
 ];
 
 function cell(v: unknown): string {
@@ -19,6 +22,6 @@ export function csvText<T extends object>(columns: (keyof T & string)[], rows: T
   return `${lines.join('\r\n')}\r\n`;
 }
 
-export function toCsv(rows: Observation[]): string {
-  return csvText(CSV_COLUMNS, rows);
+export function toCsv(rows: Observation[], countries: Country[]): string {
+  return csvText<CsvRow>(CSV_COLUMNS, rows.map((o) => ({ ...o, eu_member: euMember(countries, o.geo) })));
 }

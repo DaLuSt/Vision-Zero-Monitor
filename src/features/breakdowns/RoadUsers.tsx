@@ -2,17 +2,20 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, LabelList, Rectangle, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { BarShapeProps } from 'recharts';
 import type { BreakdownDimension, Breakdowns, Dataset } from '../../types/data';
-import { EU } from '../../lib/indicators';
-import { inSentence } from '../../lib/country';
+import { EU, latestPoint, series } from '../../lib/indicators';
+import { chartName, inSentence } from '../../lib/country';
 import {
-  barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, latestCompletePeriod, sharePoints,
+  barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, hasBreakdown, latestCompletePeriod, sharePoints,
   UNSPECIFIED_CATEGORIES, type CategoryRow,
 } from '../../lib/breakdowns';
 import { measureSeries, type Measure } from '../../lib/chartData';
 import { fmtInt, fmtPct, fmtRate } from '../../lib/format';
 import { downloadChartPng, downloadText, slug } from '../../lib/exportChart';
 import { StatusBadge } from '../../components/StatusBadge';
+import { CountryOptions } from '../../components/CountryOptions';
+import { SmallNumbers } from '../../components/SmallNumbers';
 import { EmptyState, Notice } from '../../components/States';
+import { NoBreakdown } from './NoBreakdown';
 import { MultiSeriesChart, sourceLine, type ChartSeries } from '../charts/MultiSeriesChart';
 import { scrollArea } from '../../lib/scrollArea';
 
@@ -61,7 +64,7 @@ function CategoryBars({ rows, title, subtitle, source, ordinal = false }: {
         <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 640, height }}>
           <BarChart data={data} layout="vertical" margin={{ top: 4, right: 112, bottom: 4, left: 4 }} barCategoryGap={8} accessibilityLayer>
             <CartesianGrid stroke="var(--grid)" horizontal={false} />
-            <XAxis type="number" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
+            <XAxis type="number" allowDecimals={false} tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'var(--axis)' }} tickFormatter={(v: number) => fmtInt(v)} />
             <YAxis type="category" dataKey="label" width={150} tickLine={false} axisLine={false}
               tick={{ fill: 'var(--text)', fontSize: 12 }} />
@@ -85,6 +88,8 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
   const [showTrend, setShowTrend] = useState(false);
   const latest = latestCompletePeriod(bd, geo, dim);
   const place = geo === EU ? 'the EU' : inSentence(geoName);
+  const country = data.countries.find((c) => c.geo === geo);
+  const chartTitle = `Road deaths by ${dim.label.toLowerCase()}: ${country ? chartName(country) : geoName}`;
   const headingId = `dim-${dim.id}`;
 
   const firstYear = useMemo(() => {
@@ -125,7 +130,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
       <div className="panel__head">
         <h2 id={headingId}>By {dim.label.toLowerCase()}</h2>
         <button type="button" className="button button--ghost button--small"
-          onClick={() => downloadText(breakdownCsv(bd, geo, geoName, dim), `${slug(`road-deaths-by-${dim.label}-${geoName}`)}.csv`)}>
+          onClick={() => downloadText(breakdownCsv(bd, geo, geoName, dim, data.countries), `${slug(`road-deaths-by-${dim.label}-${geoName}`)}.csv`)}>
           CSV{' '}<span className="visually-hidden">of deaths by {dim.label.toLowerCase()} in {place}</span>
         </button>
       </div>
@@ -148,7 +153,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
       )}
 
       <div className="breakdown-grid">
-        <CategoryBars rows={rows} ordinal={dim.ordinal === true} title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
+        <CategoryBars rows={rows} ordinal={dim.ordinal === true} title={chartTitle}
           subtitle={`${latest} · ${fmtInt(total)} deaths`} source={source} />
         <div {...scrollArea(`Road deaths by ${dim.label.toLowerCase()}, ${geoName}`)}>
           <table className="data-table">
@@ -197,7 +202,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
             </div>
           </div>
           <MultiSeriesChart
-            title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
+            title={chartTitle}
             subtitle={`${measure === 'share' ? 'Share of road deaths (%)' : measure === 'index' ? 'Index 2019 = 100' : 'Road deaths'}, ${firstYear}–${lastPeriod}`}
             source={source} series={trendSeries} measure={measure} from={firstYear} to={lastPeriod}
           />
@@ -209,10 +214,11 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
 
 export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
   const bd = data.breakdowns ?? null;
-  const countries = useMemo(() => [...data.countries].sort((a, b) => a.name.localeCompare(b.name)), [data]);
   const initial = new URLSearchParams(query).get('geo')?.toUpperCase() ?? EU;
-  const [geo, setGeo] = useState(initial === EU || countries.some((c) => c.geo === initial) ? initial : EU);
-  const geoName = geo === EU ? 'EU total' : countries.find((c) => c.geo === geo)?.name ?? geo;
+  const [geo, setGeo] = useState(initial === EU || data.countries.some((c) => c.geo === initial) ? initial : EU);
+  const country = data.countries.find((c) => c.geo === geo);
+  const geoName = geo === EU ? 'EU total' : country?.name ?? geo;
+  const available = bd != null && hasBreakdown(bd, geo);
 
   useEffect(() => {
     const hash = `#/road-users?geo=${geo}`;
@@ -227,7 +233,7 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
           <label className="field field--inline"><span>Geography</span>
             <select value={geo} onChange={(e) => setGeo(e.target.value)}>
               <option value={EU}>EU total</option>
-              {countries.map((c) => <option key={c.geo} value={c.geo}>{c.name}</option>)}
+              <CountryOptions countries={data.countries} />
             </select>
           </label>
         </div>
@@ -236,7 +242,9 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
           transport they were using, their age and sex, and the type of road where the crash happened. Each breakdown
           adds up to the total number of road deaths.
         </p>
-        {bd && (
+        {country && !country.eu_member && <p>{country.name} is not an EU Member State.</p>}
+        {country && <SmallNumbers name={country.name} latest={latestPoint(series(data.observations, geo, 'road_fatalities'))} />}
+        {bd && available && (
           <nav aria-label="Breakdowns" className="small">
             Jump to:{' '}
             {bd.dimensions.map((d, i) => (
@@ -252,14 +260,14 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
         <section className="panel"><EmptyState>Breakdowns could not be loaded. The other pages are not affected.</EmptyState></section>
       ) : (
         <>
-          {bd.dimensions.map((dim) => (
+          {available ? bd.dimensions.map((dim) => (
             <DimensionSection key={`${dim.id}-${geo}`} data={data} bd={bd} dim={dim} geo={geo} geoName={geoName} />
-          ))}
+          )) : <section className="panel"><NoBreakdown data={data} geo={geo} /></section>}
           <section className="panel prose" aria-labelledby="bd-notes">
             <h2 id="bd-notes">About these figures</h2>
             <ul>
               <li><strong>Drivers and riders</strong> include cyclists and motorcyclists, so road-user and mode-of-transport categories overlap by design: they are two ways of splitting the same total.</li>
-              <li><strong>Mode of transport</strong> groups Eurostat's 27 vehicle categories into 8. Eurostat's “Other” category contains people not using a vehicle; it matches pedestrian counts in 648 of 656 country-years and is shown as <strong>Pedestrians</strong>.</li>
+              <li><strong>Mode of transport</strong> groups Eurostat's 27 vehicle categories into 8. Eurostat's “Other” category contains people not using a vehicle; it matches pedestrian counts in 648 of 656 country-years for the EU and its Member States and is shown as <strong>Pedestrians</strong>.</li>
               <li><strong>Age</strong> uses Eurostat's six age bands. The bands are of different widths (3 to 25 years), so compare them over time or between countries rather than with each other.</li>
               <li><strong>Type of road</strong> follows Eurostat's definitions: urban roads are inside an urban area and rural roads outside it, both excluding motorways; motorways count as motorways wherever they are. Malta did not report this breakdown for 2019, so there is no EU figure by type of road for 2019.</li>
               <li>A year is shown only when every category has a value, so shares always add up to 100%.</li>

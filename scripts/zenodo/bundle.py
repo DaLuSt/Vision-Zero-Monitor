@@ -45,6 +45,16 @@ def _years(root: Path) -> tuple[int, int, list[int]]:
     return min(years), max(years), sorted(preliminary)
 
 
+def _geography(root: Path) -> str:
+    """Read from the release itself: an older one has only the EU-27."""
+    countries = json.loads((root / "public/data/countries.json").read_text(encoding="utf-8"))["countries"]
+    others = [c["name"] for c in countries if not c["eu_member"]]
+    if not others:
+        return "the EU-27 total and the 27 Member States"
+    return ("the EU-27 total, the 27 Member States and "
+            f"{len(others)} countries that are not EU Member States ({', '.join(others)})")
+
+
 def _package(root: Path, version: str) -> dict[str, Any]:
     """The column guide, with the version of this archive."""
     pkg = json.loads((root / "public/data/csv/datapackage.json").read_text(encoding="utf-8"))
@@ -82,7 +92,7 @@ Every statistic comes with its source and status; retrieval dates are in `json/m
 Missing values are empty (CSV) or `null` (JSON), never zero, and this project does not fill them in.
 Values that Eurostat itself estimated are marked `estimated`.
 
-- **Coverage:** the EU-27 total and the 27 Member States, {first}–{last}{extra}.
+- **Coverage:** {_geography(root)}, {first}–{last}{extra}.
 - **Statistics retrieved:** {meta['generated_at'][:10]}.
 - **Made with:** Vision Zero Monitor, https://doi.org/{software_doi}
 - **Website:** {SITE}
@@ -141,8 +151,8 @@ def record_metadata(root: Path, version: str, released: str, software_doi: str) 
         "upload_type": "dataset",
         "description": (
             "<p>EU road safety statistics, legislation and policy commitments, compiled from official sources only: "
-            "Eurostat, the European Commission, EUR-Lex and official policy documents. The files cover the EU-27 total "
-            f"and the 27 Member States from {first} to {last}{extra}.</p>"
+            "Eurostat, the European Commission, EUR-Lex and official policy documents. The files cover "
+            f"{_geography(root)} from {first} to {last}{extra}.</p>"
             "<p>The archive contains CSV tables with a machine-readable description of every column, the same data as "
             "JSON files with their schemas, the quotes from the policy documents, and the methodology. Every statistic "
             "comes with its source and status. Missing values stay empty and are not filled in.</p>"

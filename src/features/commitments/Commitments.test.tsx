@@ -98,7 +98,7 @@ describe('Commitments page', () => {
     expect(await screen.findByText('Set for the EU as it was in 2010.')).toBeInTheDocument();
     const global = screen.getByRole('region', { name: 'Global' });
     expect(within(global).getByRole('article', { name: 'Second Decade of Action for Road Safety' })).toHaveTextContent(
-      'A global goal; this dashboard covers the EU only.');
+      'A global goal; this site has no worldwide figures.');
   });
 
   it('draws the chart with a legend entry per target and a data table', async () => {

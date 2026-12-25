@@ -14,8 +14,8 @@ export function Footer() {
           EUR-Lex metadata from the Publications Office of the European Union, © European Union.
         </p>
         <p>
-          Currently published: official road-death statistics for the 27 EU Member States, a register of EU road safety
-          legislation, and policy commitments, with national strategies added country by country (<a href={`${REPO_URL}/blob/main/docs/SCOPE.md`}>scope and roadmap</a>).
+          Currently published: official road-death statistics for the 27 EU Member States and for Iceland,
+          Liechtenstein, Norway and Switzerland (not EU Member States), a register of EU road safety legislation, and policy commitments, with national strategies added country by country (<a href={`${REPO_URL}/blob/main/docs/SCOPE.md`}>scope and roadmap</a>).
         </p>
         <p>
           Vision Zero Monitor is an independent open-source project, not an official publication of the European Union.

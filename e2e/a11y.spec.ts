@@ -7,6 +7,7 @@ const PAGES = [
   ['overview', '/'],
   ['countries', '/#/countries'],
   ['country', '/#/countries/NL'],
+  ['country outside the EU', '/#/countries/NO'],
   ['road users', '/#/road-users?geo=NL'],
   ['chart builder', '/#/charts?geo=EU27_2020,NL&measure=rate'],
   ['data explorer', '/#/explorer'],

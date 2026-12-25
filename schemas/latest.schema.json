@@ -16,11 +16,12 @@
     "coverage": {"type": "object"},
     "countries": {
       "type": "array",
-      "maxItems": 27,
+      "maxItems": 31,
       "items": {
         "type": "object",
-        "required": ["geo", "iso2", "name", "period", "fatalities", "status", "rate_per_million"],
+        "required": ["geo", "iso2", "name", "eu_member", "period", "fatalities", "status", "rate_per_million"],
         "properties": {
+          "eu_member": {"type": "boolean"},
           "fatalities": {"type": ["integer", "null"], "minimum": 0},
           "rate_per_million": {"type": ["number", "null"], "minimum": 0}
         }

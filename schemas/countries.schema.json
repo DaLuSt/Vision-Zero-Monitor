@@ -9,8 +9,11 @@
     "schema_version": {"type": "string"},
     "countries": {
       "type": "array",
-      "minItems": 27,
-      "maxItems": 27,
+      "minItems": 31,
+      "maxItems": 31,
+      "contains": {"type": "object", "properties": {"eu_member": {"const": true}}, "required": ["eu_member"]},
+      "minContains": 27,
+      "maxContains": 27,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -19,7 +22,7 @@
           "geo": {"type": "string", "pattern": "^[A-Z]{2}$"},
           "iso2": {"type": "string", "pattern": "^[A-Z]{2}$"},
           "name": {"type": "string", "minLength": 1},
-          "eu_member": {"const": true}
+          "eu_member": {"type": "boolean"}
         }
       }
     }

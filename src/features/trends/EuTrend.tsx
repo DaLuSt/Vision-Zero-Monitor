@@ -50,7 +50,7 @@ export function EuTrend({ data }: { data: Dataset }) {
       <p className="small">
         <a href="#/road-users">Who dies on EU roads: pedestrians, cyclists, motorcyclists… →</a>
         {' · '}
-        <a href="#/charts">Build your own chart for the EU total and any Member State →</a>
+        <a href="#/charts">Build your own chart for the EU total and any country →</a>
       </p>
       {mode === 'rate' && (
         <p className="muted small">The 2030 benchmark is defined for the number of deaths, so it is shown only in the "Deaths" view.</p>

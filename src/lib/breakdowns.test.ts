@@ -2,7 +2,7 @@ import {
   barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, latestCompletePeriod, parseCategoryKey,
   perMillion, sharePoints,
 } from './breakdowns';
-import { makeBreakdowns, makeDataset } from '../test/fixtures';
+import { makeBreakdowns, makeDataset, makeDatasetWithNonEu } from '../test/fixtures';
 
 const bd = makeBreakdowns();
 const roadUser = bd.dimensions[0];
@@ -24,6 +24,15 @@ describe('breakdown helpers', () => {
     expect(latestCompletePeriod(bd, 'NL', vehicle)).toBe('2023');
     expect(latestCompletePeriod(bd, 'MT', vehicle)).toBe('2022');
     expect(latestCompletePeriod(bd, 'BE', vehicle)).toBeNull();
+  });
+
+  it('does not take a year with 0 deaths for the latest complete breakdown', () => {
+    const all = makeDatasetWithNonEu().breakdowns!;
+    expect(categoryPoints(all, 'LI', 'vehicle', 'CAR').map((p) => p.value)).toEqual([null, 0, null, null, 0, null]);
+    for (const dim of all.dimensions) {
+      expect(latestCompletePeriod(all, 'LI', dim)).toBeNull();
+      expect(latestCompletePeriod(all, 'NO', dim)).toBe('2023');
+    }
   });
 
   it('computes shares that add up to 100 % and leave incomplete years empty', () => {
@@ -58,10 +67,10 @@ describe('breakdown helpers', () => {
   });
 
   it('exports published values with EU coverage for transparency', () => {
-    const csv = breakdownCsv(bd, 'EU27_2020', 'EU total', roadUser).trim().split('\r\n');
-    expect(csv[0]).toBe('geo,geo_name,dimension,category,category_label,period,value,status,eu_members_reporting,source_id');
-    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2018,100,unknown,26,eurostat:tran_sf_roadus');
-    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2021,,missing,27,eurostat:tran_sf_roadus');
+    const csv = breakdownCsv(bd, 'EU27_2020', 'EU total', roadUser, makeDataset().countries).trim().split('\r\n');
+    expect(csv[0]).toBe('geo,geo_name,dimension,category,category_label,period,value,status,eu_members_reporting,source_id,eu_member');
+    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2018,100,unknown,26,eurostat:tran_sf_roadus,');
+    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2021,,missing,27,eurostat:tran_sf_roadus,');
   });
 
   it('keeps age bands in order for the bar chart and sorts other categories by size', () => {

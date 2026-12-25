@@ -112,6 +112,7 @@ export function benchmarkPath(target: Target | null): Map<string, number> {
 export interface CountryRow {
   geo: string;
   name: string;
+  euMember: boolean;
   period: string | null;
   fatalities: number | null;
   status: Status;
@@ -131,6 +132,7 @@ export function countryRows(obs: Observation[], countries: Country[], baselinePe
     return {
       geo: c.geo,
       name: c.name,
+      euMember: c.eu_member,
       period: latest?.period ?? null,
       fatalities: latest?.value ?? null,
       status: latest?.status ?? 'missing',

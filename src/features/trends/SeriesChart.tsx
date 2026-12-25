@@ -114,7 +114,7 @@ export function SeriesChart({ title, subject, points, unitLabel, format, baselin
             <XAxis dataKey="period" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'var(--axis)' }} minTickGap={16} />
             <YAxis tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false} axisLine={false}
-              tickFormatter={(v: number) => format(v)} width={64} domain={[0, 'auto']} />
+              allowDecimals={unitLabel !== 'deaths'} tickFormatter={(v: number) => format(v)} width={64} domain={[0, 'auto']} />
             <Tooltip content={<ChartTooltip format={format} unitLabel={unitLabel} />} cursor={{ stroke: 'var(--axis)' }} />
             {baselinePeriod && (
               <ReferenceLine x={baselinePeriod} stroke="var(--text-secondary)"

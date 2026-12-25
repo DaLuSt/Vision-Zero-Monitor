@@ -19,6 +19,7 @@ export function datasetDescription() {
   const periods = observations.map((o) => o.period).sort();
   const resources: Resource[] = read('public/data/csv/datapackage.json').resources;
   const sources: { publisher: string; title: string; url: string }[] = read('public/data/metadata.json').sources;
+  const countries: { name: string; eu_member: boolean }[] = read('public/data/countries.json').countries;
   const updated = ['observations', 'legislation', 'commitments', 'preliminary']
     .map((f): string => read(`public/data/${f}.json`).generated_at).sort().at(-1);
   const json = [
@@ -36,7 +37,7 @@ export function datasetDescription() {
     name: 'Vision Zero Monitor: EU road safety statistics, legislation and commitments',
     alternateName: 'Vision Zero Monitor',
     description:
-      'Official road death statistics for the European Union and its 27 Member States by year, with rates per million inhabitants and breakdowns by road user, vehicle, age, sex and type of road (Eurostat); a register of EU road safety legislation and proposals (EUR-Lex); and EU, global and national road safety targets. Every value has its source, status and retrieval date. Missing values are left empty, never estimated.',
+      'Official road death statistics for the European Union, its 27 Member States and four countries that are not EU Member States by year, with rates per million inhabitants and breakdowns by road user, vehicle, age, sex and type of road (Eurostat); a register of EU road safety legislation and proposals (EUR-Lex); and EU, global and national road safety targets. Every value has its source, status and retrieval date. Missing values are left empty, never estimated.',
     url: SITE,
     identifier: DOI,
     sameAs: DOI,
@@ -49,7 +50,8 @@ export function datasetDescription() {
     keywords: ['road safety', 'road deaths', 'traffic fatalities', 'Vision Zero', 'European Union', 'Eurostat', 'open data'],
     dateModified: updated,
     temporalCoverage: `${periods[0]}/${periods.at(-1)}`,
-    spatialCoverage: { '@type': 'Place', name: 'European Union' },
+    spatialCoverage: ['European Union', ...countries.filter((c) => !c.eu_member).map((c) => c.name)]
+      .map((name) => ({ '@type': 'Place', name })),
     variableMeasured: ['Road deaths', 'Road deaths per million inhabitants', 'Average population'],
     isBasedOn: [...new Set(sources.map((s) => s.url)), 'https://eur-lex.europa.eu/'],
     distribution: [

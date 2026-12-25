@@ -54,7 +54,7 @@
           {
             "name": "geo",
             "type": "string",
-            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries. IS, LI, NO and CH are not EU Member States."
           },
           {
             "name": "geo_name",
@@ -120,6 +120,11 @@
             "name": "retrieved_at",
             "type": "datetime",
             "description": "When this project retrieved it (UTC)."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "true for EU Member States, false for Iceland, Liechtenstein, Norway and Switzerland, empty for the EU total."
           }
         ],
         "missingValues": [
@@ -156,7 +161,7 @@
           {
             "name": "geo",
             "type": "string",
-            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries. IS, LI, NO and CH are not EU Member States."
           },
           {
             "name": "dimension",
@@ -202,6 +207,11 @@
             "name": "source_id",
             "type": "string",
             "description": "Source dataset, described in metadata.json."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "true for EU Member States, false for Iceland, Liechtenstein, Norway and Switzerland, empty for the EU total."
           }
         ],
         "missingValues": [

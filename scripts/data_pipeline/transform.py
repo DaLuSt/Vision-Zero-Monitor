@@ -327,7 +327,7 @@ def build_latest(observations: list[dict], targets: list[dict], generated_at: st
         }
 
     countries = []
-    for geo, (iso, name) in config.MEMBER_STATES.items():
+    for geo, (iso, name) in config.COUNTRIES.items():
         p = latest_period_with_data(observations, geo, "road_fatalities")
         deaths, status = val(geo, "road_fatalities", p) if p else (None, "missing")
         rate, rate_status = val(geo, "road_fatalities_per_million", p) if p else (None, "missing")
@@ -337,6 +337,7 @@ def build_latest(observations: list[dict], targets: list[dict], generated_at: st
             "geo": geo,
             "iso2": iso,
             "name": name,
+            "eu_member": geo in config.MEMBER_STATES,
             "period": p,
             "fatalities": deaths,
             "status": status,
@@ -360,7 +361,7 @@ def content_hash(observations: list[dict], sources: list[dict], breakdowns: dict
                  published_config: dict | None = None) -> str:
     """Hash of the substantive content, ignoring retrieval timestamps.
 
-    `published_config` (targets, indicator definitions, notices) is included so that a change in
+    `published_config` (targets, indicator definitions, notices, countries) is included so that a change in
     methodology text or targets is exported even when the source data are unchanged.
     """
     stable_obs = [{k: v for k, v in o.items() if k != "retrieved_at"} for o in observations]
