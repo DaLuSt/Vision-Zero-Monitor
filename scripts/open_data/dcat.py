@@ -40,12 +40,14 @@ DATASETS: list[dict[str, Any]] = [
                  "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table",
                  "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"],
      "spatial": ["EUR", "ISL", "LIE", "NOR", "CHE"]},
-    {"id": "preliminary", "issued": "2026-12-09", "from": "preliminary", "title": "Preliminary road deaths in the EU",
-     "description": "Provisional road deaths for the latest year, as published by the European Commission before Eurostat. "
+    {"id": "preliminary", "issued": "2026-12-09", "from": "preliminary", "title": "Preliminary road deaths in the EU and EFTA countries",
+     "description": "Provisional road deaths for the latest year in the EU, its Member States and four countries that are "
+                    "not EU Member States (Iceland, Liechtenstein, Norway and Switzerland), as published by the European Commission before Eurostat. "
                     "A separate series that should not be mixed with the official statistics.",
      "theme": "TRAN", "frequency": "ANNUAL", "type": "STATISTICAL",
      "keywords": ["road safety", "road deaths", "provisional"],
-     "json": ["preliminary"], "csv": ["preliminary"], "sources": []},
+     "json": ["preliminary"], "csv": ["preliminary"], "sources": [],
+     "spatial": ["EUR", "ISL", "LIE", "NOR", "CHE"]},
     {"id": "commitments", "issued": "2026-10-17", "from": "commitments", "title": "Road safety targets of the EU and its Member States",
      "description": "EU, global and national road safety commitments with quotes from the official documents, their targets, and "
                     "target values calculated from official road deaths. It does not judge whether a target will be met.",

@@ -54,10 +54,10 @@ def _breakdowns(d: dict) -> Iterator[dict]:
 
 
 def _preliminary(d: dict) -> Iterator[dict]:
-    doc = d["preliminary"]
+    doc, eu_member = d["preliminary"], _eu_member(d)
     for v in doc["values"]:
         yield {**v, "period": doc["period"], "status": doc["status"], "superseded": doc["superseded"],
-               "source_url": doc["source"]["url"]}
+               "source_url": doc["source"]["url"], "eu_member": eu_member.get(v["geo"])}
 
 
 def _targets(d: dict) -> Iterator[dict]:
@@ -131,7 +131,7 @@ TABLES: list[Table] = [
           _breakdowns, ["geo", "dimension", "category", "period"], ("eurostat",)),
     Table("preliminary", "Preliminary road deaths",
           "Provisional figures the European Commission published before Eurostat. A separate series: do not mix with observations.csv.",
-          [("geo", "string", GEO),
+          [("geo", "string", GEO_ALL),
            ("period", "year", "Reference year."),
            ("value", "integer", "Persons killed, as published by the Commission."),
            ("status", "string", "Always provisional."),
@@ -141,7 +141,8 @@ TABLES: list[Table] = [
            ("previous_value", "number", "Eurostat's official figure for the year before."),
            ("change_pct", "number", "Change on that figure in percent."),
            ("superseded", "boolean", "true once Eurostat has published the year; then use observations.csv."),
-           ("source_url", "string", "The Commission's announcement.")],
+           ("source_url", "string", "The Commission's announcement."),
+           ("eu_member", "boolean", EU_MEMBER)],
           _preliminary, ["geo", "period"], ("commission",)),
     Table("commitment_targets", "Targets in policy commitments",
           "One row per target, and per baseline where a target is measured from more than one. Quotes are only in commitments.json.",

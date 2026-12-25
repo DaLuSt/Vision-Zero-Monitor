@@ -14,7 +14,7 @@ assessed on **2026-12-24** (section 10); those responses are in `tests/fixtures/
 | Eurostat `tran_sf_roadve` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ from 2016 for all 27; IS, NO, CH earlier, LI none (§10) | Breakdown by mode of transport |
 | Eurostat `demo_gind` (AVG) | ✅ API | ✅ | Flags `p`, `e`, `b` | Annual (+ revisions) | ✅ incl. IS, LI, NO, CH | Denominator |
 | Eurostat `sdg_11_40` | ✅ API | ✅ | Counts unflagged; rates flagged | Annual | ✅ 2000→, incl. IS, LI, NO, CH | Cross-check only |
-| DG MOVE news page with next-year figures (e.g. 27 Oct 2026 for 2025) | ⚠️ HTML table (curated by hand) | ✅ | **Preliminary** (CARE where validated, national otherwise) | Twice a year (March preliminary, October “final”) | ✅ EU-27 + all 27 MS | **Preliminary series** (§5) |
+| DG MOVE news page with next-year figures (e.g. 27 Oct 2026 for 2025) | ⚠️ HTML table (curated by hand) | ✅ | **Preliminary** (CARE where validated, national otherwise) | Twice a year (March preliminary, October “final”) | ✅ EU-27 + all 27 MS, and IS, LI, NO, CH | **Preliminary series** (§5) |
 | ERSO "Data and analysis" `.xlsx` (`fatalities_per_pop_2010-24_public`) | ⚠️ manual download | ✅ | Final (CARE) | Annual | ✅ | Not used (duplicates CARE data in Eurostat) |
 | CARE database (raw) | ❌ restricted access | ✅ | — | — | — | Not used |
 | Eurostat `tran_sf_roadro` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ all 27 from 2016 (Malta missing 2019); IS, NO, CH see §10, LI none | Breakdown by type of road (§9) |
@@ -150,8 +150,11 @@ assessed on **2026-12-24** (section 10); those responses are in `tests/fixtures/
   values on 9 Dec 2026 (`tran_sf_roadus` updated 5 Nov 2026, latest year 2024).
   *Check:* for every country the table's “% change on 2024” equals the change from Eurostat's
   2024 figure, so both use the same 2024 base; the 27 national figures add up to 19 351.
-  The table also has rows for EFTA countries. This site does not use them: the preliminary
-  series is for the EU-27 only.
+  *Countries outside the EU (added 2026-12-25):* the table also has rows for Switzerland (214),
+  Iceland (10) and Norway (106), all validated in CARE, and the note below it says “In
+  Liechtenstein, there were 2 fatalities in 2025”. For the three countries in the table, the changes
+  on 2024 and 2019 match Eurostat's figures. They are not part of the EU total. The table's row for
+  Serbia is not used: the site has no other figures for it.
 
 **How they are used:** a separate `preliminary_fatalities` series (source id
 `ec:dgmove_preliminary_<year>`), curated in `data/curated/preliminary_fatalities.json`, with
@@ -160,7 +163,7 @@ and never merged into the Eurostat series. The site shows it as a labelled figur
 overview and country pages only, not in charts, rankings or target calculations. The weekly
 update marks it superseded once Eurostat publishes the year, and the site then stops showing
 it. `python -m scripts.preliminary.build --verify` compares every curated value with the
-source table.
+source table and the note below it.
 
 ## 6. Publications Office of the EU — Cellar SPARQL endpoint (legislation)
 

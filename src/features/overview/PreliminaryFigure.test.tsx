@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import type { Preliminary } from '../../types/data';
-import { makeDataset } from '../../test/fixtures';
+import { makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import { Sources } from '../about/Sources';
 import { PreliminaryFigure } from './PreliminaryFigure';
 
@@ -42,6 +42,24 @@ describe('Preliminary figure', () => {
     render(<PreliminaryFigure data={data} geo="DE" name="Germany" />);
     expect(screen.getByText(/From national sources; it can still change/)).toBeInTheDocument();
     expect(screen.queryByText(/compared with Eurostat/)).not.toBeInTheDocument();
+  });
+
+  it('shows a country outside the EU, without counting it as a Member State', () => {
+    const preliminary = makePreliminary();
+    preliminary.values.push({ geo: 'NO', value: 106, validated_in_care: true, note: null, previous_period: '2023', previous_value: 88, change_pct: 20.5 });
+    const data = { ...makeDatasetWithNonEu(), preliminary };
+    const { unmount } = render(<PreliminaryFigure data={data} geo="NO" name="Norway" />);
+    expect(screen.getByText(/road deaths in Norway in 2024/)).toHaveTextContent("+20.5% compared with Eurostat's 2023 figure (88)");
+    unmount();
+    render(<PreliminaryFigure data={data} geo="EU27_2020" name="the EU" />);
+    expect(screen.getByText(/validated in the EU CARE database for 1 Member State with/)).toBeInTheDocument();
+  });
+
+  it('is hidden for a country whose official figure for the year is already there', () => {
+    const data = makeDataset({ preliminary: makePreliminary() });
+    data.observations.push({ ...data.observations.find((o) => o.geo === 'NL' && o.indicator === 'road_fatalities')!, period: '2024', value: 41 });
+    const { container } = render(<PreliminaryFigure data={data} geo="NL" name="the Netherlands" />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('is listed on the sources page as a separate, provisional source', () => {

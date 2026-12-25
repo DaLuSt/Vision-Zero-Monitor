@@ -33,7 +33,7 @@
     "@type": "dct:LinguisticSystem"
   },
   "dct:modified": {
-    "@value": "2026-12-24T20:27:28Z",
+    "@value": "2026-12-25T12:05:25Z",
     "@type": "xsd:dateTime"
   },
   "foaf:homepage": {
@@ -339,11 +339,11 @@
       "@type": "dcat:Dataset",
       "dct:identifier": "https://dalust.github.io/Vision-Zero-Monitor/#dataset-preliminary",
       "dct:title": {
-        "@value": "Preliminary road deaths in the EU",
+        "@value": "Preliminary road deaths in the EU and EFTA countries",
         "@language": "en"
       },
       "dct:description": {
-        "@value": "Provisional road deaths for the latest year, as published by the European Commission before Eurostat. A separate series that should not be mixed with the official statistics.",
+        "@value": "Provisional road deaths for the latest year in the EU, its Member States and four countries that are not EU Member States (Iceland, Liechtenstein, Norway and Switzerland), as published by the European Commission before Eurostat. A separate series that should not be mixed with the official statistics.",
         "@language": "en"
       },
       "dct:publisher": {
@@ -401,16 +401,34 @@
         "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
         "@type": "dct:RightsStatement"
       },
-      "dct:spatial": {
-        "@id": "http://publications.europa.eu/resource/authority/country/EUR",
-        "@type": "dct:Location"
-      },
+      "dct:spatial": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/EUR",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/ISL",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/LIE",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/NOR",
+          "@type": "dct:Location"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/country/CHE",
+          "@type": "dct:Location"
+        }
+      ],
       "dct:issued": {
         "@value": "2026-12-09",
         "@type": "xsd:date"
       },
       "dct:modified": {
-        "@value": "2026-12-09T20:19:47Z",
+        "@value": "2026-12-25T12:05:25Z",
         "@type": "xsd:dateTime"
       },
       "dcat:landingPage": {
@@ -455,7 +473,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-09T20:19:47Z",
+            "@value": "2026-12-25T12:05:25Z",
             "@type": "xsd:dateTime"
           }
         },
@@ -491,7 +509,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-09T20:19:47Z",
+            "@value": "2026-12-25T12:05:25Z",
             "@type": "xsd:dateTime"
           }
         }

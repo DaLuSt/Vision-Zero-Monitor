@@ -23,7 +23,7 @@ trends since 1999, and breakdowns by road user, mode of transport, age, sex and 
 (CARE data from DG MOVE) and Eurostat population data. The Commission's preliminary figure for the
 next year is shown separately, as provisional. Coverage: the 27 EU Member States, plus Iceland,
 Liechtenstein, Norway and Switzerland (not EU Member States; never part of EU totals, ranks or
-targets). The preliminary figures are for the EU-27 only.
+targets). The preliminary figures cover the same countries.
 
 Next candidates, each requiring its own source assessment: regional (NUTS 2) figures,
 combined breakdowns (e.g. age by mode of transport), and coverage of candidate countries.

@@ -249,7 +249,7 @@
           {
             "name": "geo",
             "type": "string",
-            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries."
+            "description": "Eurostat country code (EL is Greece); EU27_2020 is the EU of 27 countries. IS, LI, NO and CH are not EU Member States."
           },
           {
             "name": "period",
@@ -300,6 +300,11 @@
             "name": "source_url",
             "type": "string",
             "description": "The Commission's announcement."
+          },
+          {
+            "name": "eu_member",
+            "type": "boolean",
+            "description": "true for EU Member States, false for Iceland, Liechtenstein, Norway and Switzerland, empty for the EU total."
           }
         ],
         "missingValues": [

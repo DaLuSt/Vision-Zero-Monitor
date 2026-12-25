@@ -2,7 +2,8 @@
 
 The Commission publishes road deaths for a year before Eurostat does, in an HTML table on a
 news page (CARE data where already validated, national figures otherwise). They are curated
-by hand in data/curated/preliminary_fatalities.json and published as a separate series with
+by hand in data/curated/preliminary_fatalities.json, for the EU, its Member States and the other
+countries of countries.json, and published as a separate series with
 status "provisional": they are never merged into observations.json and never used in charts,
 rankings or target calculations. Once Eurostat publishes the same year, the file is marked
 "superseded" and the site stops showing it.
@@ -60,11 +61,12 @@ def check(curated: dict, observations: dict, countries: dict, today: str) -> lis
     issues = validate_schema("preliminary_curated", curated)
     if issues:
         return issues
-    known = {c["geo"] for c in countries.get("countries", []) if c["eu_member"]} | {EU}
+    members = {c["geo"] for c in countries.get("countries", []) if c["eu_member"]}
+    known = {c["geo"] for c in countries.get("countries", [])} | {EU}
     values = curated["values"]
     for g in sorted(set(values) | set(curated["validated_in_care"]) | set(curated["notes"])):
         if g not in known:
-            issues.append(issue("error", "geo", f"{g} is not an EU Member State on this site"))
+            issues.append(issue("error", "geo", f"{g} is not a country on this site"))
     if EU not in values:
         issues.append(issue("error", "geo", "no EU-27 total"))
     if curated["reviewed_at"] > today:
@@ -72,11 +74,11 @@ def check(curated: dict, observations: dict, countries: dict, today: str) -> lis
     latest = eurostat_latest_period(observations)
     if latest is not None and int(curated["period"]) <= int(latest) - 1:
         issues.append(issue("error", "period", f"period {curated['period']} is older than Eurostat's latest year {latest}"))
-    members = [v for g, v in values.items() if g != EU]
-    if EU in values and len(members) == len(known) - 1:
-        total, eu = sum(members), values[EU]
+    # The EU total covers Member States only; figures of other countries are never part of it.
+    if EU in values and members <= set(values):
+        total, eu = sum(values[g] for g in members), values[EU]
         if abs(total - eu) > max(5, 0.005 * eu):
-            issues.append(issue("error", "total", f"national figures add up to {total}, EU total is {eu}"))
+            issues.append(issue("error", "total", f"figures of the Member States add up to {total}, EU total is {eu}"))
     return issues
 
 
@@ -142,18 +144,25 @@ def run(output_dir: Path = DEFAULT_OUTPUT, curated_path: Path = CURATED, observa
         return "failure"
 
 
-def table_values(page: str, countries: dict) -> dict[str, int]:
-    """Absolute numbers from the first table of the source page, keyed by this site's geo codes."""
+def table_values(page: str, countries: dict, period: str) -> dict[str, int]:
+    """Absolute numbers from the first table of the source page, keyed by this site's geo codes.
+
+    A country without a row can be in the note below it: "In Liechtenstein, there were 2 fatalities in 2025."
+    """
     tables = re.findall(r"(?is)<table.*?</table>", page)
     if not tables:
         raise PreliminaryFailed("no table on the source page")
-    by_name = {c["name"]: c["geo"] for c in countries["countries"] if c["eu_member"]} | {"EU-27": EU}
+    by_name = {c["name"]: c["geo"] for c in countries["countries"]} | {"EU-27": EU}
     out: dict[str, int] = {}
     for row in re.findall(r"(?is)<tr.*?</tr>", tables[0]):
         cells = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
                  for c in re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", row)]
         if len(cells) >= 2 and cells[0] in by_name and re.fullmatch(r"\d+", cells[1]):
             out[by_name[cells[0]]] = int(cells[1])
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    for name, value in re.findall(rf"In ([A-Z][a-z]+), there (?:were|was) (\d+) fatalit(?:ies|y) in {period}\b", text):
+        if name in by_name:
+            out.setdefault(by_name[name], int(value))
     return out
 
 
@@ -163,7 +172,7 @@ def verify(curated_path: Path = CURATED, countries_path: Path = DEFAULT_OUTPUT /
 
     curated, countries = read_json(curated_path), read_json(countries_path)
     try:
-        found = table_values(fetch(curated["source"]["url"]).decode("utf-8", "replace"), countries)
+        found = table_values(fetch(curated["source"]["url"]).decode("utf-8", "replace"), countries, curated["period"])
     except (PreliminaryFailed, RuntimeError, OSError) as exc:
         print(f"ERROR {curated['source']['url']}: {exc}")
         return 1
@@ -172,7 +181,7 @@ def verify(curated_path: Path = CURATED, countries_path: Path = DEFAULT_OUTPUT /
         ok = found.get(geo) == value
         problems += 0 if ok else 1
         print(f"{'OK   ' if ok else 'DIFF '} {geo}: curated {value}, source {found.get(geo, 'not found')}")
-    print(f"\n{problems} problem(s)." if problems else "\nEvery value matches the source table.")
+    print(f"\n{problems} problem(s)." if problems else "\nEvery value matches the source page.")
     return problems
 
 

@@ -1,4 +1,5 @@
 import type { Dataset } from '../../types/data';
+import { pointAt, series } from '../../lib/indicators';
 import { fmtDate, fmtInt, fmtPct } from '../../lib/format';
 import { StatusBadge } from '../../components/StatusBadge';
 
@@ -6,13 +7,15 @@ const EU = 'EU27_2020';
 
 /**
  * The European Commission's preliminary road deaths for the year after Eurostat's latest, shown
- * beside the official figures and never mixed into them. Hidden once Eurostat publishes that year.
+ * beside the official figures and never mixed into them. Hidden once Eurostat publishes that year
+ * for the EU, or for this country.
  */
 export function PreliminaryFigure({ data, geo, name }: { data: Dataset; geo: string; name: string }) {
   const p = data.preliminary;
   const row = p && !p.superseded ? p.values.find((v) => v.geo === geo) : undefined;
-  if (!p || !row) return null;
-  const validatedCount = p.values.filter((v) => v.validated_in_care).length;
+  if (!p || !row || pointAt(series(data.observations, geo, 'road_fatalities'), p.period)?.value != null) return null;
+  const members = new Set(data.countries.filter((c) => c.eu_member).map((c) => c.geo));
+  const validatedCount = p.values.filter((v) => v.validated_in_care && members.has(v.geo)).length;
   const headingId = `preliminary-${geo}`;
 
   return (

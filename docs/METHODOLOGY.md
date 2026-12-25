@@ -17,10 +17,12 @@ The European Commission publishes road deaths for a year (for example 2025) mont
 Eurostat does. These are shown separately as **preliminary**, with status `provisional`,
 on the overview and the country pages: the figure, whether it is validated in the CARE
 database or still a national figure, and its change on Eurostat's figure for the year
-before ((preliminary − official) ÷ official × 100). They are kept in their own file
+before ((preliminary − official) ÷ official × 100). The Commission also gives them for Iceland,
+Liechtenstein, Norway and Switzerland; these are not part of its EU total. The figures are kept in their own file
 (`preliminary.json`), never merged into the official series, and never used in charts,
 rankings, the key figures or target calculations. Once Eurostat publishes the year, the file
-is marked superseded and the site shows only the official figure. Source and checks:
+is marked superseded and the site shows only the official figure; for one country the site already
+does so when its own official figure is there. Source and checks:
 DATA_SOURCES.md §5.
 
 ## Frequency
@@ -110,7 +112,7 @@ and follow the same rules for rates, statuses, missing values and breakdowns.
 | Rank and lowest or highest rate among countries | No. These are for the 27 Member States |
 | Coverage of the latest year (27 of 27) and `eu_members_reporting` | No |
 | EU 2030 benchmark, EU commitments and EU deadlines | Not shown on their pages |
-| Preliminary figures of the Commission | No. These are for the EU-27 only |
+| Preliminary figures of the Commission | Yes, on their own pages. They are not part of the EU total |
 
 Iceland, Liechtenstein and Norway are in the European Economic Area, so some EU law on road
 safety can also apply there. This site does not show which acts.
