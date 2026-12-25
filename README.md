@@ -293,14 +293,16 @@ principles in [docs/SCOPE.md](docs/SCOPE.md).
 
 Cite the official source of a figure first (for example Eurostat `tran_sf_roadus`). To cite
 this project, use [`CITATION.cff`](CITATION.cff) (GitHub: “Cite this repository”). Each GitHub
-release is archived on Zenodo with a DOI: version 1.1.0 is
+release is archived on Zenodo with a DOI: version 1.2.0 is
+[10.5281/zenodo.25632251](https://doi.org/10.5281/zenodo.25632251), version 1.1.0 is
 [10.5281/zenodo.25578733](https://doi.org/10.5281/zenodo.25578733), version 1.0.0 is
 [10.5281/zenodo.23437734](https://doi.org/10.5281/zenodo.23437734), and
 [10.5281/zenodo.23437733](https://doi.org/10.5281/zenodo.23437733) always points to the latest version.
 
 The data files of each release also have their own record (dataset, CC BY 4.0); cite this one if you used the
 data: [10.5281/zenodo.25611788](https://doi.org/10.5281/zenodo.25611788) for the latest version,
-[10.5281/zenodo.25611789](https://doi.org/10.5281/zenodo.25611789) for the data of version 1.1.0.
+[10.5281/zenodo.25632258](https://doi.org/10.5281/zenodo.25632258) for the data of version 1.2.0 and
+[10.5281/zenodo.25611789](https://doi.org/10.5281/zenodo.25611789) for version 1.1.0.
 
 ## License
 
