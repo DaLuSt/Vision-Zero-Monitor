@@ -2,11 +2,17 @@ import type { Status } from '../types/data';
 
 const nf0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nfTick = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
 
 export const NOT_AVAILABLE = 'Not available';
 
 export function fmtInt(v: number | null | undefined): string {
   return v == null || !Number.isFinite(v) ? NOT_AVAILABLE : nf0.format(v);
+}
+
+/** Axis labels: as short as possible, but very low rates must not all read 0. */
+export function fmtTick(v: number): string {
+  return nfTick.format(v);
 }
 
 export function fmtRate(v: number | null | undefined): string {

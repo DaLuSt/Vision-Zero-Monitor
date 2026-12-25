@@ -40,7 +40,7 @@ export function DataExplorer({ data }: { data: Dataset }) {
 
   const bd = data.breakdowns ?? null;
   const dim = indicator.startsWith(BREAKDOWN) ? bd?.dimensions.find((d) => d.id === indicator.slice(BREAKDOWN.length)) : undefined;
-  const records = useMemo(() => (bd && dim ? breakdownRecords(bd, dim, geos) : null), [bd, dim, geos]);
+  const records = useMemo(() => (bd && dim ? breakdownRecords(bd, dim, geos, data.countries) : null), [bd, dim, geos, data]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -116,7 +116,7 @@ export function DataExplorer({ data }: { data: Dataset }) {
         <p aria-live="polite">{filtered.length.toLocaleString('en-GB')} {filtered.length === 1 ? 'observation' : 'observations'}</p>
         <button type="button" className="button" disabled={!filtered.length}
           onClick={() => downloadText(
-            dim ? breakdownRecordsCsv(filtered as BreakdownRecord[]) : toCsv(filtered as Observation[]),
+            dim ? breakdownRecordsCsv(filtered as BreakdownRecord[]) : toCsv(filtered as Observation[], data.countries),
             `eu-road-safety-${dim ? `deaths-by-${dim.id.replace('_', '-')}` : 'observations'}-${new Date().toISOString().slice(0, 10)}.csv`,
           )}>
           Download CSV

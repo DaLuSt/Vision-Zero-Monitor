@@ -3,9 +3,9 @@ import { Bar, BarChart, CartesianGrid, LabelList, Rectangle, ResponsiveContainer
 import type { BarShapeProps } from 'recharts';
 import type { BreakdownDimension, Breakdowns, Dataset } from '../../types/data';
 import { EU, latestPoint, series } from '../../lib/indicators';
-import { inSentence } from '../../lib/country';
+import { chartName, inSentence } from '../../lib/country';
 import {
-  barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, latestCompletePeriod, sharePoints,
+  barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, hasBreakdown, latestCompletePeriod, sharePoints,
   UNSPECIFIED_CATEGORIES, type CategoryRow,
 } from '../../lib/breakdowns';
 import { measureSeries, type Measure } from '../../lib/chartData';
@@ -88,6 +88,8 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
   const [showTrend, setShowTrend] = useState(false);
   const latest = latestCompletePeriod(bd, geo, dim);
   const place = geo === EU ? 'the EU' : inSentence(geoName);
+  const country = data.countries.find((c) => c.geo === geo);
+  const chartTitle = `Road deaths by ${dim.label.toLowerCase()}: ${country ? chartName(country) : geoName}`;
   const headingId = `dim-${dim.id}`;
 
   const firstYear = useMemo(() => {
@@ -128,7 +130,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
       <div className="panel__head">
         <h2 id={headingId}>By {dim.label.toLowerCase()}</h2>
         <button type="button" className="button button--ghost button--small"
-          onClick={() => downloadText(breakdownCsv(bd, geo, geoName, dim), `${slug(`road-deaths-by-${dim.label}-${geoName}`)}.csv`)}>
+          onClick={() => downloadText(breakdownCsv(bd, geo, geoName, dim, data.countries), `${slug(`road-deaths-by-${dim.label}-${geoName}`)}.csv`)}>
           CSV{' '}<span className="visually-hidden">of deaths by {dim.label.toLowerCase()} in {place}</span>
         </button>
       </div>
@@ -151,7 +153,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
       )}
 
       <div className="breakdown-grid">
-        <CategoryBars rows={rows} ordinal={dim.ordinal === true} title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
+        <CategoryBars rows={rows} ordinal={dim.ordinal === true} title={chartTitle}
           subtitle={`${latest} · ${fmtInt(total)} deaths`} source={source} />
         <div {...scrollArea(`Road deaths by ${dim.label.toLowerCase()}, ${geoName}`)}>
           <table className="data-table">
@@ -200,7 +202,7 @@ function DimensionSection({ data, bd, dim, geo, geoName }: {
             </div>
           </div>
           <MultiSeriesChart
-            title={`Road deaths by ${dim.label.toLowerCase()}: ${geoName}`}
+            title={chartTitle}
             subtitle={`${measure === 'share' ? 'Share of road deaths (%)' : measure === 'index' ? 'Index 2019 = 100' : 'Road deaths'}, ${firstYear}–${lastPeriod}`}
             source={source} series={trendSeries} measure={measure} from={firstYear} to={lastPeriod}
           />
@@ -216,7 +218,7 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
   const [geo, setGeo] = useState(initial === EU || data.countries.some((c) => c.geo === initial) ? initial : EU);
   const country = data.countries.find((c) => c.geo === geo);
   const geoName = geo === EU ? 'EU total' : country?.name ?? geo;
-  const hasBreakdown = bd != null && bd.dimensions.some((d) => latestCompletePeriod(bd, geo, d));
+  const available = bd != null && hasBreakdown(bd, geo);
 
   useEffect(() => {
     const hash = `#/road-users?geo=${geo}`;
@@ -242,7 +244,7 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
         </p>
         {country && !country.eu_member && <p>{country.name} is not an EU Member State.</p>}
         {country && <SmallNumbers name={country.name} latest={latestPoint(series(data.observations, geo, 'road_fatalities'))} />}
-        {bd && hasBreakdown && (
+        {bd && available && (
           <nav aria-label="Breakdowns" className="small">
             Jump to:{' '}
             {bd.dimensions.map((d, i) => (
@@ -258,9 +260,9 @@ export function RoadUsers({ data, query }: { data: Dataset; query: string }) {
         <section className="panel"><EmptyState>Breakdowns could not be loaded. The other pages are not affected.</EmptyState></section>
       ) : (
         <>
-          {hasBreakdown ? bd.dimensions.map((dim) => (
+          {available ? bd.dimensions.map((dim) => (
             <DimensionSection key={`${dim.id}-${geo}`} data={data} bd={bd} dim={dim} geo={geo} geoName={geoName} />
-          )) : <section className="panel"><NoBreakdown name={geoName} /></section>}
+          )) : <section className="panel"><NoBreakdown data={data} geo={geo} /></section>}
           <section className="panel prose" aria-labelledby="bd-notes">
             <h2 id="bd-notes">About these figures</h2>
             <ul>

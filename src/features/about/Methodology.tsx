@@ -90,8 +90,9 @@ export function Methodology({ data }: { data: Dataset }) {
       <h3 id="small-numbers">Small numbers</h3>
       <p>
         When a country had fewer than {SMALL_COUNT} road deaths in its latest year, this site shows a caution. One or two crashes
-        can then change the rate a lot. The limit of {SMALL_COUNT} is our own choice. For Liechtenstein, Eurostat records all
-        road deaths as “unknown” by road user, vehicle, age, sex and type of road, so no breakdown is shown.
+        can then change the rate a lot. The limit of {SMALL_COUNT} is our own choice. In the figures of December 2026,
+        Eurostat recorded all road deaths in Liechtenstein as “unknown” by road user, vehicle, age, sex and type of road.
+        This site shows no breakdown for a country as long as that is the case.
       </p>
 
       <h3>Missing data and revisions</h3>

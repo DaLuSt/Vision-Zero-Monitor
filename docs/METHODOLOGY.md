@@ -169,9 +169,10 @@ Rules:
   count non-reporting countries' deaths as unknown and are not comparable.
   Published values remain in the file and in CSV exports, with the coverage column.
   `eu_members_reporting` counts the EU-27 only, not Iceland, Liechtenstein, Norway or Switzerland.
-* **Liechtenstein:** Eurostat records all its road deaths as unknown in every split and gives no
-  value for the other categories. These cells are `null` / `missing`, never 0, because the
-  category of the deaths is not known. No breakdown is shown.
+* **Liechtenstein:** in the data of December 2026, Eurostat records all its road deaths as unknown
+  in every split and gives no value for the other categories. These cells are `null` / `missing`,
+  never 0, because the category of the deaths is not known. The site shows no breakdown for a
+  country as long as that is the case.
 * A year with 0 deaths has no breakdown to show, also when every category has the value 0.
 * A warning is shown when more than 10 % of a country's deaths are "unknown"/"other and unknown"
   (in every dimension; for age, sex and type of road the EU unknown share is below 1 % from 2016).

@@ -4,7 +4,7 @@ import {
 } from 'recharts';
 import type { Point } from '../../lib/indicators';
 import type { Status } from '../../types/data';
-import { fmtInt, fmtRate, isQualified, STATUS_LABEL } from '../../lib/format';
+import { fmtInt, fmtRate, fmtTick, isQualified, STATUS_LABEL } from '../../lib/format';
 import { describeSeries } from '../../lib/summary';
 import { chartCsv, INDEX_BASE, MEASURES, wideRows, type Measure, type WideRow } from '../../lib/chartData';
 import { downloadChartPng, downloadText, resolveColor, slug } from '../../lib/exportChart';
@@ -147,7 +147,7 @@ export function MultiSeriesChart({ title, subtitle: subtitleOverride, source = S
               <XAxis dataKey="period" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
                 axisLine={{ stroke: 'var(--axis)' }} minTickGap={compact ? 24 : 16} />
               <YAxis tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false} axisLine={false}
-                allowDecimals={measure !== 'deaths'} tickFormatter={(v: number) => fmtInt(v)} width={compact ? 48 : 60}
+                allowDecimals={measure !== 'deaths'} tickFormatter={fmtTick} width={compact ? 48 : 60}
                 domain={yDomain ?? [0, 'auto']} allowDataOverflow={false} />
               <Tooltip content={<MultiTooltip series={series} format={format} />} cursor={{ stroke: 'var(--axis)' }} />
               {INDEX_BASE >= from && INDEX_BASE <= to && (

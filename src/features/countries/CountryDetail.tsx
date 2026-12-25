@@ -7,6 +7,7 @@ import { EmptyState } from '../../components/States';
 import { loadCommitments, loadLegislation } from '../../lib/data';
 import { CountryCommitments, CountryDeadlines, EuComparisonText, WhoDies } from './CountrySections';
 import { PreliminaryFigure } from '../overview/PreliminaryFigure';
+import { hasBreakdown } from '../../lib/breakdowns';
 import { inSentence } from '../../lib/country';
 import { CountryOptions } from '../../components/CountryOptions';
 import { SmallNumbers } from '../../components/SmallNumbers';
@@ -76,8 +77,9 @@ export function CountryDetail({ data, geo, loadRegister = loadLegislation, loadP
         <EuComparisonText data={data} geo={geo} name={country.name} />
         <p>
           <a href={`#/charts?geo=EU27_2020,${geo}&measure=rate`}>Compare {inSentence(country.name)} with the EU total in the chart builder</a>
-          {' · '}
-          <a href={`#/road-users?geo=${geo}`}>Who dies on the roads in {inSentence(country.name)}</a>
+          {(!data.breakdowns || hasBreakdown(data.breakdowns, geo)) && (
+            <>{' · '}<a href={`#/road-users?geo=${geo}`}>Who dies on the roads in {inSentence(country.name)}</a></>
+          )}
         </p>
         {country.eu_member && latest && base?.value != null && (
           <p className="small muted">

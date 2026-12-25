@@ -81,6 +81,15 @@ export function makeDataset(overrides: Partial<Dataset> = {}): Dataset {
   };
 }
 
+/** jsdom has no layout: give elements a size so that Recharts draws its charts. Returns a function that undoes it. */
+export function drawCharts(): () => void {
+  const size = [
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(640),
+    vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(280),
+  ];
+  return () => size.forEach((s) => s.mockRestore());
+}
+
 /**
  * SYNTHETIC: the dataset above plus two countries outside the EU. Norway has the lowest rate of all and a complete
  * breakdown; Liechtenstein has the highest rate, 0 deaths in 2019 and 2022, and 3 deaths in 2023, all "unknown".
@@ -95,11 +104,13 @@ export function makeDatasetWithNonEu(): Dataset {
     obs('LI', 'road_fatalities', '2019', 0),
     obs('LI', 'road_fatalities', '2022', 0),
     obs('LI', 'road_fatalities', '2023', 3),
+    obs('LI', 'population_average', '2023', 40_000),
     obs('LI', 'road_fatalities_per_million', '2022', 0),
     obs('LI', 'road_fatalities_per_million', '2023', 75),
     obs('NO', 'road_fatalities', '2019', 100),
     obs('NO', 'road_fatalities', '2022', 110),
     obs('NO', 'road_fatalities', '2023', 88),
+    obs('NO', 'population_average', '2023', 5_500_000),
     obs('NO', 'road_fatalities_per_million', '2023', 16),
   );
   const bd = d.breakdowns!;

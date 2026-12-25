@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Commitment, Commitments, Dataset, LegalAct, Legislation } from '../../types/data';
 import { fmtDate, fmtInt, fmtPct, fmtRate } from '../../lib/format';
-import { categoryRows, getDimension, latestCompletePeriod } from '../../lib/breakdowns';
+import { categoryRows, getDimension, hasBreakdown, latestCompletePeriod } from '../../lib/breakdowns';
 import { euComparison, inSentence, rankPhrase } from '../../lib/country';
 import { actCitation, actSubject, todayIso, upcomingDeadlines } from '../../lib/legislation';
 import { baselineLabel, FORM_LABEL, isYearOnly, nationalFor } from '../../lib/commitments';
@@ -50,11 +50,11 @@ export function WhoDies({ data, geo, name }: { data: Dataset; geo: string; name:
         : [];
       return { dim, period, rows };
     });
-  if (dims.every((d) => !d.period)) {
+  if (!hasBreakdown(bd, geo)) {
     return (
       <section className="panel" aria-labelledby="who-heading">
         <h2 id="who-heading">Who dies on the roads in {inSentence(name)}</h2>
-        <NoBreakdown name={name} />
+        <NoBreakdown data={data} geo={geo} />
       </section>
     );
   }

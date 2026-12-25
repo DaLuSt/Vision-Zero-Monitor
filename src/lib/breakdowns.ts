@@ -1,4 +1,5 @@
-import type { BreakdownDimension, BreakdownDimensionId, Breakdowns, Observation, Status } from '../types/data';
+import type { BreakdownDimension, BreakdownDimensionId, Breakdowns, Country, Observation, Status } from '../types/data';
+import { euMember } from './country';
 import { csvText } from './csv';
 import { combineStatus, EU, series, type Point } from './indicators';
 
@@ -136,6 +137,11 @@ export function latestCompletePeriod(bd: Breakdowns, geo: string, dim: Breakdown
   return null;
 }
 
+/** Whether at least one breakdown can be shown for this geography. */
+export function hasBreakdown(bd: Breakdowns, geo: string): boolean {
+  return bd.dimensions.some((d) => latestCompletePeriod(bd, geo, d) != null);
+}
+
 export function categoryRows(bd: Breakdowns, geo: string, dim: BreakdownDimension, period: string, baselinePeriod = '2019'): CategoryRow[] {
   const i = bd.periods.indexOf(period);
   const b = bd.periods.indexOf(baselinePeriod);
@@ -177,30 +183,33 @@ export interface BreakdownRecord {
   /** EU rows only: Member States with a complete breakdown that year. */
   eu_members_reporting: number | null;
   source_id: string;
+  /** Null for the EU total. */
+  eu_member: boolean | null;
 }
 
 /** Published values for every year; for the EU, the coverage shows which years are comparable. */
-export function breakdownRecords(bd: Breakdowns, dim: BreakdownDimension, geos: [string, string][]): BreakdownRecord[] {
+export function breakdownRecords(bd: Breakdowns, dim: BreakdownDimension, geos: [string, string][], countries: Country[]): BreakdownRecord[] {
   const byKey = new Map(bd.series.filter((s) => s.dimension === dim.id).map((s) => [`${s.geo}.${s.category}`, s]));
   return geos.flatMap(([geo, geo_name]) => dim.categories.flatMap((c) => {
     const s = byKey.get(`${geo}.${c.id}`);
+    const eu_member = euMember(countries, geo);
     return bd.periods.map((period, i) => ({
       geo, geo_name, dimension: dim.id, category: c.id, category_label: c.label, period,
       value: s?.values[i] ?? null, status: s?.statuses[i] ?? ('missing' as Status),
       eu_members_reporting: geo === EU ? dim.eu_members_reporting?.[i] ?? null : null,
-      source_id: dim.source_id,
+      source_id: dim.source_id, eu_member,
     }));
   }));
 }
 
 const RECORD_COLUMNS: (keyof BreakdownRecord & string)[] = [
-  'geo', 'geo_name', 'dimension', 'category', 'category_label', 'period', 'value', 'status', 'eu_members_reporting', 'source_id',
+  'geo', 'geo_name', 'dimension', 'category', 'category_label', 'period', 'value', 'status', 'eu_members_reporting', 'source_id', 'eu_member',
 ];
 
 export function breakdownRecordsCsv(records: BreakdownRecord[]): string {
   return csvText(RECORD_COLUMNS, records);
 }
 
-export function breakdownCsv(bd: Breakdowns, geo: string, geoName: string, dim: BreakdownDimension): string {
-  return breakdownRecordsCsv(breakdownRecords(bd, dim, [[geo, geoName]]));
+export function breakdownCsv(bd: Breakdowns, geo: string, geoName: string, dim: BreakdownDimension, countries: Country[]): string {
+  return breakdownRecordsCsv(breakdownRecords(bd, dim, [[geo, geoName]], countries));
 }

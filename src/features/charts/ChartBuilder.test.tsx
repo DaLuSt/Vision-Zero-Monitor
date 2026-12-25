@@ -129,6 +129,31 @@ describe('Chart builder', () => {
     expect(screen.queryByText(/^Small numbers/)).not.toBeInTheDocument();
   });
 
+  it.each(['deaths', 'rate', 'index'])('leaves out a country without a usable breakdown (%s)', async (measure) => {
+    const user = userEvent.setup();
+    await renderAt(`#/charts?geo=EU27_2020,LI,NO&cat=road_user.PED&measure=${measure}`, makeDatasetWithNonEu());
+    expect(await screen.findByText(/^No breakdown is available for Liechtenstein\./)).toBeInTheDocument();
+    expect(screen.queryByText(/^No index|^Small numbers/)).not.toBeInTheDocument();
+    const fig = screen.getByRole('figure', { name: /Pedestrians killed: 2 geographies compared/ });
+    expect(fig).toHaveTextContent('Norway (not EU)');
+    expect(fig).not.toHaveTextContent('Liechtenstein');
+    await user.click(within(fig).getByRole('button', { name: /^CSV/ }));
+    const csv = vi.mocked(exportChart.downloadText).mock.calls[0][0];
+    expect(csv).toContain('NO,Norway (not EU),');
+    expect(csv).not.toContain('LI,');
+    // The selection and the link keep the country, so that another choice shows it again.
+    expect(screen.getByRole('checkbox', { name: 'Liechtenstein' })).toBeChecked();
+    await user.selectOptions(screen.getByLabelText('Who'), '');
+    expect(screen.getByRole('figure', { name: /3 geographies compared/ })).toHaveTextContent('Liechtenstein (not EU)');
+  });
+
+  it.each(['road_user.PED', 'road_user.UNK', 'vehicle.OTHER'])('shows only the message when no country is left (%s)', async (cat) => {
+    await renderAt(`#/charts?geo=LI&cat=${cat}&measure=deaths`, makeDatasetWithNonEu());
+    expect(await screen.findByText(/^No breakdown is available for Liechtenstein\./)).toBeInTheDocument();
+    expect(screen.queryByRole('figure')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Select the EU total or at least one country/)).not.toBeInTheDocument();
+  });
+
   it('downloads the chart as PNG and CSV', async () => {
     const user = userEvent.setup();
     await renderAt('#/charts?geo=EU27_2020,NL&measure=rate&from=2019&to=2023');

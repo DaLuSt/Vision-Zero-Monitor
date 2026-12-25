@@ -7,6 +7,16 @@ export function splitCountries(countries: Country[]): { eu: Country[]; other: Co
   return { eu: sorted.filter((c) => c.eu_member), other: sorted.filter((c) => !c.eu_member) };
 }
 
+/** Null for the EU total, which is not a country. */
+export function euMember(countries: Country[], geo: string): boolean | null {
+  return countries.find((c) => c.geo === geo)?.eu_member ?? null;
+}
+
+/** Name for charts and their downloads, which can be read without the page around them. */
+export function chartName(c: Country): string {
+  return c.eu_member ? c.name : `${c.name} (not EU)`;
+}
+
 /** Below this number of deaths a year, rates and percentages get a caution (docs/METHODOLOGY.md § Small numbers). */
 export const SMALL_COUNT = 50;
 

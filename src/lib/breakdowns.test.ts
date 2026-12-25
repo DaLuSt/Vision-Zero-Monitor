@@ -67,10 +67,10 @@ describe('breakdown helpers', () => {
   });
 
   it('exports published values with EU coverage for transparency', () => {
-    const csv = breakdownCsv(bd, 'EU27_2020', 'EU total', roadUser).trim().split('\r\n');
-    expect(csv[0]).toBe('geo,geo_name,dimension,category,category_label,period,value,status,eu_members_reporting,source_id');
-    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2018,100,unknown,26,eurostat:tran_sf_roadus');
-    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2021,,missing,27,eurostat:tran_sf_roadus');
+    const csv = breakdownCsv(bd, 'EU27_2020', 'EU total', roadUser, makeDataset().countries).trim().split('\r\n');
+    expect(csv[0]).toBe('geo,geo_name,dimension,category,category_label,period,value,status,eu_members_reporting,source_id,eu_member');
+    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2018,100,unknown,26,eurostat:tran_sf_roadus,');
+    expect(csv).toContain('EU27_2020,EU total,road_user,UNK,Unknown,2021,,missing,27,eurostat:tran_sf_roadus,');
   });
 
   it('keeps age bands in order for the bar chart and sorts other categories by size', () => {

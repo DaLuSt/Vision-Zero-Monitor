@@ -1,4 +1,4 @@
-import { fmtInt, fmtPct, fmtRate, fmtDate } from './format';
+import { fmtInt, fmtPct, fmtRate, fmtTick, fmtDate } from './format';
 import { parseHash } from './router';
 
 describe('formatting', () => {
@@ -6,6 +6,9 @@ describe('formatting', () => {
     expect(fmtInt(null)).toBe('Not available');
     expect(fmtRate(undefined)).toBe('Not available');
     expect(fmtPct(null)).toBe('Not available');
+  });
+  it('keeps low axis labels apart', () => {
+    expect([0, 0.05, 0.1, 1.5, 20000].map(fmtTick)).toEqual(['0', '0.05', '0.1', '1.5', '20,000']);
   });
   it('formats numbers', () => {
     expect(fmtInt(19933)).toBe('19,933');

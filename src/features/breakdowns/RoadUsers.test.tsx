@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
-import { makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
+import { drawCharts, makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import type { Dataset } from '../../types/data';
 import * as exportChart from '../../lib/exportChart';
 
@@ -76,7 +76,7 @@ describe('Road users page', () => {
     await user.click(within(section).getByRole('button', { name: /^CSV of deaths by road user/ }));
     const [csv, name] = vi.mocked(exportChart.downloadText).mock.calls[0];
     expect(name).toBe('road-deaths-by-road-user-netherlands.csv');
-    expect(csv).toContain('NL,Netherlands,road_user,PED,Pedestrians,2023,9,unknown,,eurostat:tran_sf_roadus');
+    expect(csv).toContain('NL,Netherlands,road_user,PED,Pedestrians,2023,9,unknown,,eurostat:tran_sf_roadus,true\r\n');
   });
 
   it('shows age bands in age order and lists every breakdown in the jump links', async () => {
@@ -113,6 +113,22 @@ describe('Road users page', () => {
     expect(await screen.findByText('Norway is not an EU Member State.')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'By road user' })).toBeInTheDocument();
     expect(screen.queryByText(/Small numbers/)).not.toBeInTheDocument();
+  });
+
+  it('says in the downloads that a country is outside the EU', async () => {
+    onTestFinished(drawCharts());
+    const user = userEvent.setup();
+    await renderAt('#/road-users?geo=NO', makeDatasetWithNonEu());
+    const section = await screen.findByRole('region', { name: 'By road user' });
+    await user.click(within(section).getByRole('button', { name: /^PNG/ }));
+    expect(vi.mocked(exportChart.downloadChartPng).mock.calls[0][1].title).toBe('Road deaths by road user: Norway (not EU)');
+    await user.click(within(section).getByText(/^Show how this changed over time/));
+    expect(await within(section).findAllByRole('figure', { name: /^Road deaths by road user: Norway \(not EU\)/ })).toHaveLength(2);
+    await user.click(within(section).getByRole('button', { name: /^CSV of deaths by road user/ }));
+    const [csv, name] = vi.mocked(exportChart.downloadText).mock.calls[0];
+    expect(name).toBe('road-deaths-by-road-user-norway.csv');
+    expect(csv).toMatch(/,source_id,eu_member\r\n/);
+    expect(csv).toContain('NO,Norway,road_user,PED,Pedestrians,2023,29,unknown,,eurostat:tran_sf_roadus,false\r\n');
   });
 
   it('degrades gracefully without breakdowns', async () => {

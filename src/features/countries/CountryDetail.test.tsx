@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import App from '../../App';
-import { makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
+import { drawCharts, makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import type { Dataset } from '../../types/data';
 import { makeLegislation } from '../../test/legislationFixture';
 import { makeCommitments, makeCommitmentsWithNational } from '../../test/commitmentsFixture';
@@ -97,6 +97,7 @@ describe('Country page', () => {
   });
 
   it('gives a country outside the EU its figures, but no EU ranking, target, commitments or deadlines', async () => {
+    onTestFinished(drawCharts());
     await renderCountry('NO', { data: makeDatasetWithNonEu() });
     expect(await screen.findByText('Norway is not an EU Member State.')).toBeInTheDocument();
     expect(screen.getByText(/In 2023, Norway recorded/)).toHaveTextContent(
@@ -104,6 +105,14 @@ describe('Country page', () => {
     expect(screen.getByRole('region', { name: 'Who dies on the roads in Norway' })).toBeInTheDocument();
     expect(screen.getByRole('main')).not.toHaveTextContent(/Member States with|50% reduction|baseline|benchmark|on track/i);
     expect(screen.queryByRole('region', { name: /Commitments covering|transposition deadlines/ })).not.toBeInTheDocument();
+    // The charts are drawn, but without the mark that the page of a Member State has (next test).
+    for (const name of ['Road deaths, Norway', 'Road deaths per million inhabitants, Norway']) {
+      const svg = screen.getByRole('figure', { name }).querySelector('svg.recharts-surface');
+      expect(svg).toHaveTextContent('2023');
+      expect(svg).not.toHaveTextContent('2019 baseline');
+      expect(svg!.querySelector('.recharts-reference-line')).toBeNull();
+    }
+    expect(screen.getByRole('link', { name: 'Who dies on the roads in Norway' })).toHaveAttribute('href', '#/road-users?geo=NO');
     expect(screen.queryByText(/Small numbers/)).not.toBeInTheDocument();
     const select = screen.getByLabelText('Country');
     expect(within(within(select).getByRole('group', { name: 'Not EU Member States' })).getAllByRole('option').map((o) => o.textContent))
@@ -111,6 +120,7 @@ describe('Country page', () => {
   });
 
   it('changes nothing on the page of a Member State when other countries are added', async () => {
+    onTestFinished(drawCharts());
     const text = async (data: Dataset) => {
       const { unmount } = await renderCountry('NL', { data });
       await screen.findByText(/not yet covered by this site/);
@@ -123,6 +133,7 @@ describe('Country page', () => {
     const before = await text(makeDataset());
     expect(before).toContain('the lowest rate of the 2 Member States');
     expect(before).toContain('A 50% reduction from 2019');
+    expect(before).toContain('2019 baseline');
     expect(await text(makeDatasetWithNonEu())).toBe(before);
   });
 
@@ -134,6 +145,8 @@ describe('Country page', () => {
     const who = screen.getByRole('region', { name: 'Who dies on the roads in Liechtenstein' });
     expect(who).toHaveTextContent('No breakdown is available for Liechtenstein.');
     expect(within(who).queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Who dies on the roads/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Compare Liechtenstein with the EU total/ })).toBeInTheDocument();
     expect(screen.getByText(/Road deaths in Liechtenstein went from 0 in 2019 to 3 in 2023\./)).toBeInTheDocument();
     expect(screen.getByRole('main')).not.toHaveTextContent('(Not available)');
   });
