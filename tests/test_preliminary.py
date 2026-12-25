@@ -38,7 +38,7 @@ def test_curated_file_is_valid(curated):
 
 
 def test_curated_file_covers_the_eu_and_every_member_state(curated):
-    geos = {c["geo"] for c in COUNTRIES["countries"]}
+    geos = {c["geo"] for c in COUNTRIES["countries"] if c["eu_member"]}
     assert set(curated["values"]) == geos | {b.EU}
     assert set(curated["validated_in_care"]) <= geos
 
@@ -73,6 +73,12 @@ def test_unknown_geo_is_an_error(curated):
 def test_national_figures_must_add_up_to_the_eu_total(curated):
     curated["values"]["DE"] += 500
     assert "total" in codes(b.check(curated, OBSERVATIONS, COUNTRIES, REVIEWED))
+
+
+def test_country_outside_the_eu_is_an_error(curated):
+    curated["values"]["NO"] = 106
+    issues = b.check(curated, OBSERVATIONS, COUNTRIES, REVIEWED)
+    assert [i["message"] for i in issues if i["code"] == "geo"] == ["NO is not an EU Member State on this site"]
 
 
 def test_review_date_cannot_be_in_the_future(curated):

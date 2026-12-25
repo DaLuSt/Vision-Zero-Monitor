@@ -106,12 +106,12 @@ Entities (generated JSON files in `public/data/`):
 
 | File | Content |
 | --- | --- |
-| `observations.json` | All observations (EU27_2020 + 27 Member States, all available years, 3 indicators). Missing values are explicit `null` with `status: "missing"`. |
+| `observations.json` | All observations (EU27_2020 + 27 Member States + Iceland, Liechtenstein, Norway and Switzerland, all available years, 3 indicators). Missing values are explicit `null` with `status: "missing"`. |
 | `breakdowns.json` | Deaths by road user, mode of transport, age group, sex and type of road: compact columnar series (values aligned to a shared `periods` list) with category mapping and per-year EU coverage. Loaded optionally; the rest of the site works without it. |
-| `countries.json` | Member State codes (Eurostat geo codes, e.g. `EL` for Greece), ISO 3166-1 alpha-2 (`GR`), names. |
+| `countries.json` | Country codes (Eurostat geo codes, e.g. `EL` for Greece), ISO 3166-1 alpha-2 (`GR`), names, and `eu_member`: `true` for the 27 Member States, `false` for Iceland, Liechtenstein, Norway and Switzerland. `eu_member` is the only marker of EU membership; anything that is about the EU must use it. |
 | `indicators.json` | Indicator definitions, units, derivation. |
 | `metadata.json` | Schema version, `generated_at`, sources (URLs, dataset ids, publication + retrieval timestamps), targets, coverage, validation results, revision summary. |
-| `latest.json` | Concise summary: latest EU figures, baseline, target, per-country latest values. |
+| `latest.json` | Concise summary: latest EU figures, baseline, target, per-country latest values (with `eu_member`). EU figures, coverage and the benchmark are EU-27 only. |
 | `pipeline_status.json` | Outcome of the last recorded pipeline run (written on success *and* failure). |
 | `legislation.json` | EU road safety acts and Commission proposals with their lifecycle and relations (section 8). |
 | `commitments.json` | Policy commitments with quotes, targets and calculated outcomes (section 8). |
@@ -124,7 +124,7 @@ data portals can read, with one dataset each for the statistics, the preliminary
 commitments and the legislation register (`scripts/open_data/dcat.py`). After changing it,
 validate it against the
 [official SHACL shapes](https://semiceu.github.io/DCAT-AP/releases/3.0.0/shacl/dcat-ap-SHACL.ttl),
-e.g. `pyshacl -s dcat-ap-SHACL.ttl public/data/catalog.jsonld`. `build/openData.ts` adds a schema.org `Dataset` description to the page at
+e.g. `pyshacl -s dcat-ap-SHACL.ttl -df json-ld public/data/catalog.jsonld`. `build/openData.ts` adds a schema.org `Dataset` description to the page at
 build time and serves each schema at its own `$id`. Licences: [LICENSE-DATA.md](../LICENSE-DATA.md).
 
 JSON Schemas for each file live in `schemas/` and are enforced by the pipeline
@@ -142,7 +142,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 
 | Source | Machine-readable | Used for |
 | --- | --- | --- |
-| Eurostat `tran_sf_roadus` | Yes (API) | Primary: annual road deaths, EU27 + Member States, 1999→ |
+| Eurostat `tran_sf_roadus` | Yes (API) | Primary: annual road deaths, EU27 + Member States + IS, LI, NO, CH, 1999→ |
 | Eurostat `tran_sf_roadve`, `tran_sf_roadro` | Yes (API) | Breakdowns by mode of transport and type of road |
 | Eurostat `demo_gind` (AVG) | Yes (API) | Denominator for rates per million |
 | Eurostat `sdg_11_40` | Yes (API) | Cross-check of counts and rates (warnings only) |
@@ -219,7 +219,9 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 * Serious injuries (part of the 2030 target) are not covered.
 * Pipeline status shown on the site is the last *recorded* outcome; runs whose
   outcome and data did not change are not committed (see METHODOLOGY.md).
-* Coverage is the EU-27; the legislation register covers EU-level acts only; commitments
+* The statistics cover the EU-27 plus Iceland, Liechtenstein, Norway and Switzerland, which
+  are never part of EU totals, coverage or the benchmark; preliminary figures are EU-27
+  only; the legislation register covers EU-level acts only; commitments
   cover EU and global documents and 12 national strategies.
 
 ## 8. Legislation and policy commitments

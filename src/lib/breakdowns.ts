@@ -124,11 +124,14 @@ export interface CategoryRow {
   changeFromBaseline: number | null;
 }
 
-/** Latest year in which every category has a value (so shares add up to 100 %). */
+/**
+ * Latest year in which every category has a value (so shares add up to 100 %). Years with 0 deaths are skipped:
+ * they have no breakdown to show, and would hide that a later year with deaths has none.
+ */
 export function latestCompletePeriod(bd: Breakdowns, geo: string, dim: BreakdownDimension): string | null {
   const pts = dim.categories.map((c) => categoryPoints(bd, geo, dim.id, c.id));
   for (let i = bd.periods.length - 1; i >= 0; i--) {
-    if (pts.every((p) => p[i].value != null)) return bd.periods[i];
+    if (pts.every((p) => p[i].value != null) && pts.some((p) => p[i].value! > 0)) return bd.periods[i];
   }
   return null;
 }

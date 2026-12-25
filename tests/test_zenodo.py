@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 import zipfile
 
 import pytest
@@ -43,6 +44,31 @@ def test_record_is_an_open_dataset_linked_to_the_software(bundle):
     related = {r["identifier"]: r["relation"] for r in m["related_identifiers"]}
     assert related[DOI] == "isCompiledBy" and related["10.2908/tran_sf_roadus"] == "isDerivedFrom"
     assert "10.2908/sdg_11_40" not in related  # only a cross-check
+
+
+def test_coverage_names_the_countries_of_the_release(bundle):
+    countries = json.loads((ROOT / "public/data/countries.json").read_text(encoding="utf-8"))["countries"]
+    names = ", ".join(c["name"] for c in countries if not c["eu_member"])
+    sentence = f"the EU-27 total, the 27 Member States and 4 countries that are not EU Member States ({names})"
+    assert f"- **Coverage:** {sentence}, " in bundle.readme.read_text(encoding="utf-8")
+    assert f"The files cover {sentence} from " in bundle.metadata["description"]
+
+
+def test_older_release_without_other_countries_keeps_its_sentence(tmp_path):
+    root = tmp_path / "root"
+    for path in ("public/data", "schemas", "docs"):
+        shutil.copytree(ROOT / path, root / path)
+    for name in ("CITATION.cff", "LICENSE-DATA.md", ".zenodo.json"):
+        shutil.copy(ROOT / name, root / name)
+    file = root / "public/data/countries.json"
+    doc = json.loads(file.read_text(encoding="utf-8"))
+    doc["countries"] = [c for c in doc["countries"] if c["eu_member"]]
+    file.write_text(json.dumps(doc), encoding="utf-8")
+    schema = root / "schemas/countries.schema.json"  # an older release comes with its own schema
+    schema.write_text(schema.read_text(encoding="utf-8").replace("31", "27"), encoding="utf-8")
+    old = build(root, current_version(), "2026-12-23", DOI, tmp_path / "out")
+    assert "- **Coverage:** the EU-27 total and the 27 Member States, " in old.readme.read_text(encoding="utf-8")
+    assert "The files cover the EU-27 total and the 27 Member States from " in old.metadata["description"]
 
 
 def test_wrong_checkout_is_refused(tmp_path):

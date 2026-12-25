@@ -3,20 +3,21 @@
 Source inventory as verified on **2026-10-14** (statistics) and **2026-10-15**
 (legislation) against the live endpoints. Values quoted below come from those days'
 responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
-`tests/fixtures/legislation_2026-10-15/`.
+`tests/fixtures/legislation_2026-10-15/`. Iceland, Liechtenstein, Norway and Switzerland were
+assessed on **2026-12-24** (section 10); those responses are in `tests/fixtures/eurostat_2026-12-24/`.
 
 ## Summary
 
 | Source | Machine-readable | Official | Prelim./final | Cadence | National comparison | Used |
 | --- | --- | --- | --- | --- | --- | --- |
-| Eurostat `tran_sf_roadus` | ✅ API (JSON-stat) | ✅ | Unflagged (see below) | Annual, ~once a year | ✅ 27 MS + EU27, 1999→ | **Primary** |
-| Eurostat `tran_sf_roadve` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ from 2016 for all 27 | Breakdown by mode of transport |
-| Eurostat `demo_gind` (AVG) | ✅ API | ✅ | Flags `p`, `e`, `b` | Annual (+ revisions) | ✅ | Denominator |
-| Eurostat `sdg_11_40` | ✅ API | ✅ | Counts unflagged; rates flagged | Annual | ✅ 2000→ | Cross-check only |
+| Eurostat `tran_sf_roadus` | ✅ API (JSON-stat) | ✅ | Unflagged (see below) | Annual, ~once a year | ✅ 27 MS + EU27 + IS, LI, NO, CH, 1999→ | **Primary** |
+| Eurostat `tran_sf_roadve` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ from 2016 for all 27; IS, NO, CH earlier, LI none (§10) | Breakdown by mode of transport |
+| Eurostat `demo_gind` (AVG) | ✅ API | ✅ | Flags `p`, `e`, `b` | Annual (+ revisions) | ✅ incl. IS, LI, NO, CH | Denominator |
+| Eurostat `sdg_11_40` | ✅ API | ✅ | Counts unflagged; rates flagged | Annual | ✅ 2000→, incl. IS, LI, NO, CH | Cross-check only |
 | DG MOVE news page with next-year figures (e.g. 27 Oct 2026 for 2025) | ⚠️ HTML table (curated by hand) | ✅ | **Preliminary** (CARE where validated, national otherwise) | Twice a year (March preliminary, October “final”) | ✅ EU-27 + all 27 MS | **Preliminary series** (§5) |
 | ERSO "Data and analysis" `.xlsx` (`fatalities_per_pop_2010-24_public`) | ⚠️ manual download | ✅ | Final (CARE) | Annual | ✅ | Not used (duplicates CARE data in Eurostat) |
 | CARE database (raw) | ❌ restricted access | ✅ | — | — | — | Not used |
-| Eurostat `tran_sf_roadro` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ all 27 from 2016 (Malta missing 2019) | Breakdown by type of road (§9) |
+| Eurostat `tran_sf_roadro` | ✅ API (JSON-stat) | ✅ | Unflagged | Annual | ✅ all 27 from 2016 (Malta missing 2019); IS, NO, CH see §10, LI none | Breakdown by type of road (§9) |
 | Publications Office Cellar SPARQL (EUR-Lex metadata) | ✅ SPARQL (JSON results) | ✅ | Lifecycle status as recorded | Updated continuously | n/a (EU law) | **Legislation register** |
 | ERSO annual statistical report 2026, Table 4 (MAIS3+) | ❌ PDF only | ✅ | Final (CARE) | Annual | ❌ 18 of 27 MS, gaps, no EU total | Not used (see §8) |
 | ERSO annual report `.xlsx`, column “Seriously Injured” | ⚠️ manual download | ✅ | Final (CARE) | Annual | ❌ national police definitions | Not used (not MAIS3+) |
@@ -29,8 +30,8 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
 * **Title:** Persons killed in road accidents by age, sex and category of persons involved.
 * **Canonical URL:** https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table
 * **API endpoint:**
-  `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?format=JSON&lang=EN&unit=NR&unit=P_MHAB&geo=EU27_2020&geo=BE&…&geo=SE`
-  (all sexes, ages and person categories; about 1.6 MB)
+  `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?format=JSON&lang=EN&unit=NR&unit=P_MHAB&geo=EU27_2020&geo=BE&…&geo=CH`
+  (all sexes, ages and person categories; about 1.8 MB)
 * **Metadata:** https://ec.europa.eu/eurostat/cache/metadata/en/tran_sf_road_esms.htm
 * **Dimensions:** `freq` (A), `sex` (T/M/F/UNK), `age` (TOTAL + 7 bands), `unit`
   (`NR` number, `P_MHAB` per million inhabitants), `pers_cat` (TOTAL, PAS, DRIV, PED, UNK),
@@ -42,7 +43,8 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
   breakdown. Checked on 2026-10-17 for 2010–2024: both add up to the total in every
   country-year reported; all 27 Member States report both from 2016; the EU share of
   unknown age is 0.4–0.9 % and of unknown sex 0.1–0.5 %.
-* **Geography:** `EU27_2020` and the 27 Member States (Eurostat codes; Greece = `EL`).
+* **Geography:** `EU27_2020`, the 27 Member States (Eurostat codes; Greece = `EL`) and
+  Iceland, Liechtenstein, Norway and Switzerland (§10).
 * **Reference period:** calendar years 1999–2024 (`OBS_PERIOD_OVERALL_LATEST` = 2024).
 * **Publication date:** `UPDATE_DATA` annotation; at the first assessment 2026-08-25T23:00:00+02:00,
   latest release 5 Nov 2026.
@@ -104,7 +106,7 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
   of the year and the next year). This is the same denominator Eurostat uses for
   `sdg_11_40`.
 * **Status:** flagged; e.g. EU27_2020 2024 = 450,669,521 with flag `ep`
-  (estimated, provisional); France 2023–2025 `p`.
+  (estimated, provisional); France 2023–2025 `p`; Switzerland 2011 `b` (break in series).
 * **Publication date:** `UPDATE_DATA`; latest release 27 Oct 2026.
 * **Transformation:** used as `population_average` observations and as the
   denominator of `road_fatalities_per_million` (see METHODOLOGY.md).
@@ -148,6 +150,8 @@ responses, which are saved in `tests/fixtures/eurostat_2026-10-14/` and
   values on 9 Dec 2026 (`tran_sf_roadus` updated 5 Nov 2026, latest year 2024).
   *Check:* for every country the table's “% change on 2024” equals the change from Eurostat's
   2024 figure, so both use the same 2024 base; the 27 national figures add up to 19 351.
+  The table also has rows for EFTA countries. This site does not use them: the preliminary
+  series is for the EU-27 only.
 
 **How they are used:** a separate `preliminary_fatalities` series (source id
 `ec:dgmove_preliminary_<year>`), curated in `data/curated/preliminary_fatalities.json`, with
@@ -362,7 +366,7 @@ series is published and the serious-injury targets stay “not measured”.**
   (https://ec.europa.eu/eurostat/cache/metadata/en/tran_sf_road_esms.htm), licence and
   release as `tran_sf_roadus`.
 * **API endpoint:**
-  `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadro?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&…&geo=SE`
+  `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadro?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&…&geo=CH`
 * **Dimensions:** `freq` (A), `unit` (`NR`), `tra_infr` (`TOTAL`, `MWAY` motorways, `RD_URB`
   urban roads, `RD_RUR` rural roads, `UNK`), `geo`, `time` (1999–2024). No status flags.
 * **Definitions (ESMS):** rural = outside urban area and not a motorway (or unknown);
@@ -376,6 +380,27 @@ series is published and the serious-injury targets stay “not measured”.**
   countries' deaths are counted as unknown).
 * **Not to be confused with** `sdg_11_40` (“by type of roads”), used only as a cross-check of the total.
 
+## 10. Iceland, Liechtenstein, Norway and Switzerland (same Eurostat datasets)
+
+These four countries are not EU Member States. Assessed on 2026-12-24, with the datasets above.
+
+* **Road deaths** (`tran_sf_roadus`) and **average population** (`demo_gind`): a value for every
+  year 1999–2024. The only flag is `b` (break in series) for the Swiss population of 2011.
+* **Cross-check** (`sdg_11_40`, 2000–2024): counts and rates agree for every country and year.
+* **Breakdowns:** where a breakdown is complete, its categories add up to the total in every year,
+  and pedestrians are the same in `tran_sf_roadus` and `tran_sf_roadve`.
+
+| Country | Years with a complete breakdown |
+| --- | --- |
+| Switzerland | all, 1999–2024 |
+| Iceland | 2002–2024 |
+| Norway | 2001–2024; age 2004–2024; type of road 2009–2024 without 2012 |
+| Liechtenstein | none of the 15 years with road deaths (see below) |
+
+* **Liechtenstein** had 0 to 5 road deaths a year. Eurostat publishes 0 as a real value for 11
+  years. In the 15 years with deaths, all deaths are “unknown” by road user, vehicle, age, sex and
+  type of road, and the other categories have no value. The site keeps these as missing, never as 0.
+
 ## Candidate sources for planned pillars (not yet assessed)
 
 Listed for the roadmap in [SCOPE.md](SCOPE.md). **None of these is used yet.** Each needs a
@@ -387,7 +412,7 @@ and claims about them below are to be verified in that assessment.
 | Legislation | National transposition measures (EUR-Lex "national implementing measures") | Coverage and meaning; must not be presented as a compliance assessment |
 | Legislation | European Commission road safety pages (DG MOVE) | Which acts are listed as road-safety relevant; suitability as a curation reference |
 | Vision Zero progress | EU road safety KPIs (speed, seat belts, alcohol, etc.; serious injuries assessed in §8) | Which countries report, definitions, machine-readable availability |
-| Coverage | Eurostat data for EFTA and candidate countries (same datasets) | Completeness and comparability per country |
+| Coverage | Eurostat data for candidate countries (same datasets) | Completeness and comparability per country |
 
 ## Provenance in the published files
 

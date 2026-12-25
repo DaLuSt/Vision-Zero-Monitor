@@ -147,12 +147,12 @@ export function MultiSeriesChart({ title, subtitle: subtitleOverride, source = S
               <XAxis dataKey="period" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
                 axisLine={{ stroke: 'var(--axis)' }} minTickGap={compact ? 24 : 16} />
               <YAxis tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false} axisLine={false}
-                tickFormatter={(v: number) => fmtInt(v)} width={compact ? 48 : 60}
+                allowDecimals={measure !== 'deaths'} tickFormatter={(v: number) => fmtInt(v)} width={compact ? 48 : 60}
                 domain={yDomain ?? [0, 'auto']} allowDataOverflow={false} />
               <Tooltip content={<MultiTooltip series={series} format={format} />} cursor={{ stroke: 'var(--axis)' }} />
               {INDEX_BASE >= from && INDEX_BASE <= to && (
                 <ReferenceLine x={INDEX_BASE} stroke="var(--text-secondary)"
-                  label={compact || !wide ? undefined : { value: `${INDEX_BASE} baseline`, position: 'insideTopLeft', fill: 'var(--text-secondary)', fontSize: 12 }} />
+                  label={compact || !wide ? undefined : { value: INDEX_BASE, position: 'insideTopLeft', fill: 'var(--text-secondary)', fontSize: 12 }} />
               )}
               {measure === 'index' && <ReferenceLine y={100} stroke="var(--axis)" />}
               {series.map((s) => {

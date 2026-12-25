@@ -4,6 +4,8 @@ import { breakdownRecords, breakdownRecordsCsv, MEMBER_STATE_COUNT, type Breakdo
 import { toCsv } from '../../lib/csv';
 import { downloadText } from '../../lib/exportChart';
 import { fmtInt, fmtRate, STATUS_LABEL } from '../../lib/format';
+import { EU } from '../../lib/indicators';
+import { CountryOptions } from '../../components/CountryOptions';
 import { StatusBadge } from '../../components/StatusBadge';
 import { scrollArea } from '../../lib/scrollArea';
 
@@ -25,6 +27,8 @@ export function DataExplorer({ data }: { data: Dataset }) {
     data.observations.forEach((o) => seen.set(o.geo, o.geo_name));
     return [...seen.entries()];
   }, [data]);
+  const outsideEu = useMemo(() => new Set(data.countries.filter((c) => !c.eu_member).map((c) => c.geo)), [data]);
+  const code = (g: string) => <span className="muted">({g}{outsideEu.has(g) && ', not EU'})</span>;
   const [geo, setGeo] = useState('all');
   const [indicator, setIndicator] = useState<string>('road_fatalities');
   const [category, setCategory] = useState('all');
@@ -70,7 +74,8 @@ export function DataExplorer({ data }: { data: Dataset }) {
         <label className="field"><span>Geography</span>
           <select value={geo} onChange={(e) => reset(setGeo)(e.target.value)}>
             <option value="all">All</option>
-            {geos.map(([g, n]) => <option key={g} value={g}>{n}</option>)}
+            {geos.filter(([g]) => g === EU).map(([g, n]) => <option key={g} value={g}>{n}</option>)}
+            <CountryOptions countries={data.countries} />
           </select>
         </label>
         <label className="field"><span>Indicator</span>
@@ -132,7 +137,7 @@ export function DataExplorer({ data }: { data: Dataset }) {
             <tbody>
               {visible.map((o) => ('category' in o ? (
                 <tr key={`${o.geo}-${o.category}-${o.period}`}>
-                  <th scope="row">{o.geo_name} <span className="muted">({o.geo})</span></th>
+                  <th scope="row">{o.geo_name} {code(o.geo)}</th>
                   <td>{o.period}</td>
                   <td>{o.category_label}</td>
                   <td className="num">{fmtInt(o.value)}</td>
@@ -142,7 +147,7 @@ export function DataExplorer({ data }: { data: Dataset }) {
                 </tr>
               ) : (
                 <tr key={`${o.geo}-${o.indicator}-${o.period}`}>
-                  <th scope="row">{o.geo_name} <span className="muted">({o.geo})</span></th>
+                  <th scope="row">{o.geo_name} {code(o.geo)}</th>
                   <td>{o.period}</td>
                   <td>{data.indicators.find((i) => i.id === o.indicator)?.name ?? o.indicator}</td>
                   <td className="num">{o.indicator === 'road_fatalities_per_million' ? fmtRate(o.value) : fmtInt(o.value)}</td>

@@ -6,7 +6,7 @@ so that source changes are reviewed in one place.
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 
 EUROSTAT_API_BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{code}/default/table"
@@ -44,12 +44,22 @@ MEMBER_STATES: dict[str, tuple[str, str]] = {
     "SE": ("SE", "Sweden"),
 }
 
-GEO_NAMES: dict[str, str] = {
-    EU_AGGREGATE: "European Union (27 countries, from 2020)",
-    **{code: name for code, (_, name) in MEMBER_STATES.items()},
+# Not EU Member States; never part of EU totals, coverage, rankings or targets.
+NON_EU_COUNTRIES: dict[str, tuple[str, str]] = {
+    "IS": ("IS", "Iceland"),
+    "LI": ("LI", "Liechtenstein"),
+    "NO": ("NO", "Norway"),
+    "CH": ("CH", "Switzerland"),
 }
 
-ALL_GEOS: list[str] = [EU_AGGREGATE, *MEMBER_STATES]
+COUNTRIES: dict[str, tuple[str, str]] = {**MEMBER_STATES, **NON_EU_COUNTRIES}
+
+GEO_NAMES: dict[str, str] = {
+    EU_AGGREGATE: "European Union (27 countries, from 2020)",
+    **{code: name for code, (_, name) in COUNTRIES.items()},
+}
+
+ALL_GEOS: list[str] = [EU_AGGREGATE, *COUNTRIES]
 
 # Datasets fetched from the Eurostat API. `params` are fixed dimension filters.
 SOURCES: dict[str, dict] = {
@@ -262,7 +272,8 @@ BREAKDOWNS: list[dict] = [
 
 # Validation thresholds.
 REVISION_WARN_FRACTION = 0.05      # flag value revisions larger than 5 %
-COVERAGE_DROP_FAIL_FRACTION = 0.10  # fail if non-null observations drop by >10 %
+COVERAGE_DROP_FAIL_FRACTION = 0.10  # fail if non-null values of the EU total and Member States drop by >10 %
+NON_EU_COVERAGE_DROP_FAIL_FRACTION = 0.50  # the same for the other countries: a gap in one small country is no failure
 CROSS_CHECK_RATE_TOLERANCE = 0.06  # per 100k: sdg_11_40 rounds to 1 decimal
 SOURCE_RATE_WARN_FRACTION = 0.10   # tran_sf_roadus P_MHAB is an integer with its own denominator
 
@@ -271,5 +282,5 @@ PEDESTRIAN_TOLERANCE = 0.02      # road-user PED vs vehicle OTH: warn above max(
 
 HTTP_TIMEOUT_SECONDS = 60
 HTTP_MAX_BYTES = 20 * 1024 * 1024
-HTTP_RETRIES = 3
+HTTP_RETRIES = 5                 # waits 2, 4, 8 and 16 s; Eurostat sometimes answers HTTP 500 at random
 USER_AGENT = "vision-zero-monitor/1.0 (+https://github.com/DaLuSt/Vision-Zero-Monitor)"

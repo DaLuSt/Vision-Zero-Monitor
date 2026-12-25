@@ -76,7 +76,7 @@ export function makeCommitments(): Commitments {
         id: 'un', title: 'Second Decade of Action for Road Safety', level: 'global', scope: 'World',
         issuer: 'United Nations General Assembly', form: 'un_resolution', date: '2020-08-31',
         nature: 'UN General Assembly resolution. Not legally binding.',
-        targets: [target({ measure: null, baseline_year: 2021, not_measured_reason: 'A global goal; this dashboard covers the EU only.' })],
+        targets: [target({ measure: null, baseline_year: 2021, not_measured_reason: 'A global goal; this site has no worldwide figures.' })],
       }),
     ],
   };

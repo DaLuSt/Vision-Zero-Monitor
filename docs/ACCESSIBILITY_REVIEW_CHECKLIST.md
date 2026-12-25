@@ -3,7 +3,7 @@
 A manual check that Vision Zero Monitor can be used with a screen reader. It complements the
 automated checks that run on every pull request:
 
-* `e2e/a11y.spec.ts`: axe (WCAG 2.1 A/AA) on all 12 pages, light and dark, desktop and mobile;
+* `e2e/a11y.spec.ts`: axe (WCAG 2.1 A/AA) on all pages, light and dark, desktop and mobile;
   a distinct title per page; chart and heading names that read correctly.
 * `e2e/keyboard.spec.ts`: skip link, navigation with Tab and Enter, a visible focus indicator on
   every tab stop, no keyboard traps, chart builder and legislation filters by keyboard.
@@ -73,6 +73,8 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | C6 | Data explorer: change a filter | The number of rows or an updated table is announced, or is easy to find | ☐ |
 | C7 | Commitments: move to a national strategy, e.g. Spain, and open “Quote, source and explanation” | The Spanish quote is read with Spanish pronunciation, then “Official English translation” and the English text | ☐ |
 | C8 | Country page (Netherlands): list the headings | “Netherlands”, “Preliminary 2025 figure” (until Eurostat publishes 2025), “Who dies on the roads in the Netherlands”, “Commitments covering the Netherlands”, “Upcoming EU transposition deadlines”, “Data availability and sources” | ☐ |
+| C9 | Countries: move through the table to the rows after the last Member State | The group heading “Not EU Member States” is announced before Iceland, Liechtenstein, Norway and Switzerland; the first group is “EU Member States” | ☐ |
+| C10 | Country page (Norway): read the start of the page and list the headings | “Norway is not an EU Member State.” is read after the country name; there is no heading for EU commitments or for transposition deadlines | ☐ |
 
 ## D. Downloads and links
 

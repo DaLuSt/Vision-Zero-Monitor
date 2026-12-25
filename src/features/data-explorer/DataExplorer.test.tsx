@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
-import { makeBreakdowns, makeDataset } from '../../test/fixtures';
+import { makeBreakdowns, makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import { DataExplorer } from './DataExplorer';
 
 afterEach(() => vi.restoreAllMocks());
@@ -38,6 +38,22 @@ it('filters a breakdown by category, marks EU years that are not comparable and 
   // Leaving the breakdown shows the totals again and drops the category filter.
   await user.selectOptions(screen.getByLabelText('Indicator'), 'road_fatalities');
   expect(screen.queryByLabelText('Road user')).not.toBeInTheDocument();
+});
+
+it('says which countries are not in the EU, in the filter and in every row', async () => {
+  const user = userEvent.setup();
+  render(<DataExplorer data={makeDatasetWithNonEu()} />);
+  const select = screen.getByLabelText('Geography');
+  expect(within(select).getAllByRole('option').slice(0, 2).map((o) => o.textContent)).toEqual(['All', 'European Union']);
+  expect(within(within(select).getByRole('group', { name: 'EU Member States' })).getAllByRole('option')).toHaveLength(3);
+  expect(within(within(select).getByRole('group', { name: 'Not EU Member States' })).getAllByRole('option')).toHaveLength(2);
+  for (const indicator of ['road_fatalities', 'by:road_user']) {
+    await user.selectOptions(screen.getByLabelText('Indicator'), indicator);
+    await user.selectOptions(select, 'NO');
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Norway (NO, not EU)');
+    await user.selectOptions(select, 'NL');
+    expect(screen.getAllByRole('rowheader')[0]).toHaveTextContent('Netherlands (NL)');
+  }
 });
 
 it('works without breakdown data', () => {

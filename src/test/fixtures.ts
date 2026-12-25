@@ -8,7 +8,7 @@ const SRC = 'https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/defau
 
 export function obs(geo: string, indicator: IndicatorId, period: string, value: number | null, status: Status = value == null ? 'missing' : 'unknown', flag: string | null = null): Observation {
   return {
-    geo, geo_name: { EU27_2020: 'European Union', NL: 'Netherlands', BE: 'Belgium', MT: 'Malta' }[geo] ?? geo,
+    geo, geo_name: { EU27_2020: 'European Union', NL: 'Netherlands', BE: 'Belgium', MT: 'Malta', LI: 'Liechtenstein', NO: 'Norway' }[geo] ?? geo,
     indicator, period, frequency: 'annual', value,
     unit: indicator === 'road_fatalities_per_million' ? 'per million inhabitants' : 'persons',
     status, source_flag: flag, source_id: indicator === 'road_fatalities_per_million' ? 'derived:road_fatalities_per_million' : 'eurostat:tran_sf_roadus',
@@ -79,6 +79,41 @@ export function makeDataset(overrides: Partial<Dataset> = {}): Dataset {
     },
     ...overrides,
   };
+}
+
+/**
+ * SYNTHETIC: the dataset above plus two countries outside the EU. Norway has the lowest rate of all and a complete
+ * breakdown; Liechtenstein has the highest rate, 0 deaths in 2019 and 2022, and 3 deaths in 2023, all "unknown".
+ */
+export function makeDatasetWithNonEu(): Dataset {
+  const d = makeDataset();
+  d.countries.push(
+    { geo: 'LI', iso2: 'LI', name: 'Liechtenstein', eu_member: false },
+    { geo: 'NO', iso2: 'NO', name: 'Norway', eu_member: false },
+  );
+  d.observations.push(
+    obs('LI', 'road_fatalities', '2019', 0),
+    obs('LI', 'road_fatalities', '2022', 0),
+    obs('LI', 'road_fatalities', '2023', 3),
+    obs('LI', 'road_fatalities_per_million', '2022', 0),
+    obs('LI', 'road_fatalities_per_million', '2023', 75),
+    obs('NO', 'road_fatalities', '2019', 100),
+    obs('NO', 'road_fatalities', '2022', 110),
+    obs('NO', 'road_fatalities', '2023', 88),
+    obs('NO', 'road_fatalities_per_million', '2023', 16),
+  );
+  const bd = d.breakdowns!;
+  for (const dim of bd.dimensions as { id: 'road_user' | 'vehicle'; categories: { id: string }[] }[]) {
+    dim.categories.forEach((c, i) => {
+      const unknown = i === dim.categories.length - 1;
+      // As published: the last vehicle group is empty too, because it also needs codes that are absent.
+      bd.series.push(
+        bs('LI', dim.id, c.id, [null, 0, null, null, 0, unknown && dim.id === 'road_user' ? 3 : null]),
+        bs('NO', dim.id, c.id, [null, 25, null, null, 27, unknown ? 1 : 29]),
+      );
+    });
+  }
+  return d;
 }
 
 const PERIODS = ['2018', '2019', '2020', '2021', '2022', '2023'];

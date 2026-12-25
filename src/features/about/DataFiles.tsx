@@ -17,7 +17,7 @@ interface DataFile {
 export const DATA_FILES: DataFile[] = [
   {
     name: 'observations', title: 'Observations',
-    contents: 'One record per country (EU-27 and the EU total), indicator and year: road deaths, road deaths per million inhabitants and average population, each with its value (null when missing), status, Eurostat flag, source and dates.',
+    contents: 'One record per country (the 27 EU Member States, Iceland, Liechtenstein, Norway and Switzerland) and for the EU total, indicator and year: road deaths, road deaths per million inhabitants and average population, each with its value (null when missing), status, Eurostat flag, source and dates.',
     updated: 'Weekly check; changes when Eurostat publishes new or revised figures', source: 'Eurostat tran_sf_roadus, demo_gind',
   },
   {
@@ -51,7 +51,8 @@ export const DATA_FILES: DataFile[] = [
     updated: 'With every data update', source: 'Pipeline',
   },
   {
-    name: 'countries', title: 'Countries', contents: 'The 27 Member States with Eurostat and ISO codes.',
+    name: 'countries', title: 'Countries',
+    contents: 'The 27 EU Member States and four other countries, with Eurostat and ISO codes. eu_member says which countries are in the EU.',
     updated: 'Rarely', source: 'Pipeline configuration',
   },
   {

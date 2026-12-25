@@ -72,6 +72,11 @@ describe('helpers', () => {
     expect(text).toContain('provisional or estimated');
     expect(describeSeries([], 'X', String)).toContain('No data');
   });
+
+  it('describeSeries gives no percentage for a change from 0', () => {
+    const points = [['2022', 0], ['2023', 3]].map(([period, value]) => ({ period: String(period), value: Number(value), status: 'unknown' as const, flag: null }));
+    expect(describeSeries(points, 'X', String)).toBe('X went from 0 in 2022 to 3 in 2023.');
+  });
 });
 
 describe('country rows and sorting', () => {

@@ -102,7 +102,8 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 ## Milestone 9 — Wider coverage 🔜
 
 * 🔜 R8: serious injuries and EU road safety KPIs, where comparable official data exist.
-* 🔜 R9: EFTA and candidate countries in the statistics pillar.
+* ✅ R9: EFTA countries (Iceland, Liechtenstein, Norway, Switzerland) in the statistics pillar (Dec 2026).
+* 🔜 R9: candidate countries in the statistics pillar.
 
 ## Milestone 10 — Country pages ✅ (first release)
 

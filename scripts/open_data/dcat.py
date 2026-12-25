@@ -27,8 +27,9 @@ LABELS = {"TRAN": "Transport", "JUST": "Justice, legal system and public safety"
 
 # id, date first published, title, description, theme, update frequency, keywords, JSON files, CSV tables, sources
 DATASETS: list[dict[str, Any]] = [
-    {"id": "statistics", "issued": "2026-10-17", "from": "observations", "title": "Road deaths in the EU and its Member States",
-     "description": "Official annual road deaths since 1999 for the EU-27 and every Member State, rates per million inhabitants, "
+    {"id": "statistics", "issued": "2026-10-17", "from": "observations", "title": "Road deaths in the EU and EFTA countries",
+     "description": "Official annual road deaths since 1999 for the EU-27, every Member State and four countries that are not EU "
+                    "Member States (Iceland, Liechtenstein, Norway and Switzerland), rates per million inhabitants, "
                     "and breakdowns by road user, vehicle, age, sex and type of road. Compiled from Eurostat, with the source, "
                     "status and retrieval date of the figures. Missing values are left empty, never estimated.",
      "theme": "TRAN", "frequency": "ANNUAL", "type": "STATISTICAL",
@@ -37,7 +38,8 @@ DATASETS: list[dict[str, Any]] = [
      "sources": ["https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table",
                  "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadve/default/table",
                  "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table",
-                 "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"]},
+                 "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table"],
+     "spatial": ["EUR", "ISL", "LIE", "NOR", "CHE"]},
     {"id": "preliminary", "issued": "2026-12-09", "from": "preliminary", "title": "Preliminary road deaths in the EU",
      "description": "Provisional road deaths for the latest year, as published by the European Commission before Eurostat. "
                     "A separate series that should not be mixed with the official statistics.",
@@ -109,6 +111,7 @@ def catalogue(docs: dict[str, Any]) -> dict[str, Any]:
     period = {"statistics": (years[0], years[-1]), "preliminary": (preliminary["period"], preliminary["period"])}
     sources = {"preliminary": [preliminary["source"]["url"]]}
 
+    europe = _term("country/EUR", "dct:Location")
     datasets = []
     for d in DATASETS:
         entry: dict[str, Any] = {
@@ -123,7 +126,7 @@ def catalogue(docs: dict[str, Any]) -> dict[str, Any]:
             "dct:language": _term("language/ENG", "dct:LinguisticSystem"),
             "dct:accrualPeriodicity": _term(f"frequency/{d['frequency']}", "dct:Frequency"),
             "dct:accessRights": _term("access-right/PUBLIC", "dct:RightsStatement"),
-            "dct:spatial": _term("country/EUR", "dct:Location"),
+            "dct:spatial": [_term(f"country/{c}", "dct:Location") for c in d["spatial"]] if "spatial" in d else europe,
             "dct:issued": {"@value": d["issued"], "@type": "xsd:date"},
             "dct:modified": _time(modified[d["id"]]),
             "dcat:landingPage": _typed(SITE, "foaf:Document"),

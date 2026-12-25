@@ -25,7 +25,7 @@ export function describeSeries(points: Point[], subject: string, fmt: (v: number
   const max = withData.reduce((a, b) => (b.value! > a.value! ? b : a));
   const change = pctChange(last.value, first.value);
   const parts = [
-    `${subject} ${first.period === last.period ? `in ${first.period} was ${fmt(first.value!)}` : `went from ${fmt(first.value!)} in ${first.period} to ${fmt(last.value!)} in ${last.period} (${fmtPct(change)})`}.`,
+    `${subject} ${first.period === last.period ? `in ${first.period} was ${fmt(first.value!)}` : `went from ${fmt(first.value!)} in ${first.period} to ${fmt(last.value!)} in ${last.period}${change != null ? ` (${fmtPct(change)})` : ''}`}.`,
   ];
   if (withData.length > 2) parts.push(`The highest value was ${fmt(max.value!)} in ${max.period}; the lowest was ${fmt(min.value!)} in ${min.period}.`);
   const gaps = missingPeriods(points);

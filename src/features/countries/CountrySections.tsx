@@ -6,6 +6,7 @@ import { euComparison, inSentence, rankPhrase } from '../../lib/country';
 import { actCitation, actSubject, todayIso, upcomingDeadlines } from '../../lib/legislation';
 import { baselineLabel, FORM_LABEL, isYearOnly, nationalFor } from '../../lib/commitments';
 import { scrollArea } from '../../lib/scrollArea';
+import { NoBreakdown } from '../breakdowns/NoBreakdown';
 
 type Loaded<T> = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; doc: T };
 
@@ -28,8 +29,10 @@ export function EuComparisonText({ data, geo, name }: { data: Dataset; geo: stri
   return (
     <p>
       In {c.period}, {inSentence(name)} recorded <strong>{fmtRate(c.rate)}</strong> road deaths per million inhabitants
-      {c.euRate != null && <>, against {fmtRate(c.euRate)} for the EU as a whole</>}. That is{' '}
-      <strong>{rankPhrase(c.rank, c.ranked)}</strong> rate of the {c.ranked} Member States with a figure for {c.period}.
+      {c.euRate != null && <>, against {fmtRate(c.euRate)} for the EU as a whole</>}.
+      {c.rank != null && (
+        <> That is <strong>{rankPhrase(c.rank, c.ranked)}</strong> rate of the {c.ranked} Member States with a figure for {c.period}.</>
+      )}
     </p>
   );
 }
@@ -47,6 +50,14 @@ export function WhoDies({ data, geo, name }: { data: Dataset; geo: string; name:
         : [];
       return { dim, period, rows };
     });
+  if (dims.every((d) => !d.period)) {
+    return (
+      <section className="panel" aria-labelledby="who-heading">
+        <h2 id="who-heading">Who dies on the roads in {inSentence(name)}</h2>
+        <NoBreakdown name={name} />
+      </section>
+    );
+  }
   return (
     <section className="panel" aria-labelledby="who-heading">
       <h2 id="who-heading">Who dies on the roads in {inSentence(name)}</h2>

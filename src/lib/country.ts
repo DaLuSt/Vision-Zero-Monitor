@@ -1,12 +1,25 @@
 import type { Country, Observation } from '../types/data';
 import { EU, latestPoint, pointAt, series } from './indicators';
 
+/** EU Member States and other countries, each sorted by name. */
+export function splitCountries(countries: Country[]): { eu: Country[]; other: Country[] } {
+  const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+  return { eu: sorted.filter((c) => c.eu_member), other: sorted.filter((c) => !c.eu_member) };
+}
+
+/** Below this number of deaths a year, rates and percentages get a caution (docs/METHODOLOGY.md § Small numbers). */
+export const SMALL_COUNT = 50;
+
+export function isSmallCount(n: number | null): boolean {
+  return n != null && n >= 0 && n < SMALL_COUNT;
+}
+
 export interface EuComparison {
   period: string;
   rate: number;
   euRate: number | null;
-  /** 1 = lowest rate per million among Member States with a rate for the same year; ties share a rank. */
-  rank: number;
+  /** 1 = lowest rate per million among Member States with a rate for the same year; ties share a rank. Null outside the EU. */
+  rank: number | null;
   ranked: number;
 }
 
@@ -14,7 +27,8 @@ export interface EuComparison {
 export function euComparison(obs: Observation[], countries: Country[], geo: string): EuComparison | null {
   const own = latestPoint(series(obs, geo, 'road_fatalities_per_million'));
   if (!own || own.value == null) return null;
-  const rates = countries
+  const members = countries.filter((c) => c.eu_member);
+  const rates = members
     .map((c) => pointAt(series(obs, c.geo, 'road_fatalities_per_million'), own.period)?.value)
     .filter((v): v is number => v != null);
   const eu = pointAt(series(obs, EU, 'road_fatalities_per_million'), own.period)?.value ?? null;
@@ -22,7 +36,7 @@ export function euComparison(obs: Observation[], countries: Country[], geo: stri
     period: own.period,
     rate: own.value,
     euRate: eu,
-    rank: 1 + rates.filter((r) => r < own.value!).length,
+    rank: members.some((c) => c.geo === geo) ? 1 + rates.filter((r) => r < own.value!).length : null,
     ranked: rates.length,
   };
 }

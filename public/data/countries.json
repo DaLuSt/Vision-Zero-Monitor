@@ -1,5 +1,5 @@
 {
- "schema_version": "1.2.0",
+ "schema_version": "1.3.0",
  "countries": [
   {
    "geo": "BE",
@@ -162,6 +162,30 @@
    "iso2": "SE",
    "name": "Sweden",
    "eu_member": true
+  },
+  {
+   "geo": "IS",
+   "iso2": "IS",
+   "name": "Iceland",
+   "eu_member": false
+  },
+  {
+   "geo": "LI",
+   "iso2": "LI",
+   "name": "Liechtenstein",
+   "eu_member": false
+  },
+  {
+   "geo": "NO",
+   "iso2": "NO",
+   "name": "Norway",
+   "eu_member": false
+  },
+  {
+   "geo": "CH",
+   "iso2": "CH",
+   "name": "Switzerland",
+   "eu_member": false
   }
  ]
 }

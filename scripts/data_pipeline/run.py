@@ -106,8 +106,8 @@ def build_documents(raw: dict[str, RawSource], generated_at: str, previous_obs: 
         "observations": {"schema_version": config.SCHEMA_VERSION, "generated_at": generated_at, "observations": observations},
         "countries": {
             "schema_version": config.SCHEMA_VERSION,
-            "countries": [{"geo": g, "iso2": iso, "name": name, "eu_member": True}
-                          for g, (iso, name) in config.MEMBER_STATES.items()],
+            "countries": [{"geo": g, "iso2": iso, "name": name, "eu_member": g in config.MEMBER_STATES}
+                          for g, (iso, name) in config.COUNTRIES.items()],
         },
         "indicators": {"schema_version": config.SCHEMA_VERSION, "indicators": config.INDICATORS},
         "latest": latest,
@@ -119,7 +119,8 @@ def build_documents(raw: dict[str, RawSource], generated_at: str, previous_obs: 
         "schema_version": config.SCHEMA_VERSION,
         "generated_at": generated_at,
         "content_hash": content_hash(observations, result.sources, breakdowns,
-                                     {"targets": targets, "indicators": config.INDICATORS, "notice": FREQUENCY_NOTICE}),
+                                     {"targets": targets, "indicators": config.INDICATORS, "notice": FREQUENCY_NOTICE,
+                                      "countries": docs["countries"]["countries"]}),
         "frequency_notice": FREQUENCY_NOTICE,
         "status_vocabulary": STATUS_VOCABULARY,
         "sources": result.sources,

@@ -44,7 +44,7 @@ the row). *API* links return the number directly as JSON: look for `"value":{"0"
 
 Expected values below were taken from the published data on **22 Dec 2026** (Eurostat
 release of `tran_sf_roadus`: 5 Nov 2026; `tran_sf_roadve` and `tran_sf_roadro`: 25 Aug 2026;
-`demo_gind` and `sdg_11_40`: 27 Oct 2026). If the site shows a newer release, update the *Expected* column from the
+`demo_gind` and `sdg_11_40`: 27 Oct 2026); rows A8, A9 and B5 were added on 24 Dec 2026. If the site shows a newer release, update the *Expected* column from the
 site first, then compare with the source.
 
 ## A. Road deaths (counts) — `tran_sf_roadus`
@@ -61,6 +61,8 @@ Filters in the data browser: *sex* Total, *age* Total, *category of person* Tota
 | A5 | Romania, 2024 | Countries → Romania | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=RO&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 1,478 | ☐ |
 | A6 | Malta, 2024 (small country) | Countries → Malta | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=MT&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 12 | ☐ |
 | A7 | One country and year of your own choice | Data explorer | Data browser | (from the site) | ☐ |
+| A8 | Norway, 2024 (not an EU Member State) | Countries → Norway | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=NO&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 87 | ☐ |
+| A9 | Liechtenstein, 2024 (not an EU Member State) | Countries → Liechtenstein | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=LI&time=2024&sex=T&age=TOTAL&pers_cat=TOTAL&unit=NR) | 3 | ☐ |
 
 ## B. Rates per million inhabitants
 
@@ -75,6 +77,7 @@ value by 10).
 | B2 | Netherlands 2024 vs `sdg_11_40` | same | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=NL&time=2024&tra_infr=TOTAL&unit=RT) | 3.1 per 100,000 (≈ 31) | ☐ |
 | B3 | EU-27 2024 vs `sdg_11_40` | Overview, rate KPI | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=EU27_2020&time=2024&tra_infr=TOTAL&unit=RT) | 44.2 (sdg: 4.4) | ☐ |
 | B4 | Romania 2024 | Countries table | [Population API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?geo=RO&indic_de=AVG&time=2024) | 77.6 | ☐ |
+| B5 | Norway 2024 vs `sdg_11_40` | Countries → Norway | [API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?geo=NO&time=2024&tra_infr=TOTAL&unit=RT) | 15.6 (sdg: 1.6) | ☐ |
 
 **Note R.** Eurostat's own per-million column in `tran_sf_roadus` (unit `P_MHAB`) has whole
 numbers only and a slightly different denominator, so it can differ from the site's rate (for

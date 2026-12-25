@@ -1,7 +1,7 @@
 {
- "schema_version": "1.2.0",
- "generated_at": "2026-11-09T15:16:56Z",
- "content_hash": "sha256:07bae1470da4126e2ef9b58ca340765f9fcad2d62678acbaca6a1090b57f1a33",
+ "schema_version": "1.3.0",
+ "generated_at": "2026-12-24T20:27:19Z",
+ "content_hash": "sha256:d9bd84652ea74ac2c818f366b74d31feef7e8b3fdc38109a062cb965f51cfa29",
  "frequency_notice": "Official fatality statistics are published periodically. This dashboard checks for updated data weekly; the underlying figures are not necessarily weekly.",
  "status_vocabulary": {
   "final": "Published by the source as final.",
@@ -18,10 +18,10 @@
    "dataset": "tran_sf_roadus",
    "role": "primary",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table",
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?format=JSON&lang=EN&unit=NR&unit=P_MHAB&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE",
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?format=JSON&lang=EN&unit=NR&unit=P_MHAB&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=IS&geo=LI&geo=NO&geo=CH",
    "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/tran_sf_road_esms.htm",
    "source_published_at": "2026-11-05T22:00:00Z",
-   "retrieved_at": "2026-11-09T15:17:00Z",
+   "retrieved_at": "2026-12-24T20:27:21Z",
    "latest_period_in_source": "2024",
    "status_flag_labels": {},
    "license": "Eurostat reuse policy (Commission Decision 2011/833/EU); reuse with acknowledgement of the source"
@@ -33,10 +33,10 @@
    "dataset": "tran_sf_roadve",
    "role": "breakdown",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadve/default/table",
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadve?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE",
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadve?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=IS&geo=LI&geo=NO&geo=CH",
    "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/tran_sf_road_esms.htm",
    "source_published_at": "2026-08-25T21:00:00Z",
-   "retrieved_at": "2026-11-09T15:17:02Z",
+   "retrieved_at": "2026-12-24T20:27:22Z",
    "latest_period_in_source": "2024",
    "status_flag_labels": {},
    "license": "Eurostat reuse policy (Commission Decision 2011/833/EU); reuse with acknowledgement of the source"
@@ -48,10 +48,10 @@
    "dataset": "tran_sf_roadro",
    "role": "breakdown",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadro/default/table",
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadro?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE",
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadro?format=JSON&lang=EN&unit=NR&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=IS&geo=LI&geo=NO&geo=CH",
    "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/tran_sf_road_esms.htm",
    "source_published_at": "2026-08-25T21:00:00Z",
-   "retrieved_at": "2026-11-09T15:17:02Z",
+   "retrieved_at": "2026-12-24T20:27:25Z",
    "latest_period_in_source": "2024",
    "status_flag_labels": {},
    "license": "Eurostat reuse policy (Commission Decision 2011/833/EU); reuse with acknowledgement of the source"
@@ -63,10 +63,10 @@
    "dataset": "demo_gind",
    "role": "denominator",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table",
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&lang=EN&indic_de=AVG&sinceTimePeriod=1999&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE",
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&lang=EN&indic_de=AVG&sinceTimePeriod=1999&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=IS&geo=LI&geo=NO&geo=CH",
    "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/demo_gind_esms.htm",
    "source_published_at": "2026-10-27T22:00:00Z",
-   "retrieved_at": "2026-11-09T15:17:03Z",
+   "retrieved_at": "2026-12-24T20:27:26Z",
    "latest_period_in_source": "2026",
    "status_flag_labels": {
     "b": "break in time series",
@@ -85,10 +85,10 @@
    "dataset": "sdg_11_40",
    "role": "cross_check",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_40/default/table",
-   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?format=JSON&lang=EN&tra_infr=TOTAL&unit=NR&unit=RT&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE",
+   "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?format=JSON&lang=EN&tra_infr=TOTAL&unit=NR&unit=RT&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=IS&geo=LI&geo=NO&geo=CH",
    "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/sdg_11_40_esmsip2.htm",
    "source_published_at": "2026-10-27T22:00:00Z",
-   "retrieved_at": "2026-11-09T15:17:03Z",
+   "retrieved_at": "2026-12-24T20:27:27Z",
    "latest_period_in_source": "2024",
    "status_flag_labels": {
     "b": "break in time series",
@@ -110,7 +110,7 @@
    "api_url": null,
    "metadata_url": "https://github.com/DaLuSt/Vision-Zero-Monitor/blob/main/docs/METHODOLOGY.md#rates-per-million-inhabitants",
    "source_published_at": null,
-   "retrieved_at": "2026-11-09T15:17:03Z",
+   "retrieved_at": "2026-12-24T20:27:26Z",
    "latest_period_in_source": null,
    "status_flag_labels": {},
    "license": "Derived from Eurostat data; same reuse terms apply"
@@ -156,9 +156,9 @@
   ]
  },
  "revisions": {
-  "compared_with": "2026-11-02T14:50:14Z",
+  "compared_with": "2026-11-09T15:16:56Z",
   "changed": 0,
-  "added": 0,
+  "added": 312,
   "removed": 0,
   "examples": []
  }

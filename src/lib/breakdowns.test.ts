@@ -2,7 +2,7 @@ import {
   barRows, breakdownCsv, categoryColor, categoryPoints, categoryRows, euComparableFrom, latestCompletePeriod, parseCategoryKey,
   perMillion, sharePoints,
 } from './breakdowns';
-import { makeBreakdowns, makeDataset } from '../test/fixtures';
+import { makeBreakdowns, makeDataset, makeDatasetWithNonEu } from '../test/fixtures';
 
 const bd = makeBreakdowns();
 const roadUser = bd.dimensions[0];
@@ -24,6 +24,15 @@ describe('breakdown helpers', () => {
     expect(latestCompletePeriod(bd, 'NL', vehicle)).toBe('2023');
     expect(latestCompletePeriod(bd, 'MT', vehicle)).toBe('2022');
     expect(latestCompletePeriod(bd, 'BE', vehicle)).toBeNull();
+  });
+
+  it('does not take a year with 0 deaths for the latest complete breakdown', () => {
+    const all = makeDatasetWithNonEu().breakdowns!;
+    expect(categoryPoints(all, 'LI', 'vehicle', 'CAR').map((p) => p.value)).toEqual([null, 0, null, null, 0, null]);
+    for (const dim of all.dimensions) {
+      expect(latestCompletePeriod(all, 'LI', dim)).toBeNull();
+      expect(latestCompletePeriod(all, 'NO', dim)).toBe('2023');
+    }
   });
 
   it('computes shares that add up to 100 % and leave incomplete years empty', () => {

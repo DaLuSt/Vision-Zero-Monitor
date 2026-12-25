@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
-import { makeDataset } from '../../test/fixtures';
+import { makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import type { Dataset } from '../../types/data';
 import * as exportChart from '../../lib/exportChart';
 
@@ -98,6 +98,35 @@ describe('Chart builder', () => {
     expect(screen.getByText('(4 selected)')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear countries' }));
     expect(screen.getByText('(1 selected)')).toBeInTheDocument();
+  });
+
+  it('names countries outside the EU as such in the selection, the chart and the CSV', async () => {
+    const user = userEvent.setup();
+    await renderAt('#/charts?geo=EU27_2020,NO,NL&measure=rate&from=2019', makeDatasetWithNonEu());
+    const group = await screen.findByRole('group', { name: 'Not EU Member States' });
+    expect(within(group).getAllByRole('checkbox')).toHaveLength(2);
+    expect(within(group).getByRole('checkbox', { name: 'Norway' })).toBeChecked();
+    const fig = screen.getByRole('figure', { name: /3 geographies compared/ });
+    expect(within(within(fig).getByRole('list', { name: 'Legend' })).getAllByRole('listitem').map((l) => l.textContent?.trim()))
+      .toEqual(['EU total', 'Netherlands', 'Norway (not EU)']);
+    await user.click(within(fig).getByRole('button', { name: /^CSV/ }));
+    expect(vi.mocked(exportChart.downloadText).mock.calls[0][0]).toContain('NO,Norway (not EU),2023,rate,16,unknown');
+    expect(screen.queryByText(/Small numbers/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'All countries' }));
+    expect(screen.getByText('(6 selected)')).toBeInTheDocument();
+    expect(window.location.hash).toContain('geo=EU27_2020,BE,MT,NL,LI,NO');
+  });
+
+  it('warns about small numbers for rates and indexes, and says when there is no index', async () => {
+    const user = userEvent.setup();
+    await renderAt('#/charts?geo=EU27_2020,NL,LI,MT&measure=index', makeDatasetWithNonEu());
+    expect(await screen.findByText(/^Small numbers: Malta, Liechtenstein\. With fewer than 50 deaths/)).toBeInTheDocument();
+    expect(screen.getByText('No index for Liechtenstein: there is no 2019 figure above 0 to compare with.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Per million inhabitants' }));
+    expect(screen.getByText(/^Small numbers: Malta, Liechtenstein/)).toBeInTheDocument();
+    expect(screen.queryByText(/^No index/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Deaths' }));
+    expect(screen.queryByText(/^Small numbers/)).not.toBeInTheDocument();
   });
 
   it('downloads the chart as PNG and CSV', async () => {

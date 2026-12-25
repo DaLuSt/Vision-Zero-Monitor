@@ -27,7 +27,7 @@ export function FreshnessPanel({ data, detailed = false }: { data: Dataset; deta
           <dd>{m.coverage.member_states_reporting} of {m.coverage.member_states_total}</dd>
         </div>
         <div>
-          <dt>Missing countries</dt>
+          <dt>Missing Member States</dt>
           <dd>{m.coverage.missing.length ? m.coverage.missing.map((g) => names.get(g) ?? g).join(', ') : 'None'}</dd>
         </div>
         <div>

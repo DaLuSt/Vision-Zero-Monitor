@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
-import { makeDataset } from '../../test/fixtures';
+import { makeDataset, makeDatasetWithNonEu } from '../../test/fixtures';
 import type { Dataset } from '../../types/data';
 import * as exportChart from '../../lib/exportChart';
 
@@ -97,6 +97,22 @@ describe('Road users page', () => {
     expect(labels.map((l) => bands.findIndex(([, name]) => l.includes(name)))).toEqual([0, 1, 2, 3]);
     const jump = screen.getByRole('navigation', { name: 'Breakdowns' });
     expect(within(jump).getAllByRole('link').map((a) => a.textContent)).toEqual(['Road user', 'Mode of transport', 'Age group']);
+  });
+
+  it('explains in one place that a country has no breakdown, and never shows 0 instead', async () => {
+    await renderAt('#/road-users?geo=LI', makeDatasetWithNonEu());
+    expect(await screen.findByText(/^No breakdown is available for Liechtenstein\./)).toBeInTheDocument();
+    expect(screen.getByText('Liechtenstein is not an EU Member State.')).toBeInTheDocument();
+    expect(screen.getByText(/Small numbers: Liechtenstein had 3 road deaths in 2023/)).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Breakdowns' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: /^By / })).not.toBeInTheDocument();
+  });
+
+  it('shows the breakdown of a country outside the EU', async () => {
+    await renderAt('#/road-users?geo=NO', makeDatasetWithNonEu());
+    expect(await screen.findByText('Norway is not an EU Member State.')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'By road user' })).toBeInTheDocument();
+    expect(screen.queryByText(/Small numbers/)).not.toBeInTheDocument();
   });
 
   it('degrades gracefully without breakdowns', async () => {

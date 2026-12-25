@@ -78,6 +78,23 @@ def test_breakdowns_and_legislation_keep_every_row(files):
     assert len(rows(files["csv/legislation_proposals.csv"])) == len(law["proposals"])
 
 
+COLUMNS_BEFORE_EU_MEMBER = {
+    "observations": "geo geo_name indicator period frequency value unit status source_flag status_note source_id "
+                    "source_url source_published_at retrieved_at",
+    "breakdowns": "geo dimension category category_label period value unit status eu_members_reporting source_id",
+}
+
+
+@pytest.mark.parametrize("name", COLUMNS_BEFORE_EU_MEMBER)
+def test_eu_member_is_the_last_column(name, files):
+    text = files[f"csv/{name}.csv"]
+    assert text.splitlines()[0].split(",") == [*COLUMNS_BEFORE_EU_MEMBER[name].split(), "eu_member"]
+    seen = {(r["geo"], r["eu_member"]) for r in rows(text)}
+    want = {(c["geo"], cell(c["eu_member"])) for c in published("countries")["countries"]}
+    assert seen == want | {("EU27_2020", "")}
+    assert {v for _, v in seen} == {"true", "false", ""}
+
+
 def test_every_target_is_listed(files):
     want = {(c["id"], t["id"]) for c in published("commitments")["commitments"] for t in c["targets"]}
     assert {(r["commitment_id"], r["target_id"]) for r in rows(files["csv/commitment_targets.csv"])} == want
@@ -114,3 +131,11 @@ def test_catalogue_periods_and_sources_follow_the_data(files):
     assert (span["dcat:startDate"]["@value"], span["dcat:endDate"]["@value"]) == (f"{min(years)}-01-01", f"{max(years)}-12-31")
     source = published("preliminary")["source"]["url"]
     assert by_id["preliminary"]["prov:wasDerivedFrom"] == [{"@id": source}]
+
+
+def test_catalogue_names_the_places_covered(files):
+    datasets = json.loads(files["catalog.jsonld"])["dcat:dataset"]
+    base = "http://publications.europa.eu/resource/authority/country/"
+    places = {d["@id"].split("#dataset-")[1]: d["dct:spatial"] for d in datasets}
+    assert [p["@id"].removeprefix(base) for p in places.pop("statistics")] == ["EUR", "ISL", "LIE", "NOR", "CHE"]
+    assert len(places) == 3 and all(p["@id"] == base + "EUR" for p in places.values())

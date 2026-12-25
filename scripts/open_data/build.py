@@ -26,7 +26,7 @@ from .tables import TABLES, Table
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA = ROOT / "public" / "data"
-INPUTS = ("observations", "breakdowns", "preliminary", "commitments", "legislation")
+INPUTS = ("observations", "breakdowns", "preliminary", "commitments", "legislation", "countries")
 SITE = "https://dalust.github.io/Vision-Zero-Monitor/"
 DOI = "10.5281/zenodo.25611788"  # Zenodo data record, all versions
 LICENCE = {"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0 International",

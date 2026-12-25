@@ -21,11 +21,12 @@ source belongs in the project.
 Official, harmonised statistics on road deaths: totals, rates per million inhabitants,
 trends since 1999, and breakdowns by road user, mode of transport, age, sex and type of road. Source: Eurostat
 (CARE data from DG MOVE) and Eurostat population data. The Commission's preliminary figure for the
-next year is shown separately, as provisional. Coverage: EU-27.
+next year is shown separately, as provisional. Coverage: the 27 EU Member States, plus Iceland,
+Liechtenstein, Norway and Switzerland (not EU Member States; never part of EU totals, ranks or
+targets). The preliminary figures are for the EU-27 only.
 
 Next candidates, each requiring its own source assessment: regional (NUTS 2) figures,
-combined breakdowns (e.g. age by mode of transport), and coverage of EFTA and candidate
-countries.
+combined breakdowns (e.g. age by mode of transport), and coverage of candidate countries.
 
 ### 2. Progress towards Vision Zero (live, fatalities only)
 
@@ -96,7 +97,7 @@ and serious-injury targets once an official EU-wide MAIS3+ series is published.
 | R6 ✅ | Data model for commitments and targets; link measurable targets to outcome series | R5 |
 | R7 ✅ | "Commitments" page and target-versus-outcome views | R6 |
 | R8 | Serious injuries and EU KPI data, where comparable official data exist (serious injuries assessed: not yet available) | Source assessment |
-| R9 | Coverage beyond the EU-27 (EFTA, candidate countries) | Source assessment |
+| R9 | Coverage beyond the EU-27: EFTA countries ✅ (Iceland, Liechtenstein, Norway, Switzerland), candidate countries open | Source assessment |
 
 Progress on these steps is tracked in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 Candidate sources for R5, R8, R9 and further legislation work are listed, unassessed, in

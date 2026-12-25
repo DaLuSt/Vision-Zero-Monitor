@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import App from '../../App';
+import type { Country } from '../../types/data';
 import { datasetDescription } from '../../../build/openData';
 import { CSV_FILES, DATA_FILES, DataFiles } from './DataFiles';
 
@@ -50,6 +51,9 @@ describe('Open data page', () => {
     expect(d.isBasedOn.every((u) => u.startsWith('https://'))).toBe(true);
     for (const file of d.distribution) expect(existsSync(resolve(DATA_DIR, file.contentUrl.split('/data/')[1]))).toBe(true);
     expect(d.distribution.every((f) => /^[1-9]\d* B$/.test(f.contentSize))).toBe(true);
+    // Every country in the data that is not covered by "European Union" is named.
+    const { countries } = JSON.parse(readFileSync(resolve(DATA_DIR, 'countries.json'), 'utf-8')) as { countries: Country[] };
+    expect(d.spatialCoverage.map((p) => p.name)).toEqual(['European Union', ...countries.filter((c) => !c.eu_member).map((c) => c.name)]);
     expect(d.datePublished).toBe('2026-10-17');
   });
 });
