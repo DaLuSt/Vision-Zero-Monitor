@@ -137,5 +137,6 @@ def test_catalogue_names_the_places_covered(files):
     datasets = json.loads(files["catalog.jsonld"])["dcat:dataset"]
     base = "http://publications.europa.eu/resource/authority/country/"
     places = {d["@id"].split("#dataset-")[1]: d["dct:spatial"] for d in datasets}
-    assert [p["@id"].removeprefix(base) for p in places.pop("statistics")] == ["EUR", "ISL", "LIE", "NOR", "CHE"]
-    assert len(places) == 3 and all(p["@id"] == base + "EUR" for p in places.values())
+    for name in ("statistics", "preliminary"):
+        assert [p["@id"].removeprefix(base) for p in places.pop(name)] == ["EUR", "ISL", "LIE", "NOR", "CHE"]
+    assert len(places) == 2 and all(p["@id"] == base + "EUR" for p in places.values())

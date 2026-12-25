@@ -109,7 +109,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 
 * ✅ Country pages bring the pillars together: deaths and rate with the EU comparison and rank, who dies (road user, mode of transport), EU commitments covering the country and its national strategy where covered, upcoming EU transposition deadlines (dates only, no compliance verdict).
 * ✅ National strategy and its target on the country page (12 countries).
-* ✅ Preliminary 2025 figure (European Commission) on the overview and country pages, separate from the Eurostat series (Dec 2026).
+* ✅ Preliminary 2025 figure (European Commission) on the overview and country pages, also for Iceland, Liechtenstein, Norway and Switzerland, separate from the Eurostat series (Dec 2026).
 
 ## Outstanding decisions
 

@@ -37,7 +37,7 @@ export const DATA_FILES: DataFile[] = [
   },
   {
     name: 'preliminary', title: 'Preliminary figures',
-    contents: 'Road deaths for the year after Eurostat\'s latest, as first published by the European Commission (EU total and per Member State), with status “provisional”, whether each figure is validated in the CARE database, and the change on Eurostat\'s figure for the year before. A separate series, never merged into observations.json; marked superseded once Eurostat publishes the year.',
+    contents: 'Road deaths for the year after Eurostat\'s latest, as first published by the European Commission (EU total, the 27 Member States, Iceland, Liechtenstein, Norway and Switzerland), with status “provisional”, whether each figure is validated in the CARE database, and the change on Eurostat\'s figure for the year before. A separate series, never merged into observations.json; marked superseded once Eurostat publishes the year.',
     updated: 'By hand when the Commission publishes; checked against Eurostat weekly', source: 'European Commission, DG MOVE (curated)',
   },
   {

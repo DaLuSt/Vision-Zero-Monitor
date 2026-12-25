@@ -51,7 +51,7 @@ export function Sources({ data }: { data: Dataset }) {
             <p className="muted small">Shown separately as provisional; not used in charts, rankings or targets</p>
             <p>
               {data.preliminary.source.publisher}, published {fmtDate(data.preliminary.source.date)}; entered by hand and
-              checked against the source table.{' '}
+              checked against the source page.{' '}
               {data.preliminary.superseded
                 ? `No longer shown on the site: Eurostat has published ${data.preliminary.period}.`
                 : `Shown on the overview and country pages until Eurostat publishes ${data.preliminary.period}.`}

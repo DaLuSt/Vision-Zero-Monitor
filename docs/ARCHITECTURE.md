@@ -220,8 +220,7 @@ See [`DATA_SOURCES.md`](DATA_SOURCES.md) for full detail.
 * Pipeline status shown on the site is the last *recorded* outcome; runs whose
   outcome and data did not change are not committed (see METHODOLOGY.md).
 * The statistics cover the EU-27 plus Iceland, Liechtenstein, Norway and Switzerland, which
-  are never part of EU totals, coverage or the benchmark; preliminary figures are EU-27
-  only; the legislation register covers EU-level acts only; commitments
+  are never part of EU totals, coverage or the benchmark; the legislation register covers EU-level acts only; commitments
   cover EU and global documents and 12 national strategies.
 
 ## 8. Legislation and policy commitments
