@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openEverything } from './ready';
 
 // Keyboard-only use (part of #16). A screen-reader review by a person is still needed; these checks
 // cover what can be automated: a working skip link, reachable controls, a visible focus indicator
@@ -47,10 +48,7 @@ test('the main navigation works with Tab and Enter', async ({ page }) => {
 for (const url of PAGES) {
   test(`every tab stop on ${url} shows focus and there is no keyboard trap`, async ({ page }) => {
     await page.goto(url);
-    await expect(page.locator('main h2').first()).toBeVisible();
-    await page.waitForLoadState('networkidle');
-    // Also walk what is behind “Show details”.
-    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await openEverything(page);
     const seen = new Set<string>();
     const noOutline: string[] = [];
     let previous = '';

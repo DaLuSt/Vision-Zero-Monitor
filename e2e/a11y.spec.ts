@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { openEverything } from './ready';
 
 // Automated WCAG 2.2 A/AA scan of every page, in light and dark mode. It catches missing names,
 // contrast and ARIA errors; it does not replace testing with a screen reader and the keyboard.
@@ -26,10 +27,7 @@ for (const scheme of ['light', 'dark'] as const) {
     for (const [name, url] of PAGES) {
       test(`${name} has no detectable WCAG A/AA violations`, async ({ page }) => {
         await page.goto(url);
-        await expect(page.locator('main h2').first()).toBeVisible();
-        await page.waitForLoadState('networkidle');
-        // Scan what is behind “Show details” as well.
-        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        await openEverything(page);
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         const summary = results.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length}× e.g. ${v.nodes[0]?.target.join(' ')}`);
         expect(summary, summary.join('\n')).toEqual([]);
@@ -43,9 +41,7 @@ test('no page scrolls sideways on a 320 px wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const [name, url] of PAGES) {
     await page.goto(url);
-    await expect(page.locator('main h2').first()).toBeVisible();
-    await page.waitForLoadState('networkidle');
-    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await openEverything(page);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(extra, `${name} is ${extra} px too wide`).toBeLessThanOrEqual(0);
   }
@@ -55,6 +51,7 @@ test('no page scrolls sideways on a 320 px wide screen', async ({ page }) => {
 test('every chart that can get focus has a name', async ({ page }) => {
   for (const url of ['/', '/#/road-users?geo=NL', '/#/charts?geo=EU27_2020,NL&measure=rate', '/#/commitments']) {
     await page.goto(url);
+    await openEverything(page);
     const charts = page.locator('svg[role="application"]');
     await expect(charts.first()).toBeVisible();
     for (const chart of await charts.all()) await expect(chart).toHaveAccessibleName(/\S/);
