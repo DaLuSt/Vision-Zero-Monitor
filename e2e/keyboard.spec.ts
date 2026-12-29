@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.skip(({ isMobile }) => isMobile, 'keyboard navigation is checked on the desktop layout');
 
 const PAGES = ['/', '/#/countries', '/#/countries/NL', '/#/road-users?geo=NL', '/#/charts?geo=EU27_2020,NL&measure=rate',
-  '/#/explorer', '/#/legislation', '/#/commitments', '/#/methodology', '/#/sources', '/#/data', '/#/about'];
+  '/#/countries/NO', '/#/explorer', '/#/legislation', '/#/commitments', '/#/methodology', '/#/sources', '/#/data', '/#/about'];
 
 async function focused(page: Page) {
   return page.evaluate(() => {
@@ -49,6 +49,8 @@ for (const url of PAGES) {
     await page.goto(url);
     await expect(page.locator('main h2').first()).toBeVisible();
     await page.waitForLoadState('networkidle');
+    // Also walk what is behind “Show details”.
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
     const seen = new Set<string>();
     const noOutline: string[] = [];
     let previous = '';
