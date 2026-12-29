@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Commitment, Commitments as CommitmentsDoc, CommitmentSource, CommitmentTarget, Dataset } from '../../types/data';
+import { ANNOUNCED, LINE_CHART_HELP } from '../../lib/chartA11y';
 import { loadCommitments } from '../../lib/data';
 import { fmtDate, fmtInt, fmtPct } from '../../lib/format';
 import {
@@ -32,7 +33,7 @@ function TargetChart({ data, doc }: { data: Dataset; doc: CommitmentsDoc }) {
         </figcaption>
         <div className="chart__canvas">
           <ResponsiveContainer width="100%" height={340} initialDimension={{ width: 640, height: 340 }}>
-            <LineChart data={rows} margin={{ top: 12, right: 16, bottom: 8, left: 8 }} accessibilityLayer title={title}>
+            <LineChart data={rows} margin={{ top: 12, right: 16, bottom: 8, left: 8 }} accessibilityLayer title={title} desc={LINE_CHART_HELP}>
               <CartesianGrid stroke="var(--grid)" vertical={false} />
               <XAxis dataKey="year" type="number" domain={['dataMin', 'dataMax']} allowDecimals={false} ticks={ticks}
                 tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'var(--axis)' }} />
@@ -90,7 +91,7 @@ function ChartTip({ active, payload, paths }: { active?: boolean; payload?: { pa
   const r = payload[0].payload;
   const marks = paths.filter((p) => r[p.key] != null);
   return (
-    <div className="chart-tooltip">
+    <div className="chart-tooltip" {...ANNOUNCED}>
       <p className="chart-tooltip__period">{r.year}</p>
       <p>{r.deaths == null ? 'No official figure' : <><strong>{fmtInt(r.deaths)}</strong> road deaths</>}</p>
       {marks.map((p) => (

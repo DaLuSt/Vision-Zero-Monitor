@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, LabelList, Rectangle, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { BarShapeProps } from 'recharts';
 import type { BreakdownDimension, Breakdowns, Dataset } from '../../types/data';
+import { BAR_CHART_HELP } from '../../lib/chartA11y';
 import { EU, latestPoint, series } from '../../lib/indicators';
 import { chartName, inSentence } from '../../lib/country';
 import {
@@ -62,7 +63,7 @@ function CategoryBars({ rows, title, subtitle, source, ordinal = false }: {
       {error && <p className="small" role="alert">{error}</p>}
       <div className="chart__canvas" ref={ref}>
         <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 640, height }}>
-          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 112, bottom: 4, left: 4 }} barCategoryGap={8} accessibilityLayer title={title}>
+          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 112, bottom: 4, left: 4 }} barCategoryGap={8} accessibilityLayer title={title} desc={BAR_CHART_HELP}>
             <CartesianGrid stroke="var(--grid)" horizontal={false} />
             <XAxis type="number" allowDecimals={false} tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'var(--axis)' }} tickFormatter={(v: number) => fmtInt(v)} />
