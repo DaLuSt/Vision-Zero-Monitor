@@ -355,6 +355,7 @@ tbody th { font-weight: 500; }
 .act-card__head { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: baseline; }
 .act-card__title { font-size: 1.0625rem; margin: 0; overflow-wrap: anywhere; }
 .act-card__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.act-card__badges .badge { white-space: normal; border-radius: 12px; }
 .act-card__subject { margin: 6px 0 0; color: var(--text-secondary); overflow-wrap: anywhere; }
 .act-card__pending { margin: 8px 0 0; font-size: 0.875rem; }
 .act-card__details { margin-top: 8px; }
@@ -424,6 +425,7 @@ tbody th { font-weight: 500; }
 .code-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; overflow-x: auto; font-size: 0.8125rem; }
 .code-block code { font-family: var(--mono); white-space: pre; }
 .data-files td, .data-files th { min-width: 140px; }
+.data-files th a { display: inline-block; padding: 4px 0; }
 .data-files td:nth-child(2) { min-width: 260px; }
 .csv-files > li { margin-bottom: 12px; }
 .csv-files td { white-space: normal; }

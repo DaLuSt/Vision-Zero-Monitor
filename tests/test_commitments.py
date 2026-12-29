@@ -351,3 +351,14 @@ def test_manual_check_stands_in_for_an_unreachable_source(monkeypatch, capsys):
 
 def _raise():
     raise RuntimeError("HTTP 403")
+
+
+def test_web_page_instead_of_a_pdf_is_unreachable_not_a_missing_quote(monkeypatch):
+    from scripts.commitments import verify_sources as v
+    notice = b"<!DOCTYPE html><html><body><p>Estamos realizando tareas de mejora</p></body></html>"
+    monkeypatch.setattr(v, "_get", lambda url, accept="*/*": (200, notice, "text/html"))
+    with pytest.raises(RuntimeError, match="a web page instead of the PDF"):
+        v.fetch("https://example.org/strategy.PDF?download=1")
+    assert v.fetch("https://example.org/strategy") == notice  # sources that are web pages stay as they are
+    monkeypatch.setattr(v, "_get", lambda url, accept="*/*": (200, b"%PDF-1.7 ...", "text/html"))
+    assert v.fetch("https://example.org/strategy.pdf").startswith(b"%PDF-")

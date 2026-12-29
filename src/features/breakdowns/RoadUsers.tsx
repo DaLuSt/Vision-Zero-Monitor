@@ -62,7 +62,7 @@ function CategoryBars({ rows, title, subtitle, source, ordinal = false }: {
       {error && <p className="small" role="alert">{error}</p>}
       <div className="chart__canvas" ref={ref}>
         <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 640, height }}>
-          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 112, bottom: 4, left: 4 }} barCategoryGap={8} accessibilityLayer>
+          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 112, bottom: 4, left: 4 }} barCategoryGap={8} accessibilityLayer title={title}>
             <CartesianGrid stroke="var(--grid)" horizontal={false} />
             <XAxis type="number" allowDecimals={false} tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'var(--axis)' }} tickFormatter={(v: number) => fmtInt(v)} />
