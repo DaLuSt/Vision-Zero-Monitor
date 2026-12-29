@@ -12,7 +12,8 @@ Some official sites refuse automated requests from GitHub's servers, where the m
 runs. For such a source, a hand check recorded in data/curated/manual_source_checks.json
 stands in for the download for MANUAL_CHECK_DAYS: the quote is reported as MANUAL and does not
 fail the run. It applies only when the source cannot be fetched; a fetched document that lacks
-the quote always fails.
+the quote always fails. A site that answers a PDF address with a web page (a maintenance notice,
+for example) counts as not fetched: that says nothing about the quote.
 
 Usage:
     python -m scripts.commitments.verify_sources [--cache DIR]
@@ -36,6 +37,7 @@ import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .build import CURATED
 
@@ -92,11 +94,17 @@ def fetch(url: str) -> bytes:
     status, body, _ = _get(url)
     if status != 200:
         raise RuntimeError(f"HTTP {status} for {url}")
+    if urlsplit(url).path.lower().endswith(".pdf") and not _is_pdf(body):
+        raise RuntimeError(f"a web page instead of the PDF (site in maintenance, or document moved) for {url}")
     return body
 
 
+def _is_pdf(body: bytes) -> bool:
+    return b"%PDF-" in body[:1024]
+
+
 def to_text(body: bytes) -> str:
-    if body[:5] == b"%PDF-" or b"%PDF-" in body[:1024]:
+    if _is_pdf(body):
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
             f.write(body)
             f.flush()
