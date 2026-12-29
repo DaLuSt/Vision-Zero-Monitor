@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openEverything } from './ready';
 
 // Keyboard-only use (part of #16). A screen-reader review by a person is still needed; these checks
 // cover what can be automated: a working skip link, reachable controls, a visible focus indicator
@@ -6,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.skip(({ isMobile }) => isMobile, 'keyboard navigation is checked on the desktop layout');
 
 const PAGES = ['/', '/#/countries', '/#/countries/NL', '/#/road-users?geo=NL', '/#/charts?geo=EU27_2020,NL&measure=rate',
-  '/#/explorer', '/#/legislation', '/#/commitments', '/#/methodology', '/#/sources', '/#/data', '/#/about'];
+  '/#/countries/NO', '/#/explorer', '/#/legislation', '/#/commitments', '/#/methodology', '/#/sources', '/#/data', '/#/about'];
 
 async function focused(page: Page) {
   return page.evaluate(() => {
@@ -47,8 +48,7 @@ test('the main navigation works with Tab and Enter', async ({ page }) => {
 for (const url of PAGES) {
   test(`every tab stop on ${url} shows focus and there is no keyboard trap`, async ({ page }) => {
     await page.goto(url);
-    await expect(page.locator('main h2').first()).toBeVisible();
-    await page.waitForLoadState('networkidle');
+    await openEverything(page);
     const seen = new Set<string>();
     const noOutline: string[] = [];
     let previous = '';

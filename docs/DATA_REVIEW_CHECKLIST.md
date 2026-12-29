@@ -5,7 +5,7 @@ official sources. It complements the automated validation in the pipeline: the p
 checks the data against itself and against other Eurostat tables; this checklist checks
 what a visitor actually sees against what Eurostat and EUR-Lex publish.
 
-**Who:** ideally someone who did not build the pipeline. **Time:** about 45 minutes.
+**Who:** ideally someone who did not build the pipeline. **Time:** about an hour (42 checks).
 **When:** before presenting the site as a reference source, and after any change to the
 pipeline, the data mapping or the display of figures.
 
@@ -38,13 +38,15 @@ the row). *API* links return the number directly as JSON: look for `"value":{"0"
 | --- | --- |
 | Reviewer | |
 | Date of review | |
-| Site version (top of every page, “Data retrieved”) | |
+| Dataset version (Data → Sources, “Retrieved”) | |
 | Eurostat release of `tran_sf_roadus` (Data → Sources, “Source updated”) | |
 | Result | ☐ All passed ☐ Issues found (links): |
 
 Expected values below were taken from the published data on **22 Dec 2026** (Eurostat
 release of `tran_sf_roadus`: 5 Nov 2026; `tran_sf_roadve` and `tran_sf_roadro`: 25 Aug 2026;
-`demo_gind` and `sdg_11_40`: 27 Oct 2026); rows A8, A9 and B5 were added on 24 Dec 2026. If the site shows a newer release, update the *Expected* column from the
+`demo_gind` and `sdg_11_40`: 27 Oct 2026); rows A8, A9 and B5 were added on 24 Dec
+2026 and row H5 on 25 Dec 2026. On 29 Dec 2026 a script confirmed that they still equal the published data
+after release 1.2.0; that does not replace the independent review. If the site shows a newer release, update the *Expected* column from the
 site first, then compare with the source.
 
 ## A. Road deaths (counts) — `tran_sf_roadus`

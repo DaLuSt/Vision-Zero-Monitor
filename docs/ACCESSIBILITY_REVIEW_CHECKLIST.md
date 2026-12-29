@@ -3,10 +3,11 @@
 A manual check that Vision Zero Monitor can be used with a screen reader. It complements the
 automated checks that run on every pull request:
 
-* `e2e/a11y.spec.ts`: axe (WCAG 2.1 A/AA) on all pages, light and dark, desktop and mobile;
-  a distinct title per page; chart and heading names that read correctly.
+* `e2e/a11y.spec.ts`: axe (WCAG 2.2 A/AA) on all pages, light and dark, desktop and mobile;
+  a distinct title per page; chart and heading names that read correctly; a name for every chart
+  that can get focus; no sideways scrolling of the page at 320 px wide.
 * `e2e/keyboard.spec.ts`: skip link, navigation with Tab and Enter, a visible focus indicator on
-  every tab stop, no keyboard traps, chart builder and legislation filters by keyboard.
+  every tab stop (also behind “Show details”), no keyboard traps, chart builder and legislation filters by keyboard.
 
 Automated tools cannot tell whether what a screen reader announces makes sense. That is what
 this checklist is for.
@@ -59,7 +60,7 @@ Site: <https://dalust.github.io/Vision-Zero-Monitor/>
 | B2 | Under the chart, open “Show data table” | A table with years and values; column headers are read as you move across | ☐ |
 | B3 | Road users (any country): move to the first bar chart | A figure named like “Road deaths by road user: Netherlands: 2024 · 566 deaths”: title and subtitle with a pause between them, not run together | ☐ |
 | B4 | In that section, move to the table next to the chart | Category, latest year, share, 2019 and change, with each category as a row header | ☐ |
-| B5 | Note how the chart itself is announced (Recharts exposes it as an interactive “application”) | Record what you hear; if it is confusing or traps the virtual cursor, ❌ and describe it | ☐ |
+| B5 | Note how the chart itself is announced (Recharts exposes it as an interactive “application”, with the chart title as its name) | Record what you hear, also when you press the arrow keys; if it is confusing or traps the virtual cursor, ❌ and describe it | ☐ |
 
 ## C. Interactive pages
 
