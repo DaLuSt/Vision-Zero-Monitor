@@ -2,6 +2,7 @@ import { useId, useMemo } from 'react';
 import {
   CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
+import { ANNOUNCED, LINE_CHART_HELP } from '../../lib/chartA11y';
 import type { Point } from '../../lib/indicators';
 import { isQualified, STATUS_LABEL } from '../../lib/format';
 import { describeSeries } from '../../lib/summary';
@@ -56,7 +57,7 @@ function ChartTooltip({ active, payload, format, unitLabel }: {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   return (
-    <div className="chart-tooltip">
+    <div className="chart-tooltip" {...ANNOUNCED}>
       <p className="chart-tooltip__period">{row.period}</p>
       {row.value != null ? (
         <p><strong>{format(row.value)}</strong> {unitLabel} · {row.status ? STATUS_LABEL[row.status] : ''}</p>
@@ -109,7 +110,7 @@ export function SeriesChart({ title, subject, points, unitLabel, format, baselin
       <figcaption id={`${id}-title`} className="chart__title">{title}</figcaption>
       <div className="chart__canvas" aria-hidden="false">
         <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 640, height }}>
-          <LineChart data={rows} margin={{ top: 16, right: 16, bottom: 8, left: 8 }} accessibilityLayer title={title}>
+          <LineChart data={rows} margin={{ top: 16, right: 16, bottom: 8, left: 8 }} accessibilityLayer title={title} desc={LINE_CHART_HELP}>
             <CartesianGrid stroke="var(--grid)" vertical={false} />
             <XAxis dataKey="period" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'var(--axis)' }} minTickGap={16} />

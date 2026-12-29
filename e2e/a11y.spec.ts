@@ -47,16 +47,28 @@ test('no page scrolls sideways on a 320 px wide screen', async ({ page }) => {
   }
 });
 
-// A chart is a tab stop with role “application”, which axe does not check for a name.
-test('every chart that can get focus has a name', async ({ page }) => {
-  for (const url of ['/', '/#/road-users?geo=NL', '/#/charts?geo=EU27_2020,NL&measure=rate', '/#/commitments']) {
+// A chart is a tab stop with role “application”, which axe does not check for a name or description.
+for (const url of ['/', '/#/countries/NL', '/#/road-users?geo=NL', '/#/charts?geo=EU27_2020,NL&measure=rate', '/#/commitments']) {
+  test(`charts on ${url} say what they are and announce values with the arrow keys`, async ({ page }) => {
     await page.goto(url);
     await openEverything(page);
-    const charts = page.locator('svg[role="application"]');
+    const charts = page.locator('.recharts-wrapper:has(> svg[role="application"])');
     await expect(charts.first()).toBeVisible();
-    for (const chart of await charts.all()) await expect(chart).toHaveAccessibleName(/\S/);
-  }
-});
+    for (const chart of await charts.all()) {
+      const svg = chart.locator('> svg');
+      await expect(svg).toHaveAccessibleName(/\S/);
+      // Browsers use <desc> as the description; Playwright's own description matcher does not read it.
+      await expect(svg.locator('> desc')).toHaveText(/arrow key/);
+      await svg.focus();
+      const value = chart.getByRole('status');
+      await expect(value).toHaveText(/\d/);
+      const first = await value.innerText();
+      const isBarChart = await chart.locator('.recharts-bar').count() > 0;
+      await page.keyboard.press(isBarChart ? 'ArrowLeft' : 'ArrowRight');
+      await expect(value).not.toHaveText(first, { useInnerText: true });
+    }
+  });
+}
 
 // Found by a structural review of what screen readers announce (#16).
 test('each page has its own title, and chart and heading names read correctly', async ({ page }) => {

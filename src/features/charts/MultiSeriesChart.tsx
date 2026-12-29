@@ -2,6 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import {
   CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
+import { ANNOUNCED, LINE_CHART_HELP } from '../../lib/chartA11y';
 import type { Point } from '../../lib/indicators';
 import type { Status } from '../../types/data';
 import { fmtInt, fmtRate, fmtTick, isQualified, STATUS_LABEL } from '../../lib/format';
@@ -70,7 +71,7 @@ function MultiTooltip({ active, payload, label, series, format }: {
     .map((s) => ({ s, v: row[s.geo] as number | null, st: row[`${s.geo}__status`] as Status }))
     .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
   return (
-    <div className="chart-tooltip">
+    <div className="chart-tooltip" {...ANNOUNCED}>
       <p className="chart-tooltip__period">{label}</p>
       {items.map(({ s, v, st }) => (
         <p key={s.geo} className="chart-tooltip__row">
@@ -142,7 +143,7 @@ export function MultiSeriesChart({ title, subtitle: subtitleOverride, source = S
       ) : (
         <div className="chart__canvas" ref={canvasRef}>
           <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 640, height }}>
-            <LineChart data={rows} margin={{ top: 12, right: endLabels ? Math.min(170, 16 + Math.max(...series.map((s) => s.name.length)) * 6.6) : 16, bottom: 4, left: 4 }} accessibilityLayer title={title}>
+            <LineChart data={rows} margin={{ top: 12, right: endLabels ? Math.min(170, 16 + Math.max(...series.map((s) => s.name.length)) * 6.6) : 16, bottom: 4, left: 4 }} accessibilityLayer title={title} desc={LINE_CHART_HELP}>
               <CartesianGrid stroke="var(--grid)" vertical={false} />
               <XAxis dataKey="period" tick={{ fill: 'var(--text-secondary)', fontSize: 12 }} tickLine={false}
                 axisLine={{ stroke: 'var(--axis)' }} minTickGap={compact ? 24 : 16} />
