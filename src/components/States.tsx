@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function LoadingState() {
   return (
-    <div className="state" role="status" aria-live="polite">
+    <div className="state state--page" role="status" aria-live="polite">
       <span className="spinner" aria-hidden="true" /> Loading official statistics…
     </div>
   );

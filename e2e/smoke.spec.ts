@@ -93,8 +93,36 @@ test('legislation page lists acts with links to EUR-Lex and filters them', async
   expect(errors).toEqual([]);
 });
 
+test('links work while the page is still loading', async ({ page }) => {
+  // The figures arrive only when the test says so.
+  let release = () => {};
+  const wait = new Promise<void>((resolve) => { release = resolve; });
+  await page.route('**/data/observations.json', async (route) => { await wait; await route.continue(); });
+  await page.goto('/');
+  await expect(page.getByText('Loading official statistics')).toBeVisible();
+  const footer = page.getByRole('contentinfo');
+  await expect(footer, 'a visible footer would jump when the figures arrive').not.toBeInViewport();
+  const nav = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Countries', exact: true });
+  const before = await nav.boundingBox();
+  release();
+  await expect(page.locator('.kpi').first()).toBeVisible();
+  expect((await nav.boundingBox())!.y, 'the menu stays in place').toBe(before!.y);
+});
+
+test('a link clicked the moment it appears opens its page', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      const link = document.querySelector<HTMLElement>('footer a[href="#/about"]');
+      if (link) { observer.disconnect(); link.click(); }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'About Vision Zero Monitor' })).toBeVisible();
+});
+
 test('about page explains who is behind the site and how to report errors', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('.kpi').first()).toBeVisible(); // the footer moves down when the figures arrive
   await page.getByRole('link', { name: 'About this project' }).click();
   await expect(page.getByRole('heading', { name: 'About Vision Zero Monitor' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'open an issue on GitHub' })).toBeVisible();

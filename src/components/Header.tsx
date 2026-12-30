@@ -77,12 +77,19 @@ export function Header({ route, data }: { route: Route; data: Dataset | null }) 
             <p className="brand__mission">Road deaths, road safety laws and targets in the EU, from official sources.</p>
           )}
         </div>
-        {data && (
+        {data ? (
           <dl className="header-meta">
             <div><dt>{checked ? 'Last checked' : 'Data retrieved'}</dt><dd>{fmtDate(checked ?? refreshed)}</dd></div>
             <div><dt>Reference year</dt><dd>{period ?? 'Not available'}</dd></div>
             <div><dt>Data status</dt><dd><StatusIndicator data={data} /></dd></div>
           </dl>
+        ) : (
+          // Invisible, same size: without it the menu below moves down when the data arrive.
+          <div className="header-meta header-meta--reserved" aria-hidden="true">
+            {['00 Mmm 0000', '0000', '✓ Status text'].map((text, i) => (
+              <div key={text}><p>Label of item</p><p>{i === 2 ? <span className="status-pill">{text}</span> : text}</p></div>
+            ))}
+          </div>
         )}
       </div>
       <nav className="site-nav" aria-label="Main">
