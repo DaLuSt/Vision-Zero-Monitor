@@ -103,6 +103,10 @@ npm run preview
 # Optional end-to-end smoke tests (after npm run build)
 npx playwright install chromium   # or set PLAYWRIGHT_CHROMIUM_PATH to an existing Chromium
 npm run test:e2e
+# In another browser, as CI also does (webkit is the engine of Safari):
+npx playwright install firefox webkit
+E2E_BROWSER=firefox npm run test:e2e
+E2E_BROWSER=webkit npm run test:e2e
 
 # Data pipeline
 python3 -m venv .venv && . .venv/bin/activate
