@@ -148,8 +148,10 @@ code { font-family: var(--mono); font-size: 0.9em; }
 
 .header-meta { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; }
 .header-meta div { min-width: 0; }
-.header-meta dt { font-size: 0.75rem; color: var(--muted); }
-.header-meta dd { margin: 0; font-weight: 600; }
+.header-meta dt, .header-meta--reserved p:first-child { font-size: 0.75rem; color: var(--muted); }
+.header-meta dd, .header-meta--reserved p { margin: 0; }
+.header-meta dd, .header-meta--reserved p:last-child { font-weight: 600; }
+.header-meta--reserved { visibility: hidden; }
 
 .status-pill {
   display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 600;
@@ -198,6 +200,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .notice__icon { font-weight: 700; }
 
 .state { padding: 32px 20px; text-align: center; color: var(--text-secondary); }
+/* Keeps the footer out of view while a page loads, so that it does not jump away under the pointer. */
+.state--page { min-height: 100vh; }
 .state--error { background: var(--fail-bg); border-radius: var(--radius); color: var(--text); text-align: left; }
 .state--empty { padding: 16px; }
 .spinner {

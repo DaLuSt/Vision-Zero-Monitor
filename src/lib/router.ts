@@ -57,6 +57,8 @@ export function useRoute(): Route {
       document.getElementById('main')?.focus();
     };
     window.addEventListener('hashchange', onChange);
+    // A link can be clicked after the page is drawn but before this listener is attached.
+    setRoute(parseHash(window.location.hash));
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
   return route;

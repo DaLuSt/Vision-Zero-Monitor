@@ -9,6 +9,9 @@ automated checks that run on every pull request:
 * `e2e/keyboard.spec.ts`: skip link, navigation with Tab and Enter, a visible focus indicator on
   every tab stop (also behind “Show details”), no keyboard traps, chart builder and legislation filters by keyboard.
 
+Both run in Chromium, Firefox and WebKit, the engine of Safari. That is not the same as Safari on a Mac
+or iPhone, which has its own settings: by default, for example, Tab skips links in Safari on a Mac.
+
 Automated tools cannot tell whether what a screen reader announces makes sense. That is what
 this checklist is for.
 

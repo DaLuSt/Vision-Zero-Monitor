@@ -40,6 +40,7 @@ for (const scheme of ['light', 'dark'] as const) {
 test('no page scrolls sideways on a 320 px wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const [name, url] of PAGES) {
+    await page.goto('about:blank'); // a full load: otherwise the previous page is still there for a moment
     await page.goto(url);
     await openEverything(page);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -76,6 +77,8 @@ test('each page has its own title, and chart and heading names read correctly', 
   for (const [, url] of PAGES) {
     await page.goto(url);
     await expect(page.locator('main h2').first()).toBeVisible();
+    // The previous page's title is still there for a moment.
+    await expect.poll(async () => titles.has(await page.title()), `${url} has a title of its own`).toBe(false);
     titles.add(await page.title());
   }
   expect(titles.size).toBe(PAGES.length);

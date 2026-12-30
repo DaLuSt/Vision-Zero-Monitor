@@ -58,6 +58,7 @@ Status legend: ✅ done in this repository · ⏳ requires a repository owner ac
 * ✅ Automated keyboard checks (`e2e/keyboard.spec.ts`): skip link, navigation with Tab/Enter, a visible focus indicator on every tab stop of all 12 pages, no keyboard traps, chart builder and legislation filters operable by keyboard.
 * ✅ Structural review of what screen readers announce: fixed a missing page title per page, unnamed bar-chart figures, chart captions read as one word (“NetherlandsRoad deaths”) and legislation headings that repeated the citation; covered by tests.
 * ✅ Stricter automated scan (29 Dec 2026): WCAG 2.2 A/AA, no sideways scrolling at 320 px, a name for every focusable chart, and tab stops behind “Show details”. It found a label that made the commitments page too wide on phones, download links that were too close together, and unnamed bar charts; fixed.
+* ✅ The browser tests also run in Firefox and WebKit, the engine of Safari, at desktop size and, for WebKit, at iPhone size (30 Dec 2026). They showed that a click could get lost while the figures were still loading; fixed.
 * 🔜 Manual accessibility audit with a screen reader (NVDA/VoiceOver), using [ACCESSIBILITY_REVIEW_CHECKLIST.md](ACCESSIBILITY_REVIEW_CHECKLIST.md).
 * ✅ Manual review on real devices (17 Oct 2026): Android (Chrome) and desktop browsers by the maintainer, iPhone (Safari) by a second tester; no problems found.
 * 🔜 Independent data-integrity review of displayed figures against Eurostat data browser ([checklist](DATA_REVIEW_CHECKLIST.md)).
