@@ -70,9 +70,13 @@ jobs:
           if-no-files-found: ignore
 
   # The same tests in the engines of the other major browsers. WebKit is what Safari is built on.
+  # Not for the workflows' own pull requests: they change data or a version number, not how the site
+  # works, and a browser download that hangs must not hold up a data update.
   e2e-other-browsers:
     name: End-to-end tests (${{ matrix.browser }})
+    if: ${{ !startsWith(github.head_ref, 'data/') && !startsWith(github.head_ref, 'release/') }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
