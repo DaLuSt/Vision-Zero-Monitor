@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0.0",
  "reviewed_at": "2026-12-14",
- "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review. The second source for Spain and the European Parliament resolution were added and checked on 2026-12-23.",
+ "review_note": "Every quote was checked word for word against the official document on the review date (scripts/commitments/verify_sources.py). Edit this file only with a new review. The second source for Spain and the European Parliament resolution were added and checked on 2026-12-23. The third source for Spain was added and checked on 2026-12-31.",
  "commitments": [
   {
    "id": "eu-2030-interim-targets",
@@ -383,6 +383,24 @@
      "translation": {
       "kind": "own",
       "text": "In 2030, reduce the number of people killed by 50% compared with the 2019 baseline value (1,755)."
+     }
+    },
+    {
+     "role": "primary",
+     "title": "El Consejo Superior de Tráfico y Seguridad Vial da el visto bueno a la Estrategia de Seguridad Vial 2030",
+     "reference": "Government announcement (La Moncloa), 14 February 2022",
+     "publisher": "La Moncloa (Government of Spain), Ministry of the Interior",
+     "date": "2022-02-14",
+     "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2022/140222-seguridadvial.aspx",
+     "location": "Paragraph that begins “En línea con los objetivos de Naciones Unidas y la Unión Europea”; the Government's announcement that the High Council for Traffic and Road Safety approved the strategy",
+     "language": "es",
+     "quote": "En línea con los objetivos de Naciones Unidas y la Unión Europea, la Estrategia de Seguridad Vial 2030 se fija como horizonte la reducción en un 50 por ciento el número de personas fallecidas y heridas graves en siniestros viales respecto a las cifras de 2019, año en el que fallecieron 1.755 personas, 8.613 resultaron heridas graves y 130.000 heridas leves.",
+     "translation": {
+      "kind": "official",
+      "text": "In line with the objectives of the United Nations and the European Union, the Road Safety Strategy 2030 aims to reduce the number of people killed and seriously injured in road crashes by 50 per cent compared to the figures for 2019, when 1,755 people died, 8,613 were seriously injured and 130,000 were slightly injured.",
+      "title": "The High Council for Traffic and Road Safety gives the go-ahead to the Road Safety Strategy 2030 (official English version)",
+      "url": "https://www.lamoncloa.gob.es/lang/en/gobierno/news/Paginas/2022/20220214_road-safety.aspx",
+      "location": "Paragraph that begins “In line with the objectives of the United Nations and the European Union”"
      }
     }
    ],
