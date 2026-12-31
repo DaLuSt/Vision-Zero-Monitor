@@ -33,7 +33,7 @@
     "@type": "dct:LinguisticSystem"
   },
   "dct:modified": {
-    "@value": "2026-12-25T12:05:25Z",
+    "@value": "2026-12-31T14:01:12Z",
     "@type": "xsd:dateTime"
   },
   "foaf:homepage": {
@@ -614,7 +614,7 @@
         "@type": "xsd:date"
       },
       "dct:modified": {
-        "@value": "2026-12-24T20:27:28Z",
+        "@value": "2026-12-31T14:01:12Z",
         "@type": "xsd:dateTime"
       },
       "dcat:landingPage": {
@@ -654,7 +654,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-24T20:27:28Z",
+            "@value": "2026-12-31T14:01:12Z",
             "@type": "xsd:dateTime"
           },
           "dct:rights": {
@@ -697,7 +697,7 @@
             "@type": "dct:LicenseDocument"
           },
           "dct:modified": {
-            "@value": "2026-12-24T20:27:28Z",
+            "@value": "2026-12-31T14:01:12Z",
             "@type": "xsd:dateTime"
           },
           "dct:rights": {
